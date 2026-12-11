@@ -49,6 +49,7 @@ def test_review_queue_filters_and_tracks_status(tmp_path, monkeypatch):
     monkeypatch.setenv("ECG_REVIEW_STATUS", str(status))
     monkeypatch.setenv("ECG_LEAD_DECISIONS", str(tmp_path / "leads.json"))
     review._QUEUE_CACHE.clear()
+    review._DECISION_CACHE.clear()
 
     path, loaded = review.load_queue()
     assert path == queue
@@ -64,6 +65,7 @@ def test_review_queue_filters_and_tracks_status(tmp_path, monkeypatch):
     assert stats["priority_done"] == 1
 
     review._QUEUE_CACHE.clear()
+    review._DECISION_CACHE.clear()
 
 
 def test_lead_decision_and_augmented_flag(tmp_path, monkeypatch):

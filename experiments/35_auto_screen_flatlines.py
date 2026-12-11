@@ -218,8 +218,6 @@ def main() -> int:
                 "window_start_s": row.get("window_start_s") or "",
                 "confirmed": True,
                 "confirmed_at": now,
-                "available_leads": available,
-                "flagged_leads": sorted(flagged),
                 "updated_at": now,
             }
             written += 1

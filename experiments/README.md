@@ -1,8 +1,8 @@
 # Experiments
 
-Runnable experiment scripts extracted from the exploratory notebooks. They do
-not create formal experiment records automatically; use the Recording Agent to
-record a protocol before running a formal experiment.
+Runnable experiment scripts extracted from the exploratory notebooks. Record
+protocols and provenance in the experiment tables and reports. The former
+SQLite Recording Agent is retired and archived locally.
 
 ```bash
 conda run -n medresearch python experiments/01_pca_reconstruction_100hz.py

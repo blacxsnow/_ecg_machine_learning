@@ -16,13 +16,6 @@ venv/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# SQLite runtime files (schema/migrations are tracked; the live DB is local)
-database/research.db
-database/research.db-*
-database/*.db
-database/*.db-*
-database/backups/
-
 # Runtime logs
 logs/*
 !logs/.gitkeep
@@ -74,3 +67,10 @@ results/figures/ecg_feature_benchmark/overlays/*.png
 
 # Workbench label mappings are code data, not user datasets
 !tools/ecg-workbench/workbench/adapters/data/*.csv
+
+# Retired local SQLite/recorder implementation (archived, not tracked)
+/archive/
+/recorder/
+/database/
+/memory/
+/AGENTS.md

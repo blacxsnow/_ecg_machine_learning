@@ -233,6 +233,37 @@ def _lead_names(db: str, indices: list[int]) -> list[str]:
     ]
 
 
+def _source_flatline_indices(root: Path | None, record: str) -> list[int]:
+    """Detect exact flatline leads in the raw source centre window.
+
+    The cohort cache resamples long records before the audit.  A nonzero
+    constant lead (for example a rail/sentinel) can acquire artificial
+    variation from resampling edge effects.  Re-checking the source catches
+    those leads without rebuilding the frozen cache.
+    """
+    if root is None:
+        return []
+    try:
+        sig, fields = wfdb.rdsamp(str(root / record))
+        names = [str(name).strip().upper() for name in fields["sig_name"]]
+        indices = []
+        for lead in DEFAULT_12:
+            if lead.upper() not in names:
+                return []
+            indices.append(names.index(lead.upper()))
+        arr = np.asarray(sig, dtype=float)[:, indices]
+        fs = float(fields["fs"])
+        native = int(round(10.0 * fs))
+        start = max(0, (arr.shape[0] - native) // 2)
+        window = arr[start:start + native]
+        return [
+            index for index in range(len(DEFAULT_12))
+            if np.ptp(window[:, index]) <= 1e-12
+        ]
+    except Exception:
+        return []
+
+
 def _review_info(
     db: str,
     root: Path | None,
@@ -393,6 +424,14 @@ def main() -> int:
         help="Omit records with any exact flatline lead from the generated queue.",
     )
     parser.add_argument(
+        "--source-flatline",
+        action="store_true",
+        help=(
+            "For cohort rows, re-check exact flatline from the raw source "
+            "centre window in addition to the cached audit flags."
+        ),
+    )
+    parser.add_argument(
         "--validate",
         action="store_true",
         help="Check that each mapped record has a readable WFDB header.",
@@ -430,25 +469,32 @@ def main() -> int:
     dropped_flatline = 0
     with source.open(newline="", encoding="utf-8") as handle:
         for raw in csv.DictReader(handle):
-            if args.drop_flatline and _split(raw.get("flatline_leads")):
-                dropped_flatline += 1
-                continue
             mapped = _resolve_record(raw, source_root, roots)
             if mapped is None:
                 skipped.append(f"{raw.get('dataset')}:{raw.get('record_uid')}")
                 continue
             db, record = mapped
-            index = _lead_index(raw)
-            indices = _lead_indices(raw)
-            flagged_names = _lead_names(db, indices)
+            dataset = raw.get("dataset") or db
             flat_indices = [
                 int(value)
                 for value in _split(raw.get("flatline_leads"))
                 if value.lstrip("-").isdigit()
             ]
-            flat_names = _lead_names(db, flat_indices)
+            if args.source_flatline and dataset == "cohort":
+                flat_indices = sorted(
+                    set(flat_indices)
+                    | set(_source_flatline_indices(root_map.get(db), record))
+                )
+            if args.drop_flatline and flat_indices:
+                dropped_flatline += 1
+                continue
+            index = _lead_index(raw)
+            if index is None and flat_indices:
+                index = flat_indices[0]
             flags = raw.get("flags") or ""
-            dataset = raw.get("dataset") or db
+            indices = sorted(set(_lead_indices(raw)) | set(flat_indices))
+            flagged_names = _lead_names(db, indices)
+            flat_names = _lead_names(db, flat_indices)
             index, segment, window_start, raw_duration, audit_window = _review_info(
                 db, root_map.get(db), record, dataset, flags, index
             )

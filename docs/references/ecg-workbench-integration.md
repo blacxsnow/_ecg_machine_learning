@@ -1,7 +1,7 @@
 # ECG Workbench Integration — Challenge 2020 Manual Audit
 
 - **Upstream repo:** <https://github.com/blacxsnow/ecg-workbench>
-- **Git submodule:** `tools/ecg-workbench/` (pinned at `ae4a52d`; the upstream repository is the URL above)
+- **Git submodule:** `tools/ecg-workbench/` (pinned at `7cecd9a`; the upstream repository is the URL above)
 - **Dataset links:** `datasets/ecg-workbench-links/` (symlinks; ignored by Git)
 - **Launcher:** `tools/run-ecg-workbench.sh`
 - **URL:** <http://127.0.0.1:5001>
@@ -153,6 +153,44 @@ the viewer from opening the wrong part of a long record:
 
 A source-level check of all 1,390 cohort flatline records matched the cache
 flatline leads in **1,390 / 1,390** cases.
+
+### Tag definitions
+
+- **`flatline`** — the lead has zero peak-to-peak range over the audit window.
+- **`digital_rail`** — at least one sample equals the ADC format limit for that
+  lead: 16-bit `-32768/32767`, 24-bit, 32-bit, 8-bit `-128/127`, format 212
+  `-2048/2047`, or format 310 `-1024/1023`. It means clipping/saturation or a
+  sentinel value, not a physiological waveform.
+- **`all_zero`** — every lead is exactly zero.
+- **`low_amplitude`** — the largest absolute lead value is below 0.05 mV
+  (50 mkv for ISP).
+- **`extreme_amplitude`** — the largest lead peak-to-peak range exceeds 20 mV
+  (50,000 mkv for ISP).
+- **`nonfinite`** — at least one sample is NaN or infinite.
+
+### Tag validation
+
+The audit tags were rechecked against the raw source, not just the cache:
+
+| Dataset | Checked | Mismatches |
+|---|---:|---:|
+| Frozen cohort | 3,185 flagged records | 1 cache resampling artifact |
+| ISP | 461 | 0 |
+| MIT-BIH | 3 | 0 |
+| INCART | 29 | 0 |
+| Brugada | 1 | 0 |
+| LUDB | 2 | 0 |
+| MIMIC | 200 per tag sample | 0 |
+| IKEM | 190 flatline + 5 rail + 200 extreme | 0 |
+
+The one cohort artifact is `incart:I58` V4: the source centre window is a
+nonzero constant rail, but resampling a nonzero constant introduces artificial
+variation. The queue generator now rechecks exact flatline from the raw source
+centre window for cohort rows. This added V4 to the partial-record manifest and
+removed the record from the manual queue.
+
+Rail detection is now per lead, using each lead's own WFDB format limit, so
+mixed-format records are handled correctly.
 
 The viewer reads the queue with `--review-queue` or `ECG_REVIEW_QUEUE` and
 stores per-lead decisions in

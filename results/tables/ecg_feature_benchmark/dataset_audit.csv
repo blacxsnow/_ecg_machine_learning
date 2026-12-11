@@ -1,0 +1,6 @@
+dataset,records,leads,fs,delineation_labels,rpeak_labels,notes
+LUDB,200,12,500,"yes, per lead",yes (QRS peak N),"P/QRS/T boundaries and peaks; 43,000+ annotated waves; per-lead annotation files"
+ISP ECG delineation (14679837),475,12,1000,"yes, integrated across leads",no explicit R-peak,P/QRS/T intervals in CSV target; train/test names collide
+MIT-BIH Arrhythmia,48,2,360,no,"yes, beat annotations",Use beat symbols only; no P/QRS/T boundaries
+INCART,75,12,257,no,"yes, beat annotations",30-minute records; use beat annotations only
+MIMIC-IV-ECG,200 sampled,12,500,no,no,Feasibility/QC cohort; distinct patients; native WFDB on demand

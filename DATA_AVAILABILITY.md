@@ -17,6 +17,7 @@ sources.
 | INCART 1.0.0 | PhysioNet | ODC-By 1.0; Yakushenko |
 | Chapman-Shaoxing/Ningbo 1.0.0 | PhysioNet `ecg-arrhythmia` | CC BY 4.0; Zheng et al. 2022 |
 | LUDB 1.0.1 | PhysioNet | ODC-By 1.0; Kalyakulina et al. 2021 |
+| MIT-BIH Arrhythmia 1.0.0 | PhysioNet | ODC-By 1.0; Moody and Mark 2001 |
 | Brugada-HUCA 2.0.0 | PhysioNet | CC BY-SA 4.0; Costa Cortez and Garcia Iglesias 2026 |
 | IKEM 1.0.0 | Zenodo | CC BY-NC-ND 4.0; Seják et al. 2023 |
 | ISP ECG delineation | Zenodo | CC BY-ND 4.0; Avetisyan et al. 2025 |
@@ -27,10 +28,16 @@ Full citations and license notes: `docs/dataset_licenses.md`.
 ## Derived artifacts
 
 - Public aggregate audit tables and reports are provided for research use.
+- The ECG feature-detection benchmark publishes aggregate metrics, the report,
+  and LUDB/MIT-BIH/INCART row-level metrics.
 - Row-level IKEM, ISP and MIMIC-IV-ECG-derived tables are kept local-only under
   `results/tables/external_ecg_datasets_audit/local_only/` and are not
   published.  This reflects the CC BY-NC-ND / CC BY-ND terms and the MIMIC-IV
   data-use context.
+- Row-level benchmark predictions/references, full per-lead tables containing
+  ISP/MIMIC rows, per-record MIMIC QC, runtime rows, manual-review templates and
+  benchmark overlay PNGs are likewise kept local-only under
+  `results/tables/ecg_feature_benchmark/local_only/` and adjacent ignored paths.
 - Brugada-HUCA-derived figures and tables are subject to CC BY-SA 4.0
   attribution and share-alike.
 - Training-cohort tables, predictions and figures derived from CC BY 4.0 and
@@ -56,5 +63,8 @@ Full citations and license notes: `docs/dataset_licenses.md`.
   `results/tables/experiment_b/`.
 - Audit tables and reports: `results/tables/external_ecg_datasets_audit/`,
   `results/reports/external_ecg_datasets_audit.md`.
-- Raw data, the float16 cache, and model checkpoints remain local and are not
-  required for reading the published results.
+- Feature-detection benchmark: `results/reports/ecg_feature_benchmark.md` and
+  `results/tables/ecg_feature_benchmark/`. Overlay PNGs remain local-only.
+- Raw data, the float16 cache, model checkpoints and row-level ISP/MIMIC
+  benchmark outputs remain local and are not required for reading the published
+  results.

@@ -1,0 +1,8 @@
+model_a,model_b,rpeak_records,rpeak_mean_f1,qrs_records,qrs_mean_f1
+neurokit2,wfdb_xqrs,194,0.9760019441104774,0,
+neurokit2,wfdb_gqrs,198,0.937279151804579,0,
+wfdb_xqrs,wfdb_gqrs,194,0.942591972882309,0,
+heartpy,biosppy,198,0.8995439308502458,0,
+openecg,yolo1d,0,,200,0.9540352143158347
+openecg,semiseg,0,,200,0.8733700360537827
+yolo1d,semiseg,0,,200,0.8794569466854492

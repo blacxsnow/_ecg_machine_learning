@@ -1,0 +1,26 @@
+# Optional environment for the ECG feature-detection benchmark.
+# CPU-only inference; no training or fine-tuning.
+openecg==0.12.0
+onnxruntime==1.26.0
+neurokit2==0.2.13
+heartpy==1.2.7
+biosppy==2.2.4
+wfdb==4.3.1
+torch==2.12.0
+einops==0.8.2
+peakutils==1.3.5
+gdown==6.5.2
+mergedeep==1.3.4
+polars==2.2.0
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.10.9
+tqdm==4.67.3
+
+# YOLO-1D and SemiSegECG run from cloned source trees, not PyPI.
+# Set ECG_FEATURE_MODEL_ROOT to a directory containing:
+#   YOLO1D/src/                 cloned YOLO-1D source
+#   YOLO1D/weights/ecg/         best.pt, args, thresholds and fold-0 split
+#   semi-seg-ecg/src/           cloned SemiSegECG source
+#   semi-seg-ecg/checkpoints/   resnet18_supervised.pth
+# Model checkpoints are not redistributed.

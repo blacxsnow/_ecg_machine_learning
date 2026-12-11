@@ -58,3 +58,16 @@ results/tables/experiment_a/cache/
 results/tables/experiment_a/cohort_manifest.csv
 results/tables/full_cohort_pca_unfiltered_revised/*.parquet
 results/tables/external_ecg_datasets_audit/local_only/
+
+# ECG feature benchmark: row-level ISP/MIMIC-derived outputs stay local.
+results/tables/ecg_feature_benchmark/local_only/
+results/tables/ecg_feature_benchmark/predictions.csv
+results/tables/ecg_feature_benchmark/references.csv
+results/tables/ecg_feature_benchmark/inference_runs.csv
+results/tables/ecg_feature_benchmark/delineation_metrics_by_lead.csv
+results/tables/ecg_feature_benchmark/delineation_metrics_150ms_by_lead.csv
+results/tables/ecg_feature_benchmark/mimic_qc.csv
+results/tables/ecg_feature_benchmark/mimic_cohort.csv
+results/tables/ecg_feature_benchmark/overlay_index*.csv
+results/tables/ecg_feature_benchmark/manual_review_template.csv
+results/figures/ecg_feature_benchmark/overlays/*.png

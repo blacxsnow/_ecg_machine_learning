@@ -175,6 +175,11 @@ keep it in `evaluation_only_records.csv` for validation/testing. Augmented
 records remain training-eligible with a `requires_reconstruction` flag.
 Proposed exclusions are listed separately and are not applied.
 
+The existing Experiment A/B scripts are not modified by this workflow. Their
+next run should consume `training_eligible_records.csv` as the explicit drop
+list; evaluation-only records need a missing-lead strategy before they are used
+for validation/testing.
+
 ## Verified API checks
 
 ```text

@@ -41,6 +41,8 @@ milliseconds, so it is a QRS fiducial rather than an onset/offset.
 - Intervals without a peak: **0**
 - Intervals with more than one peak: **0**
 - Apex outside its interval or non-positive duration: **0**
+- Unmatched/ambiguous event table: `unmatched_ambiguous_events.csv`
+  (header-only; no unmatched or ambiguous QRS events were found)
 - Apex equal to the dominant QRS extremum: **9,360 / 21,843**
   (the manual QRS peak is often not the largest absolute deflection, so it
   is not safe to substitute a simple extremum detector for the annotation)

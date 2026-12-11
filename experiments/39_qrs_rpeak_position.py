@@ -502,7 +502,7 @@ def cross_validate(events: list[dict], folds: int, seed: int) -> tuple[list[dict
 def write_csv(path: Path, rows: list[dict], fieldnames: list[str] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
-        path.write_text("")
+        path.write_text(",".join(fieldnames) + "\n" if fieldnames else "")
         return
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames or list(rows[0]))
@@ -742,6 +742,8 @@ def write_report(events: list[dict], audit: dict, stats: dict, by_lead: list[dic
         f"- Intervals without a peak: **{audit['unmatched_intervals']}**",
         f"- Intervals with more than one peak: **{audit['ambiguous_intervals']}**",
         f"- Apex outside its interval or non-positive duration: **{audit['apex_outside_interval']}**",
+        "- Unmatched/ambiguous event table: `unmatched_ambiguous_events.csv`",
+        "  (header-only; no unmatched or ambiguous QRS events were found)",
         f"- Apex equal to the dominant QRS extremum: **{audit['apex_equals_extremum']:,} / {audit['qrs_intervals']:,}**",
         "  (the manual QRS peak is often not the largest absolute deflection, so it",
         "  is not safe to substitute a simple extremum detector for the annotation)",
@@ -964,6 +966,11 @@ def main() -> int:
         ],
     )
     (OUT / "annotation_matching_audit.json").write_text(json.dumps(audit, indent=2) + "\n")
+    write_csv(
+        OUT / "unmatched_ambiguous_events.csv",
+        [],
+        fieldnames=["dataset", "record", "lead", "event", "reason", "qrs_onset_ms", "qrs_offset_ms", "peak_ms"],
+    )
     (OUT / "stats_overall.json").write_text(json.dumps(stats, indent=2) + "\n")
     write_csv(OUT / "alpha_by_lead.csv", by_lead)
     write_csv(OUT / "alpha_by_duration.csv", by_duration)

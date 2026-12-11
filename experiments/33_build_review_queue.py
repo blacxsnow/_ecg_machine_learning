@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Build a Workbench-compatible review queue from a full-signal audit CSV.
+
+The full-signal audit stores dataset-native identifiers (``record_uid``) and
+absolute source paths. The Workbench addresses records through adapter-specific
+IDs such as ``g1/A0718`` or ``files/p1002/p10021927/s40001297/40001297``.
+
+This script maps audit rows onto the dataset links used by the viewer and writes
+a queue with explicit ``db`` and ``record`` columns. It also chooses a review
+lead from the flagged lead lists when one is available.
+
+Typical use::
+
+    conda run -n medresearch python experiments/33_build_review_queue.py \
+        --input results/tables/full_signal_audit/manual_review_queue.csv \
+        --out results/tables/full_signal_audit/workbench_review_queue.csv
+
+    conda run -n medresearch python experiments/33_build_review_queue.py \
+        --input results/tables/full_signal_audit/manual_review_priority.csv \
+        --out results/tables/full_signal_audit/workbench_review_priority.csv
+
+Row-level output is local-only. Do not commit generated queue files that contain
+ISP or MIMIC identifiers.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import os
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_LINKS = PROJECT_ROOT / "datasets" / "ecg-workbench-links"
+
+# Flags that make a record part of the high-confidence priority subset. This
+# matches the definition used for manual_review_priority.csv.
+PRIORITY_FLAGS = {
+    "load_error",
+    "nonfinite",
+    "digital_rail",
+    "all_zero",
+    "flatline",
+    "lead_count_mismatch",
+    "unit_mismatch",
+    "calibration_mismatch",
+    "manifest_qc",
+    "cache_all_zero",
+}
+
+DEFAULT_12 = [
+    "I", "II", "III", "aVR", "aVL", "aVF",
+    "V1", "V2", "V3", "V4", "V5", "V6",
+]
+LOWER_12 = [lead.lower() for lead in DEFAULT_12]
+UPPER_12 = [lead.upper() for lead in DEFAULT_12]
+
+LEAD_NAMES = {
+    # MIMIC uses the WFDB header order: aVF precedes aVL.
+    "mimic": ["I", "II", "III", "aVR", "aVF", "aVL",
+              "V1", "V2", "V3", "V4", "V5", "V6"],
+    "ikem": ["V1", "V2", "V3", "V4", "V5", "V6", "II", "I"],
+    "incart": UPPER_12,
+    "ptbxl_local": UPPER_12,
+    "ludb": LOWER_12,
+    "isp": LOWER_12,
+    "ptb_local": [lead.lower() for lead in DEFAULT_12] + ["vx", "vy", "vz"],
+    # MIT-BIH lead order varies per record and is resolved in the viewer.
+    "mitdb": [],
+}
+
+QUEUE_FIELDS = [
+    "db",
+    "record",
+    "lead",
+    "lead_index",
+    "dataset",
+    "record_uid",
+    "flags",
+    "priority",
+    "max_p2p",
+    "max_abs",
+    "rail_samples",
+    "nonfinite_samples",
+    "source_path",
+]
+
+
+def _split(value: str | None) -> list[str]:
+    return [item for item in (value or "").split("|") if item]
+
+
+def _truthy(value: str | None) -> bool:
+    return (value or "").strip().lower() in {"1", "true", "yes", "y"}
+
+
+def _load_db_roots(links_dir: Path) -> list[tuple[str, Path]]:
+    roots: list[tuple[str, Path]] = []
+    for entry in sorted(links_dir.iterdir()):
+        if entry.is_dir():
+            roots.append((entry.name, Path(os.path.realpath(entry))))
+    # Longest roots first so nested dataset names cannot shadow one another.
+    roots.sort(key=lambda item: len(str(item[1])), reverse=True)
+    return roots
+
+
+def _audit_path(raw: str, project_root: Path) -> Path:
+    path = Path(raw)
+    if not path.is_absolute():
+        path = project_root / path
+    return Path(os.path.realpath(path))
+
+
+def _strip_signal_suffix(record: str) -> str:
+    for suffix in (".mat", ".dat", ".hea", ".atr"):
+        if record.endswith(suffix):
+            return record[: -len(suffix)]
+    return record
+
+
+def _map_by_path(source_path: str, project_root: Path,
+                 roots: list[tuple[str, Path]]) -> tuple[str, str] | None:
+    path = _audit_path(source_path, project_root)
+    for db, root in roots:
+        try:
+            relative = path.relative_to(root)
+        except ValueError:
+            continue
+        return db, _strip_signal_suffix(relative.as_posix())
+    return None
+
+
+def _map_cohort_uid(record_uid: str) -> tuple[str, str] | None:
+    if record_uid.startswith("challenge:"):
+        remainder = record_uid[len("challenge:"):]
+        parts = remainder.split("/", 1)
+        if len(parts) == 2:
+            return parts[0], parts[1]
+    for prefix, db in (
+        ("chapman:", "chapman"),
+        ("ptbxl:", "ptbxl_local"),
+        ("incart:", "incart"),
+    ):
+        if record_uid.startswith(prefix):
+            identifier = record_uid[len(prefix):]
+            if db == "incart":
+                return db, f"files/{identifier}"
+            return db, identifier
+    if record_uid.startswith("ptb:"):
+        return "ptb_local", record_uid[len("ptb:"):]
+    return None
+
+
+def _resolve_record(row: dict[str, str], project_root: Path,
+                    roots: list[tuple[str, Path]]) -> tuple[str, str] | None:
+    dataset = (row.get("dataset") or "").strip()
+    record_uid = (row.get("record_uid") or "").strip()
+
+    if dataset == "ikem":
+        record = (row.get("source_record_id") or "").strip()
+        return ("ikem", record) if record else None
+
+    mapped = _map_by_path(row.get("source_path") or "", project_root, roots)
+    if mapped:
+        return mapped
+
+    if dataset == "cohort":
+        fallback = _map_cohort_uid(record_uid)
+        if fallback:
+            return fallback
+
+    # Last resort: a direct dataset name plus its source record id.
+    record = (row.get("source_record_id") or "").strip()
+    if dataset and record:
+        return dataset, record
+    return None
+
+
+def _lead_index(row: dict[str, str]) -> int | None:
+    for column in ("rail_leads", "nonfinite_leads", "flatline_leads"):
+        values = _split(row.get(column))
+        if values:
+            try:
+                return int(values[0])
+            except ValueError:
+                continue
+    return None
+
+
+def _lead_name(db: str, index: int | None) -> str:
+    if index is None:
+        return ""
+    names = LEAD_NAMES.get(db, DEFAULT_12)
+    if 0 <= index < len(names):
+        return names[index]
+    return ""
+
+
+def _priority(row: dict[str, str]) -> bool:
+    if "priority" in row:
+        return _truthy(row.get("priority"))
+    return bool(set(_split(row.get("flags"))) & PRIORITY_FLAGS)
+
+
+def _validate(row: dict[str, str], roots: dict[str, Path]) -> str | None:
+    db = row["db"]
+    record = row["record"]
+    if db == "ikem":
+        return None
+    root = roots.get(db)
+    if root is None:
+        return f"unknown db {db}"
+    for candidate in (root / record, root / f"{record}.hea"):
+        if candidate.exists():
+            return None
+    return f"missing {db}/{record}"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--input",
+        default="results/tables/full_signal_audit/manual_review_queue.csv",
+        help="Audit CSV to normalise (queue or priority file).",
+    )
+    parser.add_argument(
+        "--out",
+        default="results/tables/full_signal_audit/workbench_review_queue.csv",
+        help="Destination CSV.",
+    )
+    parser.add_argument(
+        "--links",
+        default=str(DEFAULT_LINKS),
+        help="Workbench dataset-links directory.",
+    )
+    parser.add_argument(
+        "--validate",
+        action="store_true",
+        help="Check that each mapped record has a readable WFDB header.",
+    )
+    parser.add_argument(
+        "--quiet",
+        action="store_true",
+        help="Suppress the per-dataset summary.",
+    )
+    args = parser.parse_args()
+
+    project_root = PROJECT_ROOT
+    links_dir = Path(args.links)
+    source = Path(args.input)
+    if not source.is_absolute():
+        source = project_root / source
+    destination = Path(args.out)
+    if not destination.is_absolute():
+        destination = project_root / destination
+
+    if not source.exists():
+        raise SystemExit(f"input not found: {source}")
+    if not links_dir.is_dir():
+        raise SystemExit(f"dataset links not found: {links_dir}")
+
+    roots = _load_db_roots(links_dir)
+    root_map = dict(roots)
+
+    rows: list[dict[str, str]] = []
+    skipped: list[str] = []
+    with source.open(newline="", encoding="utf-8") as handle:
+        for raw in csv.DictReader(handle):
+            mapped = _resolve_record(raw, project_root, roots)
+            if mapped is None:
+                skipped.append(f"{raw.get('dataset')}:{raw.get('record_uid')}")
+                continue
+            db, record = mapped
+            index = _lead_index(raw)
+            flags = raw.get("flags") or ""
+            rows.append({
+                "db": db,
+                "record": record,
+                "lead": _lead_name(db, index),
+                "lead_index": "" if index is None else str(index),
+                "dataset": raw.get("dataset") or db,
+                "record_uid": raw.get("record_uid") or "",
+                "flags": flags,
+                "priority": "1" if _priority(raw) else "0",
+                "max_p2p": raw.get("max_p2p") or "",
+                "max_abs": raw.get("max_abs") or "",
+                "rail_samples": raw.get("rail_samples") or "",
+                "nonfinite_samples": raw.get("nonfinite_samples") or "",
+                "source_path": raw.get("source_path") or "",
+            })
+
+    rows.sort(key=lambda row: (
+        0 if row["priority"] == "1" else 1,
+        row["db"],
+        row["record"],
+    ))
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=QUEUE_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    if not args.quiet:
+        by_db: dict[str, list[int]] = {}
+        for row in rows:
+            counts = by_db.setdefault(row["db"], [0, 0])
+            counts[0] += 1
+            if row["priority"] == "1":
+                counts[1] += 1
+        print(f"wrote {len(rows):,} rows to {destination}")
+        for db in sorted(by_db):
+            total, priority = by_db[db]
+            print(f"  {db:24s} {total:7,d} total {priority:7,d} priority")
+        if skipped:
+            print(f"skipped {len(skipped):,} unmapped rows")
+            for item in skipped[:10]:
+                print(f"  {item}")
+
+    if args.validate:
+        missing = []
+        for row in rows:
+            problem = _validate(row, root_map)
+            if problem:
+                missing.append(problem)
+                if len(missing) >= 20:
+                    break
+        if missing:
+            print(f"validation: {len(missing) if len(missing) >= 20 else len(missing)} problems shown")
+            for item in missing[:20]:
+                print(f"  {item}")
+            return 1
+        print("validation: all mapped records resolved")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

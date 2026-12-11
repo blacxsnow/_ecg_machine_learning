@@ -18,6 +18,14 @@ if [ ! -d "$LINKS" ]; then
 fi
 
 export ECG_DATA_DIR="$LINKS"
+
+# Optional signal-audit review queue. Point ECG_REVIEW_QUEUE at another CSV to
+# use a different queue; the viewer starts without one when the file is absent.
+REVIEW_QUEUE="${ECG_REVIEW_QUEUE:-$ROOT/results/tables/full_signal_audit/workbench_review_queue.csv}"
+if [ -f "$REVIEW_QUEUE" ]; then
+  export ECG_REVIEW_QUEUE="$REVIEW_QUEUE"
+fi
+
 cd "$WORKBENCH"
 exec conda run --no-capture-output -n medresearch \
   python -m workbench.app --host 127.0.0.1 --port 5001 "$@"

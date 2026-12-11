@@ -833,6 +833,11 @@ GitHub source tarballs do **not** include submodule contents. If you use a
 tarball, clone the standalone workbench repository separately or obtain the
 pinned commit manually. See `docs/references/ecg-workbench-integration.md`.
 
+The viewer can open a signal-audit review queue directly. Build one from the
+local audit tables with `experiments/33_build_review_queue.py`, then pass it
+with `--review-queue` or `ECG_REVIEW_QUEUE`. Queue outputs contain row-level
+ISP/MIMIC identifiers and are local-only.
+
 ## Principal output locations
 
 | Path | Contents |

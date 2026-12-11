@@ -1,7 +1,7 @@
 # ECG Workbench Integration — Challenge 2020 Manual Audit
 
 - **Upstream repo:** <https://github.com/blacxsnow/ecg-workbench>
-- **Git submodule:** `tools/ecg-workbench/` (pinned at `d77f153`; the upstream repository is the URL above)
+- **Git submodule:** `tools/ecg-workbench/` (pinned at `ec91e4b`; the upstream repository is the URL above)
 - **Dataset links:** `datasets/ecg-workbench-links/` (symlinks; ignored by Git)
 - **Launcher:** `tools/run-ecg-workbench.sh`
 - **URL:** <http://127.0.0.1:5001>
@@ -123,18 +123,57 @@ conda run -n medresearch python experiments/33_build_review_queue.py \
   --validate
 ```
 
-The output adds `db`, `record`, `lead`, `lead_index` and `priority` columns.
-`--validate` checks that every mapped record has a readable WFDB header; IKEM
-is skipped because it is read from HDF5. The priority subset is 14,407 rows;
-the full queue is 50,540 rows. Both contain ISP/MIMIC row-level identifiers and
-are local-only.
+The output adds `db`, `record`, `lead`, `lead_index`, `flagged_leads`,
+`flagged_lead_indices` and `priority` columns. `--validate` checks that every
+mapped record has a readable WFDB header; IKEM is skipped because it is read
+from HDF5. The priority subset is 14,407 rows; the full queue is 50,540 rows.
+Both contain ISP/MIMIC row-level identifiers and are local-only.
 
 The viewer reads the queue with `--review-queue` or `ECG_REVIEW_QUEUE` and
-stores reviewed/skipped state separately from exclusion flags in
-`~/.config/ecg-workbench/review_status.json` (override with
-`--review-status`). The Review queue panel supports dataset, flag, priority and
-free-text filters; `n`/`p` step through the queue, `r` marks reviewed, and `x`
-skips. Selecting a row opens the record and flagged lead directly.
+stores per-lead decisions in
+`~/.config/ecg-workbench/lead_decisions.json` (override with
+`--lead-decisions`). Each lead gets a binary `INCLUDE` / `EXCLUDE` decision.
+The Review queue panel supports dataset, flag, lead-decision, special-case,
+priority and free-text filters. Selecting a row opens the record and flagged
+lead directly.
+
+### Double-layer validation
+
+An `EXCLUDE` is accepted only after two layers:
+
+1. **Automated signal check** — the flagged lead is re-read and tested for
+   flatline, non-finite samples, all-zero, low/high amplitude, and digital rail
+   values where the units are known.
+2. **Manual confirmation** — if the automated check does not reproduce the
+   flag, or cannot check it, the decision is stored as `PROPOSED` and is not
+   used as an effective exclusion until explicitly confirmed.
+
+Unconfirmed exclusions are retained in the decision file and exported
+separately. This prevents false-positive audit flags from silently removing
+usable leads or records.
+
+### Augmented limb leads
+
+For `III`, `aVR`, `aVL`, `aVF`, an excluded lead is marked `AUGMENTED` only
+when both `I` and `II` are present, are not in the record's flagged-lead set,
+and are not themselves excluded. The lead is then reconstructed from I and II.
+If either source lead becomes flagged or excluded, the augmented flag is
+cleared.
+
+### Training and evaluation manifests
+
+`experiments/34_lead_decision_manifests.py` joins the exported decision CSV to
+the frozen cohort manifest and writes local-only manifests:
+
+```bash
+conda run -n medresearch python experiments/34_lead_decision_manifests.py \
+  --decisions results/tables/lead_decisions/workbench_lead_decisions.csv
+```
+
+Confirmed non-augmented exclusions make a record ineligible for training but
+keep it in `evaluation_only_records.csv` for validation/testing. Augmented
+records remain training-eligible with a `requires_reconstruction` flag.
+Proposed exclusions are listed separately and are not applied.
 
 ## Verified API checks
 
@@ -154,6 +193,12 @@ skips. Selecting a row opens the record and flagged lead directly.
   -> 2,570 samples, 1,233 null (defect onset)
 /api/review?priority=1&limit=1
   -> configured=true, total=14,407, stats.priority_total=14,407
+/api/review/lead  POST decision=exclude
+  -> auto_status=confirmed, requires_confirmation=false
+/api/review/lead  POST decision=exclude with unknown auto check
+  -> auto_status=unknown, requires_confirmation=true
+/api/review/leads/export
+  -> CSV with decision, confirmed, auto_status and augmented columns
 ```
 
 No `NaN` token is present in the JSON responses.

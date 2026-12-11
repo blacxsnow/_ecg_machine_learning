@@ -54,6 +54,7 @@ results/tables/external_ecg_datasets_audit/local_only/
 # Full-signal audit tables and Workbench queues contain row-level ISP/MIMIC
 # identifiers; keep them local.
 results/tables/full_signal_audit
+results/tables/lead_decisions
 
 # ECG feature benchmark: row-level ISP/MIMIC-derived outputs stay local.
 results/tables/ecg_feature_benchmark/local_only/

@@ -47,6 +47,7 @@ def test_review_queue_filters_and_tracks_status(tmp_path, monkeypatch):
 
     monkeypatch.setenv("ECG_REVIEW_QUEUE", str(queue))
     monkeypatch.setenv("ECG_REVIEW_STATUS", str(status))
+    monkeypatch.setenv("ECG_LEAD_DECISIONS", str(tmp_path / "leads.json"))
     review._QUEUE_CACHE.clear()
 
     path, loaded = review.load_queue()
@@ -63,3 +64,34 @@ def test_review_queue_filters_and_tracks_status(tmp_path, monkeypatch):
     assert stats["priority_done"] == 1
 
     review._QUEUE_CACHE.clear()
+
+
+def test_lead_decision_and_augmented_flag(tmp_path, monkeypatch):
+    monkeypatch.setenv("ECG_LEAD_DECISIONS", str(tmp_path / "leads.json"))
+    available = [
+        "I", "II", "III", "aVR", "aVL", "aVF",
+        "V1", "V2", "V3", "V4", "V5", "V6",
+    ]
+    review.set_lead_decision(
+        "chapman", "WFDBRecords/01/014/JS00459", "III", 2,
+        flags="flatline", decision="exclude",
+        available_leads=available, flagged_leads=["III"],
+        auto_status="confirmed", confirmed=True,
+    )
+    entry = review.lead_decision_entries()[
+        "chapman::WFDBRecords/01/014/JS00459::#2"
+    ]
+    assert entry["augmented"] is True
+    assert "I and II" in entry["augment_reason"]
+
+    review.set_lead_decision(
+        "chapman", "WFDBRecords/01/014/JS00459", "I", 0,
+        flags="", decision="exclude",
+        available_leads=available, flagged_leads=["III"],
+        auto_status="unknown", confirmed=True,
+    )
+    entry = review.lead_decision_entries()[
+        "chapman::WFDBRecords/01/014/JS00459::#2"
+    ]
+    assert entry["augmented"] is False
+    assert "source lead I is excluded" in entry["augment_reason"]

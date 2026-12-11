@@ -74,6 +74,8 @@ QUEUE_FIELDS = [
     "record",
     "lead",
     "lead_index",
+    "flagged_leads",
+    "flagged_lead_indices",
     "dataset",
     "record_uid",
     "flags",
@@ -104,10 +106,10 @@ def _load_db_roots(links_dir: Path) -> list[tuple[str, Path]]:
     return roots
 
 
-def _audit_path(raw: str, project_root: Path) -> Path:
+def _audit_path(raw: str, source_root: Path) -> Path:
     path = Path(raw)
     if not path.is_absolute():
-        path = project_root / path
+        path = source_root / path
     return Path(os.path.realpath(path))
 
 
@@ -118,9 +120,9 @@ def _strip_signal_suffix(record: str) -> str:
     return record
 
 
-def _map_by_path(source_path: str, project_root: Path,
+def _map_by_path(source_path: str, source_root: Path,
                  roots: list[tuple[str, Path]]) -> tuple[str, str] | None:
-    path = _audit_path(source_path, project_root)
+    path = _audit_path(source_path, source_root)
     for db, root in roots:
         try:
             relative = path.relative_to(root)
@@ -151,7 +153,7 @@ def _map_cohort_uid(record_uid: str) -> tuple[str, str] | None:
     return None
 
 
-def _resolve_record(row: dict[str, str], project_root: Path,
+def _resolve_record(row: dict[str, str], source_root: Path,
                     roots: list[tuple[str, Path]]) -> tuple[str, str] | None:
     dataset = (row.get("dataset") or "").strip()
     record_uid = (row.get("record_uid") or "").strip()
@@ -160,7 +162,7 @@ def _resolve_record(row: dict[str, str], project_root: Path,
         record = (row.get("source_record_id") or "").strip()
         return ("ikem", record) if record else None
 
-    mapped = _map_by_path(row.get("source_path") or "", project_root, roots)
+    mapped = _map_by_path(row.get("source_path") or "", source_root, roots)
     if mapped:
         return mapped
 
@@ -194,6 +196,28 @@ def _lead_name(db: str, index: int | None) -> str:
     if 0 <= index < len(names):
         return names[index]
     return ""
+
+
+def _lead_indices(row: dict[str, str]) -> list[int]:
+    """Union of all flagged lead indices, sorted by signal position."""
+    indices: set[int] = set()
+    for column in ("rail_leads", "nonfinite_leads", "flatline_leads"):
+        for value in _split(row.get(column)):
+            try:
+                indices.add(int(value))
+            except ValueError:
+                continue
+    return sorted(indices)
+
+
+def _lead_names(db: str, indices: list[int]) -> list[str]:
+    names = LEAD_NAMES.get(db, DEFAULT_12)
+    if not names:
+        return []
+    return [
+        names[index] if 0 <= index < len(names) else ""
+        for index in indices
+    ]
 
 
 def _priority(row: dict[str, str]) -> bool:
@@ -234,6 +258,14 @@ def main() -> int:
         help="Workbench dataset-links directory.",
     )
     parser.add_argument(
+        "--source-root",
+        default="",
+        help=(
+            "Root that relative audit source paths are resolved against. "
+            "Defaults to the parent of the linked datasets directory."
+        ),
+    )
+    parser.add_argument(
         "--validate",
         action="store_true",
         help="Check that each mapped record has a readable WFDB header.",
@@ -261,23 +293,31 @@ def main() -> int:
 
     roots = _load_db_roots(links_dir)
     root_map = dict(roots)
+    if args.source_root:
+        source_root = Path(args.source_root).expanduser().resolve()
+    else:
+        source_root = Path(os.path.realpath(links_dir)).parent.parent
 
     rows: list[dict[str, str]] = []
     skipped: list[str] = []
     with source.open(newline="", encoding="utf-8") as handle:
         for raw in csv.DictReader(handle):
-            mapped = _resolve_record(raw, project_root, roots)
+            mapped = _resolve_record(raw, source_root, roots)
             if mapped is None:
                 skipped.append(f"{raw.get('dataset')}:{raw.get('record_uid')}")
                 continue
             db, record = mapped
             index = _lead_index(raw)
+            indices = _lead_indices(raw)
+            flagged_names = _lead_names(db, indices)
             flags = raw.get("flags") or ""
             rows.append({
                 "db": db,
                 "record": record,
                 "lead": _lead_name(db, index),
                 "lead_index": "" if index is None else str(index),
+                "flagged_leads": "|".join(name for name in flagged_names if name),
+                "flagged_lead_indices": "|".join(str(item) for item in indices),
                 "dataset": raw.get("dataset") or db,
                 "record_uid": raw.get("record_uid") or "",
                 "flags": flags,

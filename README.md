@@ -835,8 +835,11 @@ pinned commit manually. See `docs/references/ecg-workbench-integration.md`.
 
 The viewer can open a signal-audit review queue directly. Build one from the
 local audit tables with `experiments/33_build_review_queue.py`, then pass it
-with `--review-queue` or `ECG_REVIEW_QUEUE`. Queue outputs contain row-level
-ISP/MIMIC identifiers and are local-only.
+with `--review-queue` or `ECG_REVIEW_QUEUE`. Each flagged lead gets a binary
+`INCLUDE` / `EXCLUDE` decision with an automated signal re-check and a manual
+confirmation when the automation disagrees. `III`/`aVR`/`aVL`/`aVF` exclusions
+can be marked `AUGMENTED` and reconstructed from clean `I`/`II`. Queue outputs
+contain row-level ISP/MIMIC identifiers and are local-only.
 
 ## Principal output locations
 

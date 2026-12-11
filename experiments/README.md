@@ -16,9 +16,14 @@ Outputs go to `results/tables/` and `results/figures/`.
   Trains on folds 1-8, evaluates fold 9. Supports `--max-train`,
   `--max-validation` and `--k` for smoke runs.
 - `33_build_review_queue.py` — converts a full-signal audit CSV into the
-  Workbench review-queue format (`db`, `record`, `lead`, `priority`). Requires
-  the local audit tables under `results/tables/full_signal_audit/` and the
-  viewer dataset links; generated queues are local-only.
+  Workbench review-queue format (`db`, `record`, `lead`, `flagged_leads`,
+  `priority`). Requires the local audit tables under
+  `results/tables/full_signal_audit/` and the viewer dataset links; generated
+  queues are local-only.
+- `34_lead_decision_manifests.py` — joins exported Workbench lead decisions to
+  the frozen cohort manifest and writes training-eligible, training-excluded,
+  evaluation-only and augmented-lead manifests. Generated tables are
+  local-only; the aggregate report is safe to publish.
 - A 100 Hz versus 500 Hz comparison is not implemented yet. It is recorded as
   an open question, not as a completed experiment.
 - Paced versus non-paced analysis is not implemented yet. The archived notebook

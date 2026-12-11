@@ -90,9 +90,10 @@ Source: `third_party/evaluation-2020/`.
 | `chapman` | `../ecg-arrhythmia-1.0.0/a-large-scale-...` | 45,152 |
 | `ptbxl_local` | `../ptb-xl-a-large-publicly-available-...` | 43,597 (100 Hz + 500 Hz records) |
 
-The local PTB-XL 1.0.3 copy is not linked: it has no root `RECORDS` file and
-the upstream `PTBXLAdapter` expects one. The Challenge `ptb-xl` source is used
-instead.
+The local PTB-XL 1.0.3 release is linked as `ptbxl_local`. Its adapter lists
+both the 100 Hz and 500 Hz record trees, so its count is 43,597 rather than the
+21,799 unique 12-lead recordings. The Challenge `ptb-xl` source remains linked
+separately for the Challenge projection.
 
 ## Launch
 
@@ -111,8 +112,12 @@ pinned submodule in the `medresearch` Conda environment.
 ## Verified API checks
 
 ```text
-/api/config  -> data_dir=.../datasets/ecg-workbench-links, dataset_count=7
-/api/dbs     -> 6 Challenge sources + ptb_local with correct counts
+/api/config  -> data_dir=.../datasets/ecg-workbench-links, dataset_count=16
+/api/dbs     -> brugada 363, chapman 45,152, cpsc_2018 6,877,
+                cpsc_2018_extra 3,453, georgia 10,344, ikem 98,130,
+                incart 75, isp 475, ludb 200, mimic 800,035, mitdb 48,
+                ptb 516, ptb-xl 21,837, ptb_local 549, ptbxl_local 43,597,
+                st_petersburg_incart 74
 /api/records?db=st_petersburg_incart&q=I0002 -> g1/I0002
 /api/diagnosis?db=st_petersburg_incart&record=g1/I0002
   -> CHD, VTrig, VPVC (all unscored)

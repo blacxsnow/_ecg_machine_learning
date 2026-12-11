@@ -715,6 +715,7 @@ ecg_machine_learning/
 │
 ├── tools/
 │   ├── ecg-workbench/           # ECG viewer (Git submodule)
+│   ├── setup-workbench.sh       # initialise the pinned viewer submodule
 │   └── run-ecg-workbench.sh
 │
 ├── tests/                       # Automated tests
@@ -820,9 +821,17 @@ The ECG viewer is served locally at `http://127.0.0.1:5001`. It includes a
 Challenge 2020 adapter supporting nested `g*` directories, MATLAB-v4
 `.mat`/`.hea` records, NaN-safe JSON and SNOMED label mapping. The viewer is a
 Git submodule pinned to the standalone
-[ecg-workbench](https://github.com/blacxsnow/ecg-workbench) repository; run
-`tools/setup-workbench.sh` after cloning (or clone with
-`--recurse-submodules`). See `docs/references/ecg-workbench-integration.md`.
+[ecg-workbench](https://github.com/blacxsnow/ecg-workbench) repository:
+
+```bash
+git clone --recurse-submodules <repository-url>
+# or, after a normal clone:
+tools/setup-workbench.sh
+```
+
+GitHub source tarballs do **not** include submodule contents. If you use a
+tarball, clone the standalone workbench repository separately or obtain the
+pinned commit manually. See `docs/references/ecg-workbench-integration.md`.
 
 ## Principal output locations
 

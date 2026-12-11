@@ -7,8 +7,14 @@ from pathlib import Path
 
 import h5py
 import numpy as np
+import pytest
 
 WORKBENCH = Path(__file__).resolve().parents[1] / "tools/ecg-workbench"
+if not (WORKBENCH / "workbench/adapters/ikem_adapter.py").exists():
+    pytest.skip(
+        "ECG Workbench submodule is not initialised; run tools/setup-workbench.sh",
+        allow_module_level=True,
+    )
 sys.path.insert(0, str(WORKBENCH))
 
 from workbench.adapters.ikem_adapter import IKEMAdapter  # noqa: E402

@@ -172,8 +172,13 @@ is metadata, not a human beat annotation, and only two detectors were run.
 
 - MIMIC pilot and selected annotated overlays: **211** figures under
   `results/figures/ventricular_localisation/overlays/` (local-only).
-- Each record has a full-recording plot (0.2 s grid) and a focused complex
-  plot (0.1 s grid), with lead, model, onset/offset and RR labels.
+- Each record has a full-recording plot (0.2 s grid) and a focused beat
+  plot (0.1 s grid). The focus window runs from the T-end of the previous
+  beat to the P-onset of the next beat (RR-midpoint fallback, 0.5-2.5 s
+  clamp), so exactly one full P-QRS-T complex is shown.
+- Focused plots draw one narrow lane per model at coincident event times
+  and add a model-by-time strip below the waveform, so overlapped
+  detections remain distinguishable.
 - `manual_review_candidates.csv` lists records with low consensus F1,
   large machine-HR disagreement, missing RR or physiology flags.
 - `strategy_f1.png`, `agreement_precision.png`, `hr_error_by_dataset.png`

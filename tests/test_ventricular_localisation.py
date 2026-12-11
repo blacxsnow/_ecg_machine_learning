@@ -106,3 +106,25 @@ def test_alpha_for_lead_mapping():
     assert module.alpha_for("MLII", fit) == 0.47
     assert module.alpha_for("V5", fit) == 0.47
     assert module.alpha_for("unknown", fit) == 0.43
+
+def test_focus_target_and_window():
+    consensus = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5]
+    target = module.choose_focus_target(consensus, 7.0)
+    assert target == 3.5
+
+    boundary = {
+        "T_offset": [0.9, 1.9, 2.9, 3.86, 4.9],
+        "P_onset": [0.25, 1.25, 2.25, 3.25, 4.26, 5.27],
+    }
+    start, end, mode = module.focus_window(target, consensus, boundary, 7.0)
+    assert mode == "T-end -> P-onset"
+    assert abs(start - (2.9 - 0.02)) < 1e-9
+    assert abs(end - (4.26 + 0.02)) < 1e-9
+    assert start < target < end
+
+    # Missing boundaries fall back to RR midpoints.
+    start, end, mode = module.focus_window(target, consensus, {}, 7.0)
+    assert mode == "RR midpoints"
+    assert abs(start - 2.98) < 1e-9
+    assert abs(end - 4.02) < 1e-9
+

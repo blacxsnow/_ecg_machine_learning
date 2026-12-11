@@ -391,13 +391,19 @@ For the 200-record MIMIC pilot and selected annotated records:
 
 - **Full-recording plot**: 0.2 s grid, waveform, QRS shading (YOLO), model
   markers, RR labels, HR in the title, fs and duration.
-- **Focused-complex plot**: 0.1 s grid, ±0.45 s around the median event,
-  vertically offset markers for each model, QRS label and reference marker.
+- **Focused-beat plot**: 0.1 s grid. The target is a real interior consensus
+  beat nearest the recording midpoint, never the median of an even event list.
+  The window runs from the **T-end of the previous beat** to the **P-onset of
+  the next beat** (YOLO boundaries), with RR-midpoint fallback and a 0.5–2.5 s
+  clamp. It therefore contains exactly one full P–QRS–T complex.
+- Coincident detections are drawn as **one narrow vertical lane per model**
+  (`draw_strategy_sticks`), and a model-by-time strip below the waveform lists
+  every strategy as a separate row. This replaces vertically offset markers,
+  which hid models that agreed at the same sample.
 
-Markers are offset vertically because all models usually agree within a few
-milliseconds; offsetting preserves the time axis while making agreement
-visible. `manual_review_candidates.csv` lists records with low consensus F1,
-large machine-HR disagreement, missing RR or physiology flags.
+`manual_review_candidates.csv` lists records with low consensus F1, large
+machine-HR disagreement, missing RR, physiology flags, cross-strategy event
+count disagreement, or isolated NeuroKit2 P/T events.
 
 ---
 
@@ -462,7 +468,7 @@ focused).
 
 ## 7. Validation performed
 
-- **Unit tests**: 9 tests for annotation parsing, percentiles, ICC, alpha
+- **Unit tests**: 10 tests for annotation parsing, percentiles, ICC, alpha
   fitting/prediction, interval pairing, clustering, matching, RR/HR, edge
   policies, fusion, reconciliation and lead mapping.
 - **End-to-end row counts**: 111,880 raw events → 83,947 fused → 178,193
@@ -485,7 +491,14 @@ Bugs found and fixed during validation:
    benchmark-consistent zone clipping (PPV 0.95–1.00).
 3. **XQRS family naming mismatch** (`wfdb_xqrs` vs `xqrs`) removed XQRS from the
    comparison. Fixed with an explicit family-to-strategy map.
-4. **Overlay marker overlap** hid agreement; fixed with vertical offsets.
+4. **Overlay marker overlap** hid agreement; fixed with model lanes and a
+   model-by-time strip.
+5. **Focus window centred between beats** when the consensus list had an even
+   length (median of two beats), hiding the true QRS. Fixed by selecting an
+   actual interior beat and using T-end→P-onset boundaries.
+6. **Single-detector P/T oversensing** was invisible in the candidate list;
+   `mimic_0189` is now flagged via event-count disagreement and isolated-P/T
+   rules.
 
 ---
 

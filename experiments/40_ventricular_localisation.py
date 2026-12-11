@@ -705,7 +705,133 @@ def run_ikem_pilot(n: int, fit: dict) -> tuple[list[dict], list[dict]]:
     return events, hr_rows
 
 
-def plot_overlays(reconciled: list[dict], raw: list[dict], references: dict, limit: int = 0) -> list[dict]:
+STRATEGY_COLORS = {
+    "xqrs": "#c62828",
+    "neurokit2": "#1565c0",
+    "openecg_rpeak": "#00897b",
+    "openecg_est": "#00acc1",
+    "yolo_est": "#ef6c00",
+    "semiseg_est": "#8d6e63",
+    "consensus2": "#2e7d32",
+    "consensus3": "#66bb6a",
+    "detector_union": "#6a1b9a",
+    "detector_plus_rescue": "#ab47bc",
+}
+STRATEGY_ORDER = [
+    "xqrs", "neurokit2", "openecg_rpeak", "openecg_est", "yolo_est",
+    "semiseg_est", "consensus2", "consensus3", "detector_union",
+    "detector_plus_rescue",
+]
+
+
+def load_boundary_times() -> dict:
+    """Load YOLO P_onset/T_offset times for display-window boundaries."""
+    import polars as pl
+
+    frame = pl.read_csv(
+        BENCH / "predictions.csv",
+        schema_overrides={"record_id": pl.Utf8},
+        infer_schema_length=20000,
+    ).filter(
+        pl.col("status") == "ok",
+        pl.col("model") == "yolo1d",
+        pl.col("feature").is_in(["P_onset", "T_offset"]),
+    )
+    out: dict[tuple[str, str, str], dict[str, list[float]]] = defaultdict(
+        lambda: {"P_onset": [], "T_offset": []}
+    )
+    for row in frame.iter_rows(named=True):
+        key = (row["dataset"], row["record_id"], str(row["lead"]).lower())
+        out[key][row["feature"]].append(float(row["time_ms"]) / 1000.0)
+    return out
+
+
+def choose_focus_target(consensus: list[float], duration: float) -> float | None:
+    """Pick an actual interior consensus beat near the recording midpoint."""
+    times = sorted(consensus)
+    if not times:
+        return None
+    if len(times) < 3:
+        return times[len(times) // 2]
+    interior = times[1:-1]
+    midpoint = 0.5 * duration
+    return min(interior, key=lambda value: (abs(value - midpoint), value))
+
+
+def focus_window(target: float, consensus: list[float],
+                 boundary: dict, duration: float) -> tuple[float, float, str]:
+    """Window from T-end of the previous beat to P-onset of the next beat.
+
+    Falls back to RR midpoints, then to a fixed +/-0.45 s window.  The
+    resulting window contains exactly one full P-QRS-T complex.
+    """
+    times = sorted(consensus)
+    try:
+        index = times.index(target)
+    except ValueError:
+        index = None
+    start = end = None
+    mode = "fixed +/-0.45 s"
+    if index is not None and 0 < index < len(times) - 1:
+        previous, following = times[index - 1], times[index + 1]
+        t_ends = [value for value in boundary.get("T_offset", []) if previous < value < target]
+        p_onsets = [value for value in boundary.get("P_onset", []) if target < value < following]
+        if t_ends:
+            start = max(t_ends)
+        if p_onsets:
+            end = min(p_onsets)
+        if start is not None and end is not None:
+            mode = "T-end -> P-onset"
+        else:
+            start = 0.5 * (previous + target)
+            end = 0.5 * (target + following)
+            mode = "RR midpoints"
+    if start is None or end is None:
+        start, end = target - 0.45, target + 0.45
+        mode = "fixed +/-0.45 s"
+    start -= 0.02
+    end += 0.02
+    width = end - start
+    if width < 0.50:
+        start, end = target - 0.25, target + 0.25
+        mode += " (min width)"
+    elif width > 2.50:
+        start, end = target - 1.25, target + 1.25
+        mode += " (max width)"
+    return max(0.0, start), min(duration, end), mode
+
+
+def draw_strategy_sticks(ax, strategies: dict, times, signal, start: float, end: float) -> None:
+    """Draw one narrow lane per model at each coincident event time."""
+    window = (times >= start) & (times <= end)
+    if not window.any():
+        return
+    baseline = float(np.median(signal[window]))
+    events = sorted(
+        (value, strategy)
+        for strategy in STRATEGY_ORDER
+        for value in strategies.get(strategy, [])
+        if start <= value <= end
+    )
+    if not events:
+        return
+    clusters: list[tuple[float, list[str]]] = []
+    for value, strategy in events:
+        if clusters and abs(value - clusters[-1][0]) <= 0.025:
+            clusters[-1][1].append(strategy)
+        else:
+            clusters.append((value, [strategy]))
+    lane = 0.0015
+    for value, names in clusters:
+        ordered = [name for name in STRATEGY_ORDER if name in set(names)]
+        for position, name in enumerate(ordered):
+            x = value + (position - (len(ordered) - 1) / 2.0) * lane
+            y = float(np.interp(value, times, signal))
+            ax.vlines(x, baseline, y, color=STRATEGY_COLORS[name], linewidth=1.1, zorder=6)
+
+
+def plot_overlays(reconciled: list[dict], raw: list[dict], references: dict,
+                  boundaries: dict | None = None, limit: int = 0) -> list[dict]:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -764,6 +890,12 @@ def plot_overlays(reconciled: list[dict], raw: list[dict], references: dict, lim
         strategies = defaultdict(list)
         for row in rows:
             strategies[row["strategy"]].append(row["time_ms"] / 1000.0)
+        boundary = (boundaries or {}).get((dataset, record, str(lead_name).lower()), {})
+        if not boundary:
+            for key, value in (boundaries or {}).items():
+                if key[0] == dataset and key[1] == record:
+                    boundary = value
+                    break
         refs = [value / 1000.0 for value in reference_events(references, dataset, record)]
         qrs = [
             (event["onset_ms"] / 1000.0, event["offset_ms"] / 1000.0)
@@ -780,17 +912,13 @@ def plot_overlays(reconciled: list[dict], raw: list[dict], references: dict, lim
         ax.plot(times, signal, color="#1a1a1a", linewidth=0.55, label=f"ECG {lead_name}")
         for onset, offset in qrs:
             ax.axvspan(onset, offset, color="#f0c419", alpha=0.18, linewidth=0)
-        colors = {
-            "xqrs": "#c62828",
-            "neurokit2": "#1565c0",
-            "consensus2": "#2e7d32",
-            "detector_union": "#6a1b9a",
-            "yolo_est": "#ef6c00",
-        }
-        for strategy, values in strategies.items():
-            if strategy not in colors:
+        full_order = ["xqrs", "neurokit2", "openecg_rpeak", "consensus2",
+                      "detector_union", "yolo_est"]
+        for strategy in full_order:
+            values = strategies.get(strategy)
+            if not values:
                 continue
-            ax.vlines(values, ax.get_ylim()[0], ax.get_ylim()[1], colors=colors[strategy],
+            ax.vlines(values, ax.get_ylim()[0], ax.get_ylim()[1], colors=STRATEGY_COLORS[strategy],
                       linewidth=1.0, alpha=0.8, label=f"{strategy} ({len(values)})")
         if refs:
             ax.plot(refs, np.interp(refs, times, signal), "k|", markersize=12, label=f"reference ({len(refs)})")
@@ -816,40 +944,55 @@ def plot_overlays(reconciled: list[dict], raw: list[dict], references: dict, lim
         fig.savefig(full_path)
         plt.close(fig)
 
-        center = float(np.median(consensus)) if consensus else float(np.median(times))
-        start = max(0.0, center - 0.45)
-        end = min(duration, center + 0.45)
+        target = choose_focus_target(consensus, duration)
+        if target is None:
+            continue
+        start, end, window_mode = focus_window(target, consensus, boundary, duration)
         mask = (times >= start) & (times <= end)
-        fig, ax = plt.subplots(figsize=(13, 6), dpi=130)
-        ax.plot(times[mask], signal[mask], color="#1a1a1a", linewidth=1.0, label=f"ECG {lead_name}")
+        fig = plt.figure(figsize=(14.5, 7.8), dpi=130)
+        grid = fig.add_gridspec(2, 1, height_ratios=[4.0, 1.7], hspace=0.08)
+        ax = fig.add_subplot(grid[0])
+        strip = fig.add_subplot(grid[1], sharex=ax)
+        ax.plot(times[mask], signal[mask], color="#1a1a1a", linewidth=1.0)
         for onset, offset in qrs:
             if onset >= start and offset <= end:
                 ax.axvspan(onset, offset, color="#f0c419", alpha=0.2, linewidth=0)
-                ax.text(0.5 * (onset + offset), ax.get_ylim()[1] * 0.95, "QRS", ha="center", fontsize=7)
-        yspan = float(np.ptp(signal[mask])) or 1.0
-        order = ["xqrs", "neurokit2", "consensus2", "detector_union", "yolo_est"]
-        present = [name for name in order if name in strategies]
-        for position, strategy in enumerate(present):
-            values = [value for value in strategies[strategy] if start <= value <= end]
-            if not values:
-                continue
-            offset = 0.05 * yspan * (position + 1)
-            ax.scatter(values, np.interp(values, times, signal) + offset, s=45, marker="v",
-                       color=colors[strategy], edgecolor="white", linewidth=0.4, label=strategy, zorder=5)
-        ax.text(0.01, 0.99, "markers offset vertically for visibility",
-                transform=ax.transAxes, fontsize=7, va="top", color="#555")
+                ax.text(0.5 * (onset + offset), ax.get_ylim()[1] * 0.95, "QRS",
+                        ha="center", fontsize=7)
+        draw_strategy_sticks(ax, strategies, times, signal, start, end)
         refs_window = [value for value in refs if start <= value <= end]
         if refs_window:
-            ax.scatter(refs_window, np.interp(refs_window, times, signal), s=70, marker="|",
-                       color="black", label="reference", zorder=6)
+            ax.scatter(refs_window, np.interp(refs_window, times, signal), s=70,
+                       marker="|", color="black", zorder=7)
         ax.set_xlim(start, end)
         ax.set_xticks(np.arange(math.ceil(start / 0.1) * 0.1, end + 0.001, 0.1))
         ax.grid(which="major", color="#d0d0d0", linewidth=0.7)
-        ax.set_xlabel("time (s) — grid 0.1 s")
         ax.set_ylabel("amplitude (mV)")
-        ax.set_title(f"{dataset} {record} — focused complex (lead {lead_name})")
-        ax.legend(loc="upper right", fontsize=7, frameon=False)
-        fig.tight_layout()
+        ax.set_title(
+            f"{dataset} {record} — focused beat {target:.3f}s, "
+            f"window {start:.3f}–{end:.3f}s ({window_mode}), lead {lead_name}"
+        )
+        ax.text(0.01, 0.99, "sticks: one lane per model; rows below list models",
+                transform=ax.transAxes, fontsize=7, va="top", color="#555")
+
+        present = [
+            name for name in STRATEGY_ORDER
+            if any(start <= value <= end for value in strategies.get(name, []))
+        ]
+        for row, name in enumerate(present):
+            values = [value for value in strategies[name] if start <= value <= end]
+            strip.scatter(values, [row] * len(values), marker="s", s=30,
+                          color=STRATEGY_COLORS[name], edgecolor="white", linewidth=0.3)
+        labels = list(present)
+        if refs_window:
+            strip.scatter(refs_window, [len(present)] * len(refs_window), marker="|",
+                          s=80, color="black")
+            labels.append("reference")
+        strip.set_yticks(range(len(labels)))
+        strip.set_yticklabels(labels, fontsize=7)
+        strip.set_ylim(-0.7, max(0.7, len(labels) - 0.3))
+        strip.grid(axis="x", color="#d0d0d0", linewidth=0.6)
+        strip.set_xlabel("time (s) — grid 0.1 s; one row per model")
         fig.savefig(focus_path)
         plt.close(fig)
         index.append({
@@ -1056,8 +1199,16 @@ def write_report(summary: dict, metrics: list[dict], hr_rows: list[dict], agreem
         f"- R-peak detections: {summary['rpeak_events']:,} raw rows.",
         f"- Delineator QRS intervals: {summary['qrs_intervals']:,} paired intervals.",
         f"- Events per model after cross-lead fusion: {summary['fused_events']:,}.",
-        f"- Reconciled events across strategies: {summary['reconciled_events']:,}.",
+        f"- Reconciled event-strategy rows: {summary['reconciled_events']:,} (not unique events).",
         f"- Cross-lead fusion tolerance: {LEAD_TOL_MS:.0f} ms; beat-matching tolerance: {MATCH_TOL_MS:.0f} ms.",
+        "",
+        "| Strategy | Definition |",
+        "|---|---|",
+        "| `union` | any model detection |",
+        "| `consensus2` / `consensus3` | supported by at least 2 / 3 independent base models |",
+        "| `detector_union` | any R-peak detector (XQRS, NeuroKit2, OpenECG) |",
+        "| `detector_plus_rescue` | detector union plus delineator-only events >100 ms away |",
+        "| `xqrs`, `neurokit2`, `openecg_rpeak`, `openecg_est`, `yolo_est`, `semiseg_est` | single-model baselines |",
         "",
         "Delineator events are labelled **`qrs_estimate`**: time is",
         "`onset + alpha * duration` with alpha from LUDB. They are never treated as",
@@ -1181,8 +1332,13 @@ def write_report(summary: dict, metrics: list[dict], hr_rows: list[dict], agreem
         "",
         f"- MIMIC pilot and selected annotated overlays: **{overlays}** figures under",
         "  `results/figures/ventricular_localisation/overlays/` (local-only).",
-        "- Each record has a full-recording plot (0.2 s grid) and a focused complex",
-        "  plot (0.1 s grid), with lead, model, onset/offset and RR labels.",
+        "- Each record has a full-recording plot (0.2 s grid) and a focused beat",
+        "  plot (0.1 s grid). The focus window runs from the T-end of the previous",
+        "  beat to the P-onset of the next beat (RR-midpoint fallback, 0.5-2.5 s",
+        "  clamp), so exactly one full P-QRS-T complex is shown.",
+        "- Focused plots draw one narrow lane per model at coincident event times",
+        "  and add a model-by-time strip below the waveform, so overlapped",
+        "  detections remain distinguishable.",
         "- `manual_review_candidates.csv` lists records with low consensus F1,",
         "  large machine-HR disagreement, missing RR or physiology flags.",
         "- `strategy_f1.png`, `agreement_precision.png`, `hr_error_by_dataset.png`",
@@ -1226,7 +1382,8 @@ def write_report(summary: dict, metrics: list[dict], hr_rows: list[dict], agreem
 
 
 def build_manual_candidates(per_record_rows: list[dict], rr_rows: list[dict],
-                            mimic_hr: dict[str, float], overlay_index: list[dict]) -> list[dict]:
+                            mimic_hr: dict[str, float], overlay_index: list[dict],
+                            reconciled: list[dict]) -> list[dict]:
     plots = {(row["dataset"], row["record"]): row for row in overlay_index}
     candidates = []
 
@@ -1272,7 +1429,58 @@ def build_manual_candidates(per_record_rows: list[dict], rr_rows: list[dict],
         if reasons:
             priority = "high" if (row.get("n_rr") or 0) < 2 or any("HR error" in item for item in reasons) else "medium"
             add(row["dataset"], row["record"], "; ".join(reasons), priority)
-    return candidates
+
+    # Cross-model disagreement: a record where one strategy finds many more
+    # events than another is a review candidate even when consensus looks fine.
+    counts: dict[tuple[str, str], Counter] = defaultdict(Counter)
+    for row in reconciled:
+        counts[(row["dataset"], row["record"])][row["strategy"]] += 1
+    for (dataset, record), counter in counts.items():
+        core = [counter.get(name, 0) for name in
+                ("xqrs", "neurokit2", "consensus2", "detector_union", "yolo_est")
+                if counter.get(name, 0)]
+        if len(core) >= 2 and max(core) - min(core) >= 3 and max(core) >= 1.3 * min(core):
+            add(dataset, record,
+                f"strategy event-count disagreement ({min(core)}-{max(core)} events)",
+                "medium")
+
+    # Isolated NeuroKit2 P/T events: support-1 detections 120-320 ms before or
+    # 250-400 ms after a consensus beat.
+    by_record: dict[tuple[str, str], dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    for row in reconciled:
+        by_record[(row["dataset"], row["record"])][row["strategy"]].append(row)
+    for (dataset, record), strategies in by_record.items():
+        consensus = [float(row["time_ms"]) for row in strategies.get("consensus2", [])]
+        union = strategies.get("union", [])
+        if not consensus:
+            continue
+        isolated = 0
+        for row in strategies.get("neurokit2", []):
+            value = float(row["time_ms"])
+            supported = any(
+                float(item["time_ms"]) is not None
+                and int(float(item.get("n_models") or 0)) >= 2
+                and abs(float(item["time_ms"]) - value) <= LEAD_TOL_MS
+                for item in union
+            )
+            if supported:
+                continue
+            delta = value - min(consensus, key=lambda beat: abs(beat - value))
+            if (-320 <= delta <= -120) or (250 <= delta <= 400):
+                isolated += 1
+        if isolated >= 2:
+            add(dataset, record, f"{isolated} isolated NeuroKit2 P/T events", "high")
+
+    merged: dict[tuple[str, str], dict] = {}
+    for row in candidates:
+        key = (row["dataset"], row["record"])
+        if key not in merged:
+            merged[key] = dict(row)
+        else:
+            merged[key]["reason"] = merged[key]["reason"] + "; " + row["reason"]
+            if row["priority"] == "high":
+                merged[key]["priority"] = "high"
+    return list(merged.values())
 
 
 def main() -> int:
@@ -1438,7 +1646,7 @@ def main() -> int:
                 })
     write_csv(OUT / "hr_reference_comparison.csv", hr_comparison)
     plot_hr_figures(hr_pairs, hr_comparison)
-    candidates = build_manual_candidates(per_record_rows, rr_rows, mimic_hr, [])
+    candidates = build_manual_candidates(per_record_rows, rr_rows, mimic_hr, [], reconciled)
     write_csv(OUT / "manual_review_candidates.csv", candidates)
 
     # Consensus agreement: support level vs precision on annotated data.
@@ -1516,9 +1724,10 @@ def main() -> int:
 
     overlay_index = []
     if args.overlays:
-        overlay_index = plot_overlays(reconciled, raw, references, args.overlay_limit or 0)
+        boundaries = load_boundary_times()
+        overlay_index = plot_overlays(reconciled, raw, references, boundaries, args.overlay_limit or 0)
         write_csv(OUT / "overlay_index.csv", overlay_index)
-        candidates = build_manual_candidates(per_record_rows, rr_rows, mimic_hr, overlay_index)
+        candidates = build_manual_candidates(per_record_rows, rr_rows, mimic_hr, overlay_index, reconciled)
         write_csv(OUT / "manual_review_candidates.csv", candidates)
     plot_summary(metric_rows, hr_comparison, agreement)
 

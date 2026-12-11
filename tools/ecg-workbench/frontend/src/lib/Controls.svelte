@@ -92,6 +92,8 @@
     $panels = [];
     $enabledSources = {};
     newLead = '';
+    await loadRecords();
+    recOpen = recResults.length > 0;
   }
 
   async function onRecordChange() {
@@ -169,23 +171,28 @@
   function onRecInput() {
     clearTimeout(recTimer);
     recOffset = 0;
-    if (!recQuery.trim()) {
-      recResults = [];
-      recTotal = 0;
-      recOpen = false;
-      return;
-    }
-    recTimer = setTimeout(doSearch, 300);
+    recTimer = setTimeout(loadRecords, 250);
   }
 
-  async function doSearch() {
-    if (!$db || !recQuery.trim()) return;
+  async function loadRecords() {
+    if (!$db) return;
     recLoading = true;
-    const res = await api.records($db, recQuery.trim(), recOffset);
-    recResults = res.records;
-    recTotal = res.total;
-    recLoading = false;
-    recOpen = recResults.length > 0;
+    try {
+      const res = await api.records($db, recQuery.trim(), recOffset);
+      recResults = res.records;
+      recTotal = res.total;
+      recOpen = recResults.length > 0;
+    } finally {
+      recLoading = false;
+    }
+  }
+
+  function onRecFocus() {
+    if (recResults.length) {
+      recOpen = true;
+    } else {
+      loadRecords();
+    }
   }
 
   function selectRecord(r) {
@@ -197,12 +204,12 @@
 
   function prevPage() {
     recOffset = Math.max(0, recOffset - LIMIT);
-    doSearch();
+    loadRecords();
   }
 
   function nextPage() {
     recOffset += LIMIT;
-    doSearch();
+    loadRecords();
   }
 
   function addPanel() {
@@ -259,10 +266,10 @@
     <div class="ctrl-group">
       <label for="rec-search">Record</label>
       <div class="rec-search-wrap">
-        <input id="rec-search" type="text" placeholder="Search records…"
+        <input id="rec-search" type="text" placeholder="Search or browse records…"
           bind:value={recQuery} on:input={onRecInput}
           on:blur={() => setTimeout(() => recOpen = false, 200)}
-          on:focus={() => { if (recResults.length) recOpen = true; }}>
+          on:focus={onRecFocus}>
         {#if recLoading}
           <span class="rec-spinner">⌛</span>
         {/if}
@@ -277,7 +284,8 @@
             </div>
           </div>
           {#each recResults as r}
-            <button class="rec-item" on:mousedown={(e) => { e.preventDefault(); selectRecord(r); }}>{r}</button>
+            <button class="rec-item" title={r}
+              on:mousedown={(e) => { e.preventDefault(); selectRecord(r); }}>{r}</button>
           {/each}
         </div>
       {/if}
@@ -420,11 +428,11 @@
   .page-btn:hover { background: #eee; }
   .page-btn:disabled { opacity: 0.3; cursor: default; }
   .rec-item {
-    display: block; width: 100%; text-align: left; padding: 5px 10px;
-    border: none; background: none; cursor: pointer; font-size: 12px;
-    font-family: monospace;
+    display: block; width: 100%; text-align: left; border: none; background: white;
+    padding: 5px 10px; font-size: 11px; font-family: monospace; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .rec-item:hover { background: #f0f7ff; }
+  .rec-item:hover { background: #eef6ff; }
   .toggle, .lead-check {
     display: inline-flex; align-items: center; gap: 4px;
     font-size: 12px; color: #444; white-space: nowrap;

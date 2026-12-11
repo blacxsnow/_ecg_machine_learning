@@ -34,11 +34,15 @@ python -m workbench.app
    ```
 
 2. The application automatically discovers supported ECG datasets.
-3. Select a database, record, and lead to view the signal.
-4. Toggle annotation sources and diagnosis information on/off.
-5. Use multi-lead view by adding leads with the "Add Lead" control.
-6. Use **Keep lead panels** to preserve the current panel layout when switching records. When enabled, every current-record lead remains available in the Add Lead dropdown, even if that lead is already displayed; this allows duplicate panels for direct lead-to-lead comparison. Panels whose lead is absent from the new record show a clear "not available" message.
-7. Use the **Auto-populate** dropdown to create panels automatically for the selected lead groups (`All`, `I`, `II`, `III`, `aVR`, `aVL`, `aVF`, `V1–V6`). Auto-populate is applied when a record is selected and when the lead-group selection changes.
+3. Select a database. The record browser immediately loads the first 50
+   records (or filtered matches when you type). Use the search box to narrow
+   the list and the ◀/▶ controls to page through results. You do not need to
+   know a filename in advance.
+4. Select a record and lead to view the signal.
+5. Toggle annotation sources and diagnosis information on/off.
+6. Use multi-lead view by adding leads with the "Add Lead" control.
+7. Use **Keep lead panels** to preserve the current panel layout when switching records. When enabled, every current-record lead remains available in the Add Lead dropdown, even if that lead is already displayed; this allows duplicate panels for direct lead-to-lead comparison. Panels whose lead is absent from the new record show a clear "not available" message.
+8. Use the **Auto-populate** dropdown to create panels automatically for the selected lead groups (`All`, `I`, `II`, `III`, `aVR`, `aVL`, `aVF`, `V1–V6`). Auto-populate is applied when a record is selected and when the lead-group selection changes.
 
 ## Supported ECG Formats
 

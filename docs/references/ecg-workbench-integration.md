@@ -214,6 +214,14 @@ LUDB is per-lead min-max normalised to 1.0 mV peak-to-peak by the dataset; the
 workbench displays that normalised amplitude, not absolute clinical amplitude.
 INCART and other datasets retain their native offsets and amplitude ranges.
 
+## Record browsing
+
+The record control is a browse-and-search list, not a filename-only search
+box. Selecting a database loads the first 50 records automatically; typing
+filters the list and the page buttons move through the result set. This makes
+large datasets such as MIMIC-IV-ECG (800,035 records) and IKEM (98,130
+records) usable without knowing a record name in advance.
+
 ## Current API verification
 
 ```text

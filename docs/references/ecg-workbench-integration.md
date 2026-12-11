@@ -131,8 +131,9 @@ because it is read from HDF5. The priority subset is 14,407 rows; the full
 queue is 50,540 rows. Both contain ISP/MIMIC row-level identifiers and are
 local-only.
 
-`--drop-flatline` omits records with any exact flatline lead. The current
-reduced queue is 10,876 priority rows and 47,009 total rows.
+`--drop-flatline` omits records with any exact flatline lead. After the
+flatline and nonfinite auto-screen, the reduced queue is **469 priority rows**
+and **36,601 total rows**.
 
 ### Audit windows
 
@@ -192,6 +193,28 @@ removed the record from the manual queue.
 Rail detection is now per lead, using each lead's own WFDB format limit, so
 mixed-format records are handled correctly.
 
+### Public cross-checks
+
+| Dataset | Our observation | Public observation | Assessment |
+|---|---|---|---|
+| MIMIC-IV-ECG | 1,951 flatline records | 1,950 all-zero-lead records | within 1 |
+| MIMIC-IV-ECG | 10,554 `digital_rail` records | 10,554 NaN records | exact count; tag corrected |
+| Chapman-Shaoxing | 1,365 flatline records | 2,243 excluded, mostly flat leads | consistent |
+| Challenge 2020 subset | 25 / 36,778 = 0.068% | 36 / 43,101 = 0.084% | same order |
+| PTB-XL | 1 flatline record | no exact flat count | not comparable; 0.14% electrode problems |
+
+MIMIC encodes missing samples as the 16-bit `-32768` sentinel, which WFDB
+decodes as NaN. The 10,554 records previously tagged `digital_rail` are now
+reclassified as `nonfinite`, auto-screened, documented as partial or complete
+no-signal records, and removed from the manual queue.
+
+Public sources:
+
+- <https://vlbthambawita-ecgbench.static.hf.space/datasets/mimic-iv-ecg.html>
+- <https://vlbthambawita-ecgbench.static.hf.space/datasets/chapman-shaoxing-arrhythmia.html>
+- <https://search-ihi-ecgbench.static.hf.space/datasets/physionet-cinc-challenge-2020.html>
+- <https://pmc.ncbi.nlm.nih.gov/articles/PMC7248071>
+
 The viewer reads the queue with `--review-queue` or `ECG_REVIEW_QUEUE` and
 stores per-lead decisions in
 `~/.config/ecg-workbench/lead_decisions.json` (override with
@@ -223,22 +246,24 @@ and are not themselves excluded. The lead is then reconstructed from I and II.
 If either source lead becomes flagged or excluded, the augmented flag is
 cleared.
 
-### Flatline auto-screen
+### Flatline and nonfinite auto-screen
 
-`experiments/35_auto_screen_flatlines.py` marks exact flatline leads as
-auto-screened exclusions and writes:
+Two code-screening passes run before manual review:
 
 ```text
-auto_screened_flatlines.csv      every auto-screened lead
-complete_drop_records.csv        522 records with all leads flat/zero
-partial_records.csv              3,009 records with some flat leads
-auto_screen_summary.json
+experiments/35_auto_screen_flatlines.py
+  3,532 records, 522 complete drop, 3,010 partial
+
+experiments/36_auto_screen_nonfinite.py
+  10,554 records with NaN / -32768 sentinel
+  34 complete drop, 10,520 partial, 18,322 affected leads
 ```
 
-Human decisions are preserved. Complete no-signal records are dropped from
-both training and evaluation. Partial records are retained for later training
-with missing-lead handling. The manual queue is regenerated without any record
-that has a flatline lead.
+`36_auto_screen_nonfinite.py` also writes the combined queue drop list
+`auto_screen_drop_records.csv` (13,939 records). Human decisions are preserved.
+Complete no-signal records are dropped from training and evaluation; partial
+records are retained for later training with missing-lead handling. The manual
+queue is regenerated without any auto-screened record.
 
 ### Training and evaluation manifests
 
@@ -289,7 +314,7 @@ variable-lead path before use.
 /api/segment?...record=g1/I0069&lead=V4&segment=58
   -> 2,570 samples, 1,233 null (defect onset)
 /api/review?priority=1&limit=1
-  -> configured=true, total=10,876, stats.priority_total=10,876
+  -> configured=true, total=469, stats.priority_total=469
 /api/review?db=mitdb&limit=1
   -> segment 119, anomaly segment, raw_duration_s 1805.556
 /api/review?db=ptb_local&limit=1

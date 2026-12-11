@@ -432,6 +432,11 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--drop-records",
+        default="",
+        help="CSV with a record_uid column; matching rows are omitted.",
+    )
+    parser.add_argument(
         "--validate",
         action="store_true",
         help="Check that each mapped record has a readable WFDB header.",
@@ -467,11 +472,24 @@ def main() -> int:
     rows: list[dict[str, str]] = []
     skipped: list[str] = []
     dropped_flatline = 0
+    dropped_records = 0
+    drop_uids: set[str] = set()
+    if args.drop_records:
+        with Path(args.drop_records).open(newline="", encoding="utf-8") as handle:
+            drop_uids = {
+                (row.get("record_uid") or "").strip()
+                for row in csv.DictReader(handle)
+                if (row.get("record_uid") or "").strip()
+            }
     with source.open(newline="", encoding="utf-8") as handle:
         for raw in csv.DictReader(handle):
             mapped = _resolve_record(raw, source_root, roots)
             if mapped is None:
                 skipped.append(f"{raw.get('dataset')}:{raw.get('record_uid')}")
+                continue
+            record_uid = (raw.get("record_uid") or "").strip()
+            if record_uid and record_uid in drop_uids:
+                dropped_records += 1
                 continue
             db, record = mapped
             dataset = raw.get("dataset") or db
@@ -546,6 +564,8 @@ def main() -> int:
         print(f"wrote {len(rows):,} rows to {destination}")
         if dropped_flatline:
             print(f"dropped {dropped_flatline:,} records with a flatline lead")
+        if dropped_records:
+            print(f"dropped {dropped_records:,} records from the auto-screen list")
         for db in sorted(by_db):
             total, priority = by_db[db]
             print(f"  {db:24s} {total:7,d} total {priority:7,d} priority")

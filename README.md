@@ -840,10 +840,12 @@ with `--review-queue` or `ECG_REVIEW_QUEUE`. Each flagged lead gets a binary
 confirmation when the automation disagrees. `III`/`aVR`/`aVL`/`aVF` exclusions
 can be marked `AUGMENTED` and reconstructed from clean `I`/`II`. Exact
 flatline/no-signal leads are auto-screened out of the manual queue and recorded
-as complete-drop or partial-record manifests. The viewer opens the same 10 s
-window that produced the flag, including centre windows for long cohort records
-and anomaly segments for MIT-BIH/INCART. Queue outputs contain row-level
-ISP/MIMIC identifiers and are local-only.
+as complete-drop or partial-record manifests. MIMIC `-32768`/NaN sentinels are
+reclassified from `digital_rail` to `nonfinite`; the 10,554 NaN records and
+1,950 all-zero-lead records match the independent public ECGBench counts. The
+viewer opens the same 10 s window that produced the flag, including centre
+windows for long cohort records and anomaly segments for MIT-BIH/INCART. Queue
+outputs contain row-level ISP/MIMIC identifiers and are local-only.
 
 ## Principal output locations
 

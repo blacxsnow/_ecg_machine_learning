@@ -27,6 +27,10 @@ Outputs go to `results/tables/` and `results/figures/`.
 - `35_auto_screen_flatlines.py` — auto-screens exact flatline/no-signal leads,
   writes complete-drop and partial-record manifests, and preserves human
   decisions. Generated tables are local-only.
+- `36_auto_screen_nonfinite.py` — detects MIMIC `-32768`/NaN sentinels,
+  reclassifies them from `digital_rail` to `nonfinite`, writes partial/complete
+  manifests, and builds the combined queue drop list. Generated tables are
+  local-only.
 - A 100 Hz versus 500 Hz comparison is not implemented yet. It is recorded as
   an open question, not as a completed experiment.
 - Paced versus non-paced analysis is not implemented yet. The archived notebook

@@ -94,7 +94,31 @@ def load_auto_screen(
                 if (row.get("record_uid") or "").strip()
             }
 
-    return _load("complete_drop_records.csv"), _load("partial_records.csv")
+    def _normalise(row: dict[str, str]) -> dict[str, str]:
+        row = dict(row)
+        row["flatline_leads"] = (
+            row.get("flatline_leads")
+            or row.get("nonfinite_leads")
+            or row.get("affected_leads")
+            or ""
+        )
+        return row
+
+    complete: dict[str, dict[str, str]] = {}
+    for name in (
+        "complete_drop_records.csv",
+        "nonfinite_complete_drop_records.csv",
+    ):
+        for uid, row in _load(name).items():
+            complete.setdefault(uid, _normalise(row))
+
+    partial: dict[str, dict[str, str]] = {}
+    for name in ("partial_records.csv", "nonfinite_partial_records.csv"):
+        for uid, row in _load(name).items():
+            if uid not in complete:
+                partial.setdefault(uid, _normalise(row))
+
+    return complete, partial
 
 
 def build_manifests(
@@ -133,7 +157,7 @@ def build_manifests(
             decision_state = "partial_auto"
             training_eligible = False
             training_eligible_later = True
-            reason = "partial flatline, retained for later training: " + (
+            reason = "partial no-signal (flatline/nonfinite), retained for later training: " + (
                 partial[record_uid].get("flatline_leads") or ""
             )
         elif excluded:

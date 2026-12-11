@@ -74,6 +74,51 @@ def test_build_manifests_separates_training_and_evaluation(tmp_path):
     assert (tmp_path / "augmented_leads.csv").exists()
 
 
+def test_queue_records_require_explicit_include():
+    manifest = pl.DataFrame(
+        {
+            "record_uid": ["q_inc", "q_pend", "q_exc", "outside"],
+            "source": ["chapman", "chapman", "chapman", "ptbxl"],
+            "split": ["train", "train", "train", "train"],
+        }
+    )
+    decisions = {
+        "q_inc": {
+            "confirmed_excluded": [],
+            "augmented": [],
+            "proposed": [],
+            "included": ["II"],
+        },
+        "q_exc": {
+            "confirmed_excluded": ["V6"],
+            "augmented": [],
+            "proposed": [],
+            "included": [],
+        },
+    }
+    frame = module.build_manifests(
+        manifest, decisions, queue_uids={"q_inc", "q_pend", "q_exc"}
+    )
+    by_uid = {row["record_uid"]: row for row in frame.iter_rows(named=True)}
+
+    assert by_uid["q_inc"]["in_review_queue"] is True
+    assert by_uid["q_inc"]["training_eligible"] is True
+    assert by_uid["q_inc"]["decision_state"] == "included"
+
+    assert by_uid["q_pend"]["in_review_queue"] is True
+    assert by_uid["q_pend"]["training_eligible"] is False
+    assert by_uid["q_pend"]["training_eligible_later"] is True
+    assert by_uid["q_pend"]["evaluation_eligible"] is True
+    assert by_uid["q_pend"]["decision_state"] == "awaiting_review"
+
+    assert by_uid["q_exc"]["training_eligible"] is False
+    assert by_uid["q_exc"]["decision_state"] == "training_excluded"
+
+    assert by_uid["outside"]["in_review_queue"] is False
+    assert by_uid["outside"]["training_eligible"] is True
+    assert by_uid["outside"]["decision_state"] == "undecided"
+
+
 def test_complete_and_partial_auto_screen_classes():
     manifest = pl.DataFrame(
         {

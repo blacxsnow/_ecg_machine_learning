@@ -29,6 +29,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = PROJECT_ROOT / "results/tables/experiment_a/cohort_manifest.parquet"
 DEFAULT_OUT = PROJECT_ROOT / "results/tables/lead_decisions"
 DEFAULT_REPORT = PROJECT_ROOT / "results/reports/lead_decisions.md"
+DEFAULT_QUEUE = PROJECT_ROOT / "results/tables/full_signal_audit/workbench_review_queue.csv"
 
 
 def _truthy(value: str | None) -> bool:
@@ -79,6 +80,18 @@ def load_decisions(path: Path) -> dict[str, dict[str, list[str]]]:
     return grouped
 
 
+def load_queue_uids(path: Path) -> set[str]:
+    """Record UIDs that appear in the Workbench review queue."""
+    if not path.exists():
+        return set()
+    with path.open(newline="", encoding="utf-8") as handle:
+        return {
+            (row.get("record_uid") or "").strip()
+            for row in csv.DictReader(handle)
+            if (row.get("record_uid") or "").strip()
+        }
+
+
 def load_auto_screen(
     out_dir: Path,
 ) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]]]:
@@ -126,9 +139,11 @@ def build_manifests(
     decisions: dict[str, dict[str, list[str]]],
     complete_drop: dict[str, dict[str, str]] | None = None,
     partial: dict[str, dict[str, str]] | None = None,
+    queue_uids: set[str] | None = None,
 ) -> pl.DataFrame:
     complete_drop = complete_drop or {}
     partial = partial or {}
+    queue_uids = queue_uids or set()
     rows = []
     for row in manifest.iter_rows(named=True):
         record_uid = str(row["record_uid"])
@@ -137,8 +152,15 @@ def build_manifests(
         augmented = sorted(set(entry.get("augmented", [])))
         proposed = sorted(set(entry.get("proposed", [])))
         included = sorted(set(entry.get("included", [])))
+        in_queue = record_uid in queue_uids
 
-        training_eligible = len(excluded) == 0
+        # Opt-in policy: a record that was raised in the review queue enters
+        # training only after an explicit INCLUDE.  Records outside the queue
+        # are unaffected.
+        if in_queue:
+            training_eligible = bool(included) and not excluded
+        else:
+            training_eligible = len(excluded) == 0
         evaluation_eligible = True
         training_eligible_later = training_eligible
         auto_class = ""
@@ -169,6 +191,11 @@ def build_manifests(
         elif included:
             decision_state = "included"
             reason = "explicitly included"
+        elif in_queue:
+            decision_state = "awaiting_review"
+            training_eligible = False
+            training_eligible_later = True
+            reason = "in review queue; no explicit INCLUDE yet"
         else:
             decision_state = "undecided"
             reason = ""
@@ -179,6 +206,7 @@ def build_manifests(
             "split": str(row.get("split") or ""),
             "decision_state": decision_state,
             "auto_screen_class": auto_class,
+            "in_review_queue": in_queue,
             "excluded_leads": "|".join(excluded),
             "augmented_leads": "|".join(augmented),
             "proposed_exclusions": "|".join(proposed),
@@ -250,6 +278,16 @@ def write_outputs(frame: pl.DataFrame, out_dir: Path) -> dict[str, int]:
         "records_with_proposed_exclusions": proposed.height,
         "confirmed_excluded_leads": _item_count("excluded_leads"),
         "augmented_leads": _item_count("augmented_leads"),
+        "queue_records": frame.filter(pl.col("in_review_queue")).height,
+        "queue_training_included": frame.filter(
+            pl.col("in_review_queue") & pl.col("training_eligible")
+        ).height,
+        "queue_awaiting_review": frame.filter(
+            pl.col("decision_state") == "awaiting_review"
+        ).height,
+        "queue_training_excluded": frame.filter(
+            pl.col("in_review_queue") & (pl.col("decision_state") == "training_excluded")
+        ).height,
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
@@ -270,6 +308,10 @@ def write_report(summary: dict[str, int], report: Path) -> None:
         "  eligible for validation/testing but needs explicit missing-lead handling.",
         "- `EXCLUDE` + augmented: reconstruct the lead from I and II and keep the",
         "  record in training.",
+        "- **Opt-in rule:** a record that appears in the Workbench review queue",
+        "  enters training only after an explicit `INCLUDE`. Queue records with no",
+        "  decision stay `awaiting_review`: they are excluded from training but",
+        "  remain evaluation-eligible until flagged.",
         "- Complete flatline/no-signal records are dropped from both training and",
         "  evaluation.",
         "- Partial flatline records are retained as `partial_auto` records; they",
@@ -292,6 +334,10 @@ def write_report(summary: dict[str, int], report: Path) -> None:
         f"- Records with proposed exclusions: **{summary['records_with_proposed_exclusions']:,}**",
         f"- Confirmed excluded leads: **{summary['confirmed_excluded_leads']:,}**",
         f"- Augmented leads: **{summary['augmented_leads']:,}**",
+        f"- Queue records in the cohort: **{summary['queue_records']:,}**",
+        f"- Queue records explicitly included for training: **{summary['queue_training_included']:,}**",
+        f"- Queue records still awaiting review (training-excluded): **{summary['queue_awaiting_review']:,}**",
+        f"- Queue records excluded after review: **{summary['queue_training_excluded']:,}**",
         "",
         "## Outputs",
         "",
@@ -330,6 +376,11 @@ def main() -> int:
         help="Frozen cohort manifest Parquet.",
     )
     parser.add_argument(
+        "--review-queue",
+        default=str(DEFAULT_QUEUE),
+        help="Workbench review queue CSV; records in it require an explicit INCLUDE to train.",
+    )
+    parser.add_argument(
         "--out",
         default=str(DEFAULT_OUT),
         help="Output directory.",
@@ -353,8 +404,9 @@ def main() -> int:
 
     decisions = load_decisions(decisions_path)
     complete_drop, partial = load_auto_screen(out_dir)
+    queue_uids = load_queue_uids(Path(args.review_queue))
     manifest = pl.read_parquet(manifest_path)
-    frame = build_manifests(manifest, decisions, complete_drop, partial)
+    frame = build_manifests(manifest, decisions, complete_drop, partial, queue_uids)
     summary = write_outputs(frame, out_dir)
     write_report(summary, Path(args.report))
 

@@ -210,12 +210,33 @@ results/tables/manual_review/decisions.csv
 Applied results:
 
 ```text
-25 include/exclude decisions applied
-40 record flags applied
-human decisions retained: 818
+record flags applied: 40
 queue: 36,216 total / 7 priority
-priority composition: ISP 4, MIT-BIH 3
+priority composition: ISP 4, MIT-BIH 3 (all decided)
 ```
 
-The queue header shows **auto-saved**, and existing marks are retained and
-displayed after changing dataset filters.
+The Workbench decision store is the live source of truth
+(`~/.config/ecg-workbench/lead_decisions.json`); the queue header shows
+**auto-saved**, and existing marks are retained and displayed after changing
+dataset filters.
+
+### Training inclusion is opt-in
+
+A record that appears in the review queue enters training **only after an
+explicit `INCLUDE`**. Queue records with no decision are `awaiting_review`:
+excluded from training, but kept evaluation-eligible until flagged. This is
+enforced by `experiments/34_lead_decision_manifests.py`, which accepts
+`--review-queue` and writes `in_review_queue` plus
+`training_eligible = false` for undecided queue rows.
+
+Current cohort-manifest effect:
+
+```text
+queue records in the cohort:        1,794
+explicitly included for training:     376
+excluded after review:                 24
+awaiting review (training-excluded): 1,394
+```
+
+Records outside the queue keep the previous rule: training-eligible unless a
+lead is confirmed excluded.

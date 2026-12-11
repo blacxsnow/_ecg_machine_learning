@@ -854,10 +854,18 @@ Manual verdicts and split/zero-fill instructions are recorded in
 include/exclude decisions and record flags to the live Workbench;
 `experiments/38_apply_signal_actions.py` writes backed-up, zero-filled WFDB
 copies under `datasets/ecg-workbench-processed/`. Source waveforms are never
-modified. The ISP `digital_rail` rule now requires a sustained run of at least
-five samples at the format limit; single full-scale 8-bit peaks are not rails.
-ISP's non-standard `mkv` unit is resolved as microvolts (`1 mkv = 0.001 mV`)
-and normalized to mV in the Workbench and feature loader. Findings for the
+modified.
+
+Training inclusion is opt-in for reviewed records: a record that appears in the
+queue is used only after an explicit `INCLUDE`; queue records with no decision
+stay evaluation-only until flagged. `experiments/34_lead_decision_manifests.py`
+enforces this and marks them `awaiting_review`.
+
+The ISP `digital_rail` rule requires a sustained run at the format limit:
+**≥10 samples** for ISP (runs of 5–9 are `quantization_peak`) and ≥5 samples for
+the other formats. ISP's 8-bit negative rail is `-127`, not `-128`. ISP's
+non-standard `mkv` unit is resolved as microvolts (`1 mkv = 0.001 mV`) and
+normalized to mV in the Workbench and feature loader. Findings for the
 reviewed records, PTB-XL pacing/noise proportions and the recommended
 noise-filter pipeline are in
 `results/reports/manual_review_investigations.md`.

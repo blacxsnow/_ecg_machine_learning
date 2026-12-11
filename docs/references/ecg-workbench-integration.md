@@ -306,7 +306,16 @@ conda run -n medresearch python experiments/34_lead_decision_manifests.py \
 
 `--api` fetches the CSV from the running Workbench and saves it under
 `results/tables/lead_decisions/`. Use `--decisions <file>` for an existing
-export.
+export. `--review-queue` (default
+`results/tables/full_signal_audit/workbench_review_queue.csv`) supplies the set
+of reviewed records.
+
+**Training is opt-in.** A record that appears in the review queue enters
+training only after an explicit `INCLUDE` lead decision. Queue records with no
+decision are marked `awaiting_review` (`in_review_queue=true`,
+`training_eligible=false`) and stay in `evaluation_only_records.csv` until
+flagged. Records outside the queue keep the previous rule (eligible unless a
+lead is confirmed excluded).
 
 Confirmed non-augmented exclusions make a record ineligible for training but
 keep it in `evaluation_only_records.csv` for validation/testing. Augmented

@@ -55,6 +55,8 @@ results/tables/external_ecg_datasets_audit/local_only/
 # identifiers; keep them local.
 results/tables/full_signal_audit
 results/tables/lead_decisions
+results/tables/manual_review
+datasets/ecg-workbench-processed
 
 # ECG feature benchmark: row-level ISP/MIMIC-derived outputs stay local.
 results/tables/ecg_feature_benchmark/local_only/

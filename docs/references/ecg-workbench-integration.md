@@ -158,10 +158,11 @@ flatline leads in **1,390 / 1,390** cases.
 ### Tag definitions
 
 - **`flatline`** — the lead has zero peak-to-peak range over the audit window.
-- **`digital_rail`** — at least one sample equals the ADC format limit for that
-  lead: 16-bit `-32768/32767`, 24-bit, 32-bit, 8-bit `-128/127`, format 212
-  `-2048/2047`, or format 310 `-1024/1023`. It means clipping/saturation or a
-  sentinel value, not a physiological waveform.
+- **`digital_rail`** — a sustained run (≥5 consecutive samples) at the ADC
+  format limit for that lead: 16-bit `-32768/32767`, 24-bit, 32-bit, 8-bit
+  `-128/127`, format 212 `-2048/2047`, or format 310 `-1024/1023`. It means
+  clipping/saturation or a sentinel value, not a physiological waveform. A
+  single full-scale sample is common for normal 8-bit peaks and is not a rail.
 - **`all_zero`** — every lead is exactly zero.
 - **`low_amplitude`** — the largest absolute lead value is below 0.05 mV
   (50 mkv for ISP).
@@ -272,6 +273,23 @@ experiments/36_auto_screen_nonfinite.py
 Complete no-signal records are dropped from training and evaluation; partial
 records are retained for later training with missing-lead handling. The manual
 queue is regenerated without any auto-screened record.
+
+### Manual review actions and processed copies
+
+`results/tables/manual_review/decisions.csv` records the manual verdicts,
+flags, split points and zero-fill instructions. `experiments/37_apply_manual_review.py`
+applies include/exclude decisions and record flags to the Workbench.
+`experiments/38_apply_signal_actions.py` writes backed-up, zero-filled WFDB
+copies under `datasets/ecg-workbench-processed/`; source datasets are never
+modified.
+
+The process also documents the ISP rail correction: ISP has 475 records, the
+old any-sample rule flagged 461, and the sustained-run rule (≥5 samples) leaves
+36 records with a rail run, 13 of them priority.
+
+See `results/reports/manual_review_investigations.md` for the per-record
+findings, PTB-XL pacing/noise proportions, and the recommended noise-filter
+pipeline.
 
 ### Training and evaluation manifests
 

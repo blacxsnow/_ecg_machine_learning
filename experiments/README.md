@@ -31,6 +31,11 @@ Outputs go to `results/tables/` and `results/figures/`.
   reclassifies them from `digital_rail` to `nonfinite`, writes partial/complete
   manifests, and builds the combined queue drop list. Generated tables are
   local-only.
+- `37_apply_manual_review.py` — applies the structured manual verdicts and
+  record flags to the running Workbench.
+- `38_apply_signal_actions.py` — writes backed-up, zero-filled WFDB copies for
+  explicit split/cut actions. Source datasets are never modified; outputs are
+  local-only.
 - A 100 Hz versus 500 Hz comparison is not implemented yet. It is recorded as
   an open question, not as a completed experiment.
 - Paced versus non-paced analysis is not implemented yet. The archived notebook

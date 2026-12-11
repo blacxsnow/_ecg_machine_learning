@@ -73,6 +73,15 @@ LEAD_NAMES = {
 }
 
 LONG_DBS = {"ptb_local", "incart", "mitdb", "brugada", "ludb"}
+DIGITAL_LIMITS = {
+    "16": (-32768, 32767),
+    "24": (-8388608, 8388607),
+    "32": (-2147483648, 2147483647),
+    "80": (-128, 127),
+    "212": (-2048, 2047),
+    "310": (-1024, 1023),
+}
+RAIL_MIN_RUN = 5
 
 QUEUE_FIELDS = [
     "db",
@@ -279,6 +288,39 @@ def _source_flatline_indices(root: Path | None, record: str) -> list[int]:
         return []
 
 
+def _max_run(mask: np.ndarray) -> int:
+    values = np.concatenate([[False], np.asarray(mask, dtype=bool), [False]])
+    changes = np.diff(values.astype(int))
+    starts = np.where(changes == 1)[0]
+    ends = np.where(changes == -1)[0]
+    if starts.size == 0:
+        return 0
+    return int((ends - starts).max())
+
+
+def _source_rail_leads(root: Path | None, record: str) -> list[str] | None:
+    """Return leads with a sustained run at their own digital format limit."""
+    if root is None:
+        return None
+    try:
+        record_obj = wfdb.rdrecord(str(root / record), physical=False)
+        digital = np.asarray(record_obj.d_signal, dtype=np.int64)
+        formats = [str(item) for item in record_obj.fmt]
+    except Exception:
+        return None
+    leads: list[str] = []
+    for index in range(digital.shape[1]):
+        fmt = formats[index] if index < len(formats) else formats[0]
+        limits = DIGITAL_LIMITS.get(fmt)
+        if limits is None:
+            continue
+        low, high = limits
+        mask = (digital[:, index] <= low) | (digital[:, index] >= high)
+        if _max_run(mask) >= RAIL_MIN_RUN:
+            leads.append(str(index))
+    return leads
+
+
 def _review_info(
     db: str,
     root: Path | None,
@@ -447,6 +489,19 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--source-rail",
+        action="store_true",
+        help="Recheck digital rail with a sustained-run rule from the raw source.",
+    )
+    parser.add_argument(
+        "--keep-records",
+        default="",
+        help=(
+            "CSV with dataset,record columns; records whose only audit flag is "
+            "removed are retained with a manual_review flag."
+        ),
+    )
+    parser.add_argument(
         "--drop-records",
         default="",
         help="CSV with a record_uid column; matching rows are omitted.",
@@ -488,6 +543,7 @@ def main() -> int:
     skipped: list[str] = []
     dropped_flatline = 0
     dropped_records = 0
+    skipped_unflagged = 0
     drop_uids: set[str] = set()
     if args.drop_records:
         with Path(args.drop_records).open(newline="", encoding="utf-8") as handle:
@@ -495,6 +551,17 @@ def main() -> int:
                 (row.get("record_uid") or "").strip()
                 for row in csv.DictReader(handle)
                 if (row.get("record_uid") or "").strip()
+            }
+    keep_pairs: set[tuple[str, str]] = set()
+    if args.keep_records:
+        with Path(args.keep_records).open(newline="", encoding="utf-8") as handle:
+            keep_pairs = {
+                (
+                    (row.get("dataset") or "").strip(),
+                    (row.get("record") or "").strip(),
+                )
+                for row in csv.DictReader(handle)
+                if (row.get("record") or "").strip()
             }
     with source.open(newline="", encoding="utf-8") as handle:
         for raw in csv.DictReader(handle):
@@ -521,6 +588,28 @@ def main() -> int:
             if args.drop_flatline and flat_indices:
                 dropped_flatline += 1
                 continue
+
+            flags = raw.get("flags") or ""
+            if args.source_rail and "digital_rail" in _split(flags):
+                true_rail = _source_rail_leads(root_map.get(db), record)
+                if true_rail is not None:
+                    if not true_rail:
+                        flags = "|".join(
+                            item for item in _split(flags)
+                            if item != "digital_rail"
+                        )
+                        if not flags and (dataset, record) in keep_pairs:
+                            flags = "manual_review"
+                        if not flags:
+                            skipped_unflagged += 1
+                            continue
+                        raw["rail_leads"] = ""
+                        raw["rail_samples"] = "0"
+                    else:
+                        raw["rail_leads"] = "|".join(true_rail)
+                        raw["rail_samples"] = "1"
+                    raw["flags"] = flags
+
             index = _lead_index(raw)
             if index is None and flat_indices:
                 index = flat_indices[0]
@@ -586,6 +675,8 @@ def main() -> int:
             print(f"dropped {dropped_flatline:,} records with a flatline lead")
         if dropped_records:
             print(f"dropped {dropped_records:,} records from the auto-screen list")
+        if skipped_unflagged:
+            print(f"skipped {skipped_unflagged:,} source-rail-only false positives")
         for db in sorted(by_db):
             total, priority = by_db[db]
             print(f"  {db:24s} {total:7,d} total {priority:7,d} priority")

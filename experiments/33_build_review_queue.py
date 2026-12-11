@@ -83,6 +83,7 @@ QUEUE_FIELDS = [
     "window_start_s",
     "raw_duration_s",
     "audit_window",
+    "lead_default",
     "flagged_leads",
     "flagged_lead_indices",
     "flatline_leads",
@@ -209,6 +210,20 @@ def _lead_name(db: str, index: int | None) -> str:
     if 0 <= index < len(names):
         return names[index]
     return ""
+
+
+def _default_review_lead(db: str) -> tuple[int, str]:
+    """Pick a stable lead for rows whose audit flag is record-level."""
+    if db == "ikem":
+        return 6, "II"
+    if db == "mitdb":
+        return 0, ""
+    names = LEAD_NAMES.get(db, DEFAULT_12)
+    if len(names) > 1:
+        return 1, names[1]
+    if names:
+        return 0, names[0]
+    return 0, ""
 
 
 def _lead_indices(row: dict[str, str]) -> list[int]:
@@ -509,6 +524,10 @@ def main() -> int:
             index = _lead_index(raw)
             if index is None and flat_indices:
                 index = flat_indices[0]
+            lead_default = False
+            if index is None:
+                index, _ = _default_review_lead(db)
+                lead_default = True
             flags = raw.get("flags") or ""
             indices = sorted(set(_lead_indices(raw)) | set(flat_indices))
             flagged_names = _lead_names(db, indices)
@@ -525,6 +544,7 @@ def main() -> int:
                 "window_start_s": window_start,
                 "raw_duration_s": raw_duration,
                 "audit_window": audit_window,
+                "lead_default": "true" if lead_default else "false",
                 "flagged_leads": "|".join(name for name in flagged_names if name),
                 "flagged_lead_indices": "|".join(str(item) for item in indices),
                 "flatline_leads": "|".join(name for name in flat_names if name),

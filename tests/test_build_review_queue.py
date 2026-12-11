@@ -33,6 +33,14 @@ def test_flagged_lead_names_are_empty_for_variable_lead_datasets():
     assert module._lead_names("mitdb", [0, 1]) == []
 
 
+def test_default_review_lead_for_record_level_rows():
+    assert module._default_review_lead("georgia") == (1, "II")
+    assert module._default_review_lead("isp") == (1, "ii")
+    assert module._default_review_lead("ptb_local") == (1, "ii")
+    assert module._default_review_lead("ikem") == (6, "II")
+    assert module._default_review_lead("mitdb") == (0, "")
+
+
 def test_queue_has_flagged_lead_columns():
     assert "flagged_leads" in module.QUEUE_FIELDS
     assert "flagged_lead_indices" in module.QUEUE_FIELDS

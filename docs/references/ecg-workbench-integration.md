@@ -1,7 +1,7 @@
 # ECG Workbench Integration — Challenge 2020 Manual Audit
 
 - **Upstream repo:** <https://github.com/blacxsnow/ecg-workbench>
-- **Git submodule:** `tools/ecg-workbench/` (pinned at `7cecd9a`; the upstream repository is the URL above)
+- **Git submodule:** `tools/ecg-workbench/` (pinned at `85c0257`; the upstream repository is the URL above)
 - **Dataset links:** `datasets/ecg-workbench-links/` (symlinks; ignored by Git)
 - **Launcher:** `tools/run-ecg-workbench.sh`
 - **URL:** <http://127.0.0.1:5001>
@@ -222,6 +222,14 @@ stores per-lead decisions in
 The Review queue panel supports dataset, flag, lead-decision, special-case,
 priority and free-text filters. Selecting a row opens the record and flagged
 lead directly.
+
+Decisions are written immediately to the JSON file; no save/export step is
+required. Rows whose audit flag is record-level have no native flagged lead, so
+they receive a stable default review lead (`II` for standard 12-lead datasets,
+`II` index 6 for IKEM, first lead for MIT-BIH). The API also falls back to the
+record's saved decision when the row's default key does not match, so existing
+marks are retained and displayed after changing dataset filters. **Hide done**
+hides reviewed rows, not their decisions.
 
 ### Double-layer validation
 

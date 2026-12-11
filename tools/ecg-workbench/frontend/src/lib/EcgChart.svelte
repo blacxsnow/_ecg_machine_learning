@@ -51,6 +51,7 @@
     if (!chartEl) return;
     colorMap = {};
     colorIdx = 0;
+    const units = d.units || 'amplitude';
     const traces = [];
 
     traces.push({
@@ -60,7 +61,7 @@
       mode: 'lines',
       line: { color: '#1f77b4', width: 0.8 },
       name: 'ECG',
-      hovertemplate: 'Time: %{x:.3f}s<br>mV: %{y:.3f}<extra></extra>',
+      hovertemplate: `Time: %{x:.3f}s<br>${units}: %{y:.3f}<extra></extra>`,
     });
 
     for (const [source, ann] of Object.entries(d.annotations || {})) {
@@ -94,7 +95,7 @@
           },
           name: label,
           customdata: g.symbol.map(s => [s, source]),
-          hovertemplate: 't=%{x:.3f}s<br>mV=%{y:.3f}<br>%{customdata[0]}<extra>%{customdata[1]}</extra>',
+          hovertemplate: `t=%{x:.3f}s<br>${units}=%{y:.3f}<br>%{customdata[0]}<extra>%{customdata[1]}</extra>`,
         });
       }
     }
@@ -104,7 +105,7 @@
       hovermode: 'closest',
       margin: { t: 5, r: 10, b: 30, l: 50 },
       xaxis: { title: 'Time (s)', zeroline: false, showgrid: true, gridcolor: '#eee' },
-      yaxis: { title: '', zeroline: true, zerolinecolor: '#cccccc', zerolinewidth: 1, showgrid: true, gridcolor: '#eee' },
+      yaxis: { title: units === 'amplitude' ? 'Amplitude' : `Amplitude (${units})`, zeroline: true, zerolinecolor: '#cccccc', zerolinewidth: 1, showgrid: true, gridcolor: '#eee' },
       showlegend: true,
       legend: { orientation: 'v', x: 1.02, y: 1, font: { size: 11 } },
       plot_bgcolor: '#fafafa',

@@ -116,6 +116,9 @@ class DatasetAdapter(ABC):
                     'chan': [int(c) for c in filtered.chan],
                 }
 
+        units = fields.get('units', '')
+        if isinstance(units, (list, tuple, np.ndarray)):
+            units = units[lead_idx] if lead_idx < len(units) else ''
         return {
             'signal': _json_signal(lead_sig),
             'time': time_axis.tolist(),
@@ -123,6 +126,7 @@ class DatasetAdapter(ABC):
             'segment_end': int(seg_end),
             'annotations': seg_anns,
             'fs': int(fs),
+            'units': str(units or ''),
         }
 
     def _filter_annotations(self, ann, seg_start, seg_end, lead_idx=None):

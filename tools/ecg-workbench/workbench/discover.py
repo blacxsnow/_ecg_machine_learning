@@ -6,6 +6,7 @@ from workbench.adapters import (
     ISPAdapter,
     MatWFDBAdapter,
     MIMICIVAdapter,
+    IKEMAdapter,
     PTBXLAdapter,
     Challenge2020Adapter,
 )
@@ -16,6 +17,7 @@ ALL_ADAPTERS = [
     ISPAdapter,
     MatWFDBAdapter,
     MIMICIVAdapter,
+    IKEMAdapter,
     PTBXLAdapter,
 ]
 

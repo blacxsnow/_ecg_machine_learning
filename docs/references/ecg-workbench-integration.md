@@ -80,6 +80,15 @@ Source: `third_party/evaluation-2020/`.
 | `ptb-xl` | `../challenge-2020-1.0.2/training/ptb-xl` | 21,837 |
 | `st_petersburg_incart` | `../challenge-2020-1.0.2/training/st_petersburg_incart` | 74 |
 | `ptb_local` | `../ptb-diagnostic-ecg-database-1.0.0` | 549 |
+| `ludb` | `../lobachevsky-university-electrocardiography-database-1.0.1` | 200 |
+| `isp` | `../isp-ecg-delineation/current-14679837/isp_delineation_dataset` | 475 |
+| `mimic` | `../mimic-iv-ecg-1.0/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0` | 800,035 |
+| `mitdb` | `../mit-bih-arrhythmia-database-1.0.0` | 48 |
+| `incart` | `../incartdb-1.0.0` | 75 |
+| `ikem` | `../ikem-1.0.0` | 98,130 |
+| `brugada` | `../brugada-huca-...` | 363 |
+| `chapman` | `../ecg-arrhythmia-1.0.0/a-large-scale-...` | 45,152 |
+| `ptbxl_local` | `../ptb-xl-a-large-publicly-available-...` | 43,597 (100 Hz + 500 Hz records) |
 
 The local PTB-XL 1.0.3 copy is not linked: it has no root `RECORDS` file and
 the upstream `PTBXLAdapter` expects one. The Challenge `ptb-xl` source is used
@@ -149,3 +158,82 @@ pkill -f 'workbench.app'
 ```
 
 Restart with `tools/run-ecg-workbench.sh`.
+
+
+## Newly added dataset adapters
+
+The workbench now discovers the benchmark and external-audit datasets directly:
+
+| Dataset | Adapter | Notes |
+|---|---|---|
+| LUDB | `WFDBAdapter` | 12 leads, 500 Hz, per-lead `.i`…`.v6` annotations |
+| ISP delineation | `ISPAdapter` | 12 leads, 1000 Hz, CSV interval annotations |
+| MIMIC-IV-ECG | `MIMICIVAdapter` | 12 leads, 500 Hz, per-patient `RECORDS` |
+| MIT-BIH Arrhythmia | `WFDBAdapter` | 2 leads, 360 Hz, `.atr` beat annotations |
+| INCART | `WFDBAdapter` | 12 leads, 257 Hz, `.atr` beat annotations |
+| IKEM 1.0.0 | `IKEMAdapter` | HDF5, 4096×8 int16, no annotations |
+| Brugada-HUCA | `WFDBAdapter` | 12 leads, WFDB |
+| Chapman-Shaoxing | `MatWFDBAdapter` | directory-based `RECORDS` expanded to `.hea` records |
+| PTB-XL 1.0.3 | `PTBXLAdapter` | local 100 Hz and 500 Hz records |
+
+### IKEM details
+
+IKEM is read directly from HDF5; it is **not extracted to WFDB**. Extracting
+98,130 records would duplicate roughly 6.7 GB and create a very large file
+count without improving access. The adapter:
+
+- lazily indexes `exam_id` across `exams_part_*.hdf5`;
+- reads one tracing on demand;
+- uses the IKEM lead order **V1, V2, V3, V4, V5, V6, II, I**;
+- converts the stored int16 values to mV using **4.88 µV/LSB**;
+- returns metadata from `exams.csv` for the diagnosis panel;
+- returns no annotations, because IKEM 1.0.0 has none.
+
+## Y-axis and units
+
+The workbench displays the **physical signal values returned by the adapter**.
+It does not reproduce the model-training preprocessing (mean centering,
+z-scoring, bandpass filtering, 10 s cropping).
+
+| Dataset | Displayed units | Conversion |
+|---|---|---|
+| LUDB | `mV` | WFDB `p_signal` |
+| ISP | `mkv` | WFDB `p_signal` as reported; not converted to mV |
+| MIMIC-IV-ECG | `mV` | WFDB `p_signal` |
+| MIT-BIH | `mV` | WFDB `p_signal` |
+| INCART | `mV` | WFDB `p_signal` |
+| IKEM | `mV` | int16 × 4.88 µV/LSB ÷ 1000 |
+| Brugada-HUCA | `mV` | WFDB `p_signal` |
+| Chapman | `mV` | WFDB `p_signal` |
+| PTB-XL 1.0.3 | `mV` | WFDB `p_signal` |
+
+The chart now labels the y-axis as `Amplitude (<units>)` and uses the same unit
+in hover values. ISP remains `mkv` so it is not mislabelled as mV.
+
+LUDB is per-lead min-max normalised to 1.0 mV peak-to-peak by the dataset; the
+workbench displays that normalised amplitude, not absolute clinical amplitude.
+INCART and other datasets retain their native offsets and amplitude ranges.
+
+## Current API verification
+
+```text
+/api/dbs
+  brugada 363, chapman 45,152, cpsc_2018 6,877, cpsc_2018_extra 3,453,
+  georgia 10,344, ikem 98,130, incart 75, isp 475, ludb 200,
+  mimic 800,035, mitdb 48, ptb 516, ptb-xl 21,837, ptb_local 549,
+  ptbxl_local 43,597, st_petersburg_incart 74
+```
+
+Representative segment checks:
+
+```text
+ludb  data/11                    1 lead i, 500 Hz, mV
+isp   train_data/1               1 lead i, 1000 Hz, mkv
+mitdb 100                        MLII, 360 Hz, mV
+incart files/I01                 I, 257 Hz, mV
+ikem  1                          V1, 500 Hz, mV (4096 samples)
+mimic files/p.../48032220        II, 500 Hz, mV
+brugada files/188981/188981      I, 100 Hz, mV
+chapman WFDBRecords/01/010/JS00001  I, 500 Hz, mV
+ptbxl_local records100/00000/00001_lr  I, 100 Hz, mV
+```

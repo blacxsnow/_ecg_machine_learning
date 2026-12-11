@@ -71,3 +71,6 @@ results/tables/ecg_feature_benchmark/mimic_cohort.csv
 results/tables/ecg_feature_benchmark/overlay_index*.csv
 results/tables/ecg_feature_benchmark/manual_review_template.csv
 results/figures/ecg_feature_benchmark/overlays/*.png
+
+# Workbench label mappings are code data, not user datasets
+!tools/ecg-workbench/workbench/adapters/data/*.csv

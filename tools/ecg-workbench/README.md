@@ -47,7 +47,9 @@ that use `.hea`, `.dat`, `.mat` files with associated annotation files
 (`.atr`, `.man`, `.q1c`, `.q2c`, `.pwave`, `.qrs`, etc.).
 
 Dataset discovery is automatic — the application scans the data directory and
-detects supported formats without requiring configuration.
+detects supported formats without requiring configuration. IKEM 1.0.0 is read
+lazily from HDF5; its int16 tracings are converted to mV using the 4.88 µV/LSB
+scale. The chart y-axis uses the adapter-reported units (`mV`, `mkv`, etc.).
 
 ## Tested Datasets
 
@@ -55,6 +57,9 @@ detects supported formats without requiring configuration.
 * Chapman, CPSC2020, BUT-PDB
 * ISP Delineation Dataset
 * MIMIC-IV-ECG (requires credentialed access)
+* IKEM 1.0.0 (HDF5, 8 reduced leads)
+* Brugada-HUCA
+* PTB-XL 1.0.3 local release
 
 ## Installation
 

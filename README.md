@@ -139,10 +139,9 @@ unresolved conflicts remain outside the current training cohort pending review.
 
 The split is deterministic:
 
-\[
-\text{split} =
+$$
 \operatorname{SHA256}(\text{seed} \mid \text{source} \mid \text{split\_group\_id}) \bmod 100
-\]
+$$
 
 | Split | Hash range | Records |
 |---|---:|---:|
@@ -284,9 +283,9 @@ ECG classification.
 
 Input:
 
-\[
-X \in \mathbb{R}^{B\times12\times5000}
-\]
+$$
+X \in \mathbb{R}^{B \times 12 \times 5000}
+$$
 
 At 500 Hz, each recording contains 10 seconds of data. Patch length is 100
 samples (200 ms), producing 50 temporal patches per lead.
@@ -661,9 +660,9 @@ conditions constant.
 
 The completed supervised baselines use a fixed input convention:
 
-\[
-X \in \mathbb{R}^{B\times12\times5000}
-\]
+$$
+X \in \mathbb{R}^{B \times 12 \times 5000}
+$$
 
 Each input contains 12 leads and 5000 samples at 500 Hz, corresponding to 10
 seconds.
@@ -950,44 +949,6 @@ Electrocardiogram Matched Subset. PhysioNet, 2023.
 Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. *IEEE
 Engineering in Medicine and Biology Magazine*, 2001;20(3):45–50.
 <https://doi.org/10.1109/51.932724>
-
-## Documentation and maintenance policy
-
-This README is the public-facing summary of the repository. Future changes must
-preserve consistency between the documented project state and the actual
-implementation.
-
-When modifying the repository:
-
-1. **Verify before documenting.** Inspect the relevant implementation,
-   configuration, experiment outputs and reports before making claims about
-   completed work.
-2. **Distinguish status.** Clearly label work as completed, ongoing or planned.
-   Do not describe proposed experiments as implemented capabilities.
-3. **Preserve scientific accuracy.** Do not change reported metrics, dataset
-   counts, licence statements, cohort definitions or methodological descriptions
-   without supporting evidence.
-4. **Preserve provenance.** Dataset identifiers, source annotations, exclusion
-   decisions and label mappings must remain traceable.
-5. **Preserve experimental integrity.** Do not overwrite frozen cohorts,
-   held-out predictions, completed experiment checkpoints or historical reports
-   when creating new experiments.
-6. **Document deviations.** Any change to preprocessing, sampling, architecture,
-   optimisation, evaluation or split methodology must be explicitly documented.
-7. **Avoid unsupported claims.** Do not describe an algorithm as validated,
-   clinically reliable or generalisable without appropriate evidence.
-8. **Keep documentation proportional.** The README should contain project-level
-   information. Detailed implementation, audit results and experimental
-   methodology belong in dedicated reports and documentation.
-9. **Respect data-use restrictions.** Do not commit raw data, restricted
-   row-level tables, waveform images, adapted non-redistributable data or other
-   artefacts prohibited by source terms.
-10. **Update all affected documentation.** A change to a dataset, model,
-    experiment or evaluation method may require corresponding updates to the
-    README, reports, citations, licence notices and reproduction instructions.
-
-The README must remain a faithful summary of the repository, not a substitute
-for experimental reports or an aspirational description of unfinished work.
 
 ## Licence
 

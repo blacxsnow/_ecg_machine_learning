@@ -137,14 +137,14 @@ unresolved conflicts remain outside the current training cohort pending review.
 
 ### Split methodology
 
-The split is deterministic. The SHA-256 digest is interpreted as an
-unsigned 256-bit integer before applying modulo 100:
+The split is deterministic. The SHA-256 digest is interpreted as an unsigned
+256-bit integer before applying modulo 100:
 
 $$
-h = \operatorname{int}_{16}\left(
-    \operatorname{SHA256}(
-        \text{seed} \,\|\, \text{source} \,\|\, \text{split\_group\_id}
-    )
+h = \text{hex2int}\left(
+    \text{SHA256}\left(
+        \text{seed} \Vert \text{source} \Vert \text{split\_group\_id}
+    \right)
 \right) \bmod 100
 $$
 

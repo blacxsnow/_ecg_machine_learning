@@ -63,3 +63,9 @@ Outputs go to `results/tables/` and `results/figures/`.
   Outputs: `results/tables/ventricular_localisation/failure_*.csv`,
   `results/figures/ventricular_localisation/failure_*.png` and
   `results/reports/ventricular_localisation_failure_modes.md`.
+
+- `42_consensus_ablation.py` — read-only comparison of consensus >=2 and >=3
+  with and without NeuroKit2, using the existing fused events. Reports beat
+  F1, HR error, coverage and infeasible two-model cases. Outputs:
+  `results/tables/consensus_ablation/` and
+  `results/reports/consensus_ablation.md`.

@@ -497,6 +497,10 @@ Two read-only analyses extend the benchmark without training or fine-tuning.
 - Implementation details and a quantitative failure-mode analysis are in
   `results/reports/ventricular_localisation_implementation.md` and
   `results/reports/ventricular_localisation_failure_modes.md`.
+- `experiments/42_consensus_ablation.py` compares consensus ≥2/≥3 with and
+  without NeuroKit2. Removing NeuroKit2 improves LUDB F1 and HR slightly,
+  slightly reduces MIT-BIH/INCART F1, and makes consensus ≥3 infeasible on
+  those two-model datasets. Report: `results/reports/consensus_ablation.md`.
 
 ```bash
 python experiments/39_qrs_rpeak_position.py

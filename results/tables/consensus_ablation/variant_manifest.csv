@@ -1,0 +1,5 @@
+strategy,exclude_neurokit2,min_models,datasets_feasible
+consensus2_with_neurokit2,0,2,ludb|mitdb|incart|mimic
+consensus2_without_neurokit2,1,2,ludb|mitdb|incart|mimic
+consensus3_with_neurokit2,0,3,ludb|mitdb|incart|mimic
+consensus3_without_neurokit2,1,3,ludb|mimic

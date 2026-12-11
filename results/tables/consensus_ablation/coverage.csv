@@ -1,0 +1,17 @@
+dataset,strategy,records_total,records_with_events,records_with_hr,events,median_events_per_record
+ludb,consensus2_with_neurokit2,40,40,40,462,11.0
+mitdb,consensus2_with_neurokit2,288,288,288,3587,12.0
+incart,consensus2_with_neurokit2,450,450,450,5778,13.0
+mimic,consensus2_with_neurokit2,200,200,200,2633,13.0
+ludb,consensus2_without_neurokit2,40,40,40,448,11.0
+mitdb,consensus2_without_neurokit2,288,288,288,3545,12.0
+incart,consensus2_without_neurokit2,450,450,450,5702,12.0
+mimic,consensus2_without_neurokit2,200,200,200,2632,13.0
+ludb,consensus3_with_neurokit2,40,40,40,437,11.0
+mitdb,consensus3_with_neurokit2,288,288,287,3417,12.0
+incart,consensus3_with_neurokit2,450,450,450,5460,12.0
+mimic,consensus3_with_neurokit2,200,200,200,2623,13.0
+ludb,consensus3_without_neurokit2,40,40,40,434,11.0
+mitdb,consensus3_without_neurokit2,288,0,0,0,0.0
+incart,consensus3_without_neurokit2,450,0,0,0,0.0
+mimic,consensus3_without_neurokit2,200,200,200,2617,13.0

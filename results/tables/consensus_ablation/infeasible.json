@@ -1,0 +1,4 @@
+[
+  "mitdb: consensus >=3 without NeuroKit2 is infeasible (2 independent models: openecg, xqrs)",
+  "incart: consensus >=3 without NeuroKit2 is infeasible (2 independent models: openecg, xqrs)"
+]

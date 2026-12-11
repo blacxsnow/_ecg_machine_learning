@@ -33,6 +33,12 @@ def test_flagged_lead_names_are_empty_for_variable_lead_datasets():
     assert module._lead_names("mitdb", [0, 1]) == []
 
 
+def test_max_run_counts_consecutive_rail_samples():
+    mask = np.array([False, True, True, True, False, True, True, False])
+    assert module._max_run(mask) == 3
+    assert module._max_run(np.zeros(10, dtype=bool)) == 0
+
+
 def test_default_review_lead_for_record_level_rows():
     assert module._default_review_lead("georgia") == (1, "II")
     assert module._default_review_lead("isp") == (1, "ii")

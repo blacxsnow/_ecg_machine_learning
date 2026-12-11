@@ -1,7 +1,7 @@
 # ECG Workbench Integration — Challenge 2020 Manual Audit
 
 - **Upstream repo:** <https://github.com/blacxsnow/ecg-workbench>
-- **Vendored copy:** `tools/ecg-workbench/` (cloned at commit `d1754a3`, `.git` removed)
+- **Git submodule:** `tools/ecg-workbench/` (pinned at `28e646d`; the upstream repository is the URL above)
 - **Dataset links:** `datasets/ecg-workbench-links/` (symlinks; ignored by Git)
 - **Launcher:** `tools/run-ecg-workbench.sh`
 - **URL:** <http://127.0.0.1:5001>
@@ -96,14 +96,17 @@ instead.
 
 ## Launch
 
+Initialise the pinned submodule once after cloning, then launch:
+
 ```bash
+tools/setup-workbench.sh
 tools/run-ecg-workbench.sh
 ```
 
 Then open <http://127.0.0.1:5001>.
 
 The launcher sets `ECG_DATA_DIR` to the links directory and runs from the
-vendored workbench copy in the `medresearch` Conda environment.
+pinned submodule in the `medresearch` Conda environment.
 
 ## Verified API checks
 
@@ -148,6 +151,22 @@ types are visible without modifying the signal.
   panel.
 - Bind address defaults to `127.0.0.1`; do not expose the viewer publicly with
   patient data.
+
+## Updating the viewer
+
+Development happens in the standalone
+[ecg-workbench](https://github.com/blacxsnow/ecg-workbench) repository. To move
+this repository to a newer viewer commit or tag:
+
+```bash
+git -C tools/ecg-workbench fetch origin
+git -C tools/ecg-workbench checkout <commit-or-tag>
+git add tools/ecg-workbench
+git commit -m "Update ECG Workbench submodule"
+```
+
+Do not edit files under `tools/ecg-workbench` from this repository; make viewer
+changes upstream and then bump the submodule pointer.
 
 ## Stop / restart
 

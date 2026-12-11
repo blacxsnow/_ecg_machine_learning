@@ -714,7 +714,7 @@ ecg_machine_learning/
 │   └── evaluation-2020/         # Official Challenge scoring code
 │
 ├── tools/
-│   ├── ecg-workbench/           # ECG viewer
+│   ├── ecg-workbench/           # ECG viewer (Git submodule)
 │   └── run-ecg-workbench.sh
 │
 ├── tests/                       # Automated tests
@@ -808,7 +808,8 @@ python experiments/29_feature_benchmark.py \
   --models neurokit2,wfdb_xqrs,wfdb_gqrs,heartpy,biosppy,openecg,yolo1d,semiseg
 python experiments/29_feature_benchmark.py --report-only
 
-# ECG viewer
+# ECG viewer (initialise the pinned viewer submodule first)
+tools/setup-workbench.sh
 tools/run-ecg-workbench.sh
 
 # Tests
@@ -817,8 +818,11 @@ python -m pytest -q
 
 The ECG viewer is served locally at `http://127.0.0.1:5001`. It includes a
 Challenge 2020 adapter supporting nested `g*` directories, MATLAB-v4
-`.mat`/`.hea` records, NaN-safe JSON and SNOMED label mapping. See
-`docs/references/ecg-workbench-integration.md`.
+`.mat`/`.hea` records, NaN-safe JSON and SNOMED label mapping. The viewer is a
+Git submodule pinned to the standalone
+[ecg-workbench](https://github.com/blacxsnow/ecg-workbench) repository; run
+`tools/setup-workbench.sh` after cloning (or clone with
+`--recurse-submodules`). See `docs/references/ecg-workbench-integration.md`.
 
 ## Principal output locations
 

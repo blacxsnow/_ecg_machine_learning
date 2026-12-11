@@ -1,0 +1,4 @@
+[submodule "tools/ecg-workbench"]
+	path = tools/ecg-workbench
+	url = https://github.com/blacxsnow/ecg-workbench.git
+	branch = main

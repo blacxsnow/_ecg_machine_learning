@@ -79,10 +79,32 @@ def load_decisions(path: Path) -> dict[str, dict[str, list[str]]]:
     return grouped
 
 
+def load_auto_screen(
+    out_dir: Path,
+) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]]]:
+    """Load complete-drop and partial-record manifests, if present."""
+    def _load(name: str) -> dict[str, dict[str, str]]:
+        path = out_dir / name
+        if not path.exists():
+            return {}
+        with path.open(newline="", encoding="utf-8") as handle:
+            return {
+                (row.get("record_uid") or "").strip(): row
+                for row in csv.DictReader(handle)
+                if (row.get("record_uid") or "").strip()
+            }
+
+    return _load("complete_drop_records.csv"), _load("partial_records.csv")
+
+
 def build_manifests(
     manifest: pl.DataFrame,
     decisions: dict[str, dict[str, list[str]]],
+    complete_drop: dict[str, dict[str, str]] | None = None,
+    partial: dict[str, dict[str, str]] | None = None,
 ) -> pl.DataFrame:
+    complete_drop = complete_drop or {}
+    partial = partial or {}
     rows = []
     for row in manifest.iter_rows(named=True):
         record_uid = str(row["record_uid"])
@@ -93,7 +115,28 @@ def build_manifests(
         included = sorted(set(entry.get("included", [])))
 
         training_eligible = len(excluded) == 0
-        if excluded:
+        evaluation_eligible = True
+        training_eligible_later = training_eligible
+        auto_class = ""
+
+        if record_uid in complete_drop:
+            auto_class = "complete_drop"
+            decision_state = "complete_drop"
+            training_eligible = False
+            evaluation_eligible = False
+            training_eligible_later = False
+            reason = "complete flatline/no-signal: " + (
+                complete_drop[record_uid].get("flatline_leads") or ""
+            )
+        elif record_uid in partial:
+            auto_class = "partial_auto"
+            decision_state = "partial_auto"
+            training_eligible = False
+            training_eligible_later = True
+            reason = "partial flatline, retained for later training: " + (
+                partial[record_uid].get("flatline_leads") or ""
+            )
+        elif excluded:
             decision_state = "training_excluded"
             reason = "confirmed excluded lead: " + ", ".join(excluded)
         elif augmented:
@@ -111,14 +154,16 @@ def build_manifests(
             "source": str(row.get("source") or ""),
             "split": str(row.get("split") or ""),
             "decision_state": decision_state,
+            "auto_screen_class": auto_class,
             "excluded_leads": "|".join(excluded),
             "augmented_leads": "|".join(augmented),
             "proposed_exclusions": "|".join(proposed),
             "included_leads": "|".join(included),
             "training_eligible": training_eligible,
-            "evaluation_eligible": True,
+            "training_eligible_later": training_eligible_later,
+            "evaluation_eligible": evaluation_eligible,
             "requires_reconstruction": bool(augmented),
-            "requires_missing_lead_handling": bool(excluded),
+            "requires_missing_lead_handling": bool(excluded) or bool(auto_class),
             "reason": reason,
         })
     return pl.DataFrame(rows, infer_schema_length=None)
@@ -129,12 +174,20 @@ def write_outputs(frame: pl.DataFrame, out_dir: Path) -> dict[str, int]:
     frame.write_csv(out_dir / "cohort_lead_manifest.csv")
 
     training = frame.filter(pl.col("training_eligible"))
-    dropped = frame.filter(~pl.col("training_eligible"))
+    later = frame.filter(pl.col("training_eligible_later"))
+    complete = frame.filter(pl.col("auto_screen_class") == "complete_drop")
+    partial = frame.filter(pl.col("auto_screen_class") == "partial_auto")
+    dropped = frame.filter(
+        (~pl.col("training_eligible")) & (pl.col("auto_screen_class") == "")
+    )
     augmented = frame.filter(pl.col("requires_reconstruction"))
     proposed = frame.filter(pl.col("proposed_exclusions") != "")
 
     training.select("record_uid", "source", "split").write_csv(
         out_dir / "training_eligible_records.csv"
+    )
+    later.select("record_uid", "source", "split").write_csv(
+        out_dir / "training_eligible_later_records.csv"
     )
     dropped.select(
         "record_uid", "source", "split", "excluded_leads", "reason"
@@ -142,6 +195,12 @@ def write_outputs(frame: pl.DataFrame, out_dir: Path) -> dict[str, int]:
     dropped.select(
         "record_uid", "source", "split", "excluded_leads", "reason"
     ).write_csv(out_dir / "evaluation_only_records.csv")
+    complete.select(
+        "record_uid", "source", "split", "excluded_leads", "reason"
+    ).write_csv(out_dir / "complete_drop_cohort_records.csv")
+    partial.select(
+        "record_uid", "source", "split", "excluded_leads", "reason"
+    ).write_csv(out_dir / "partial_cohort_records.csv")
     augmented.select(
         "record_uid", "source", "split", "augmented_leads"
     ).write_csv(out_dir / "augmented_leads.csv")
@@ -158,7 +217,10 @@ def write_outputs(frame: pl.DataFrame, out_dir: Path) -> dict[str, int]:
     summary = {
         "records": frame.height,
         "training_eligible": training.height,
+        "training_eligible_later": later.height,
         "training_excluded": dropped.height,
+        "complete_drop_records": complete.height,
+        "partial_records": partial.height,
         "evaluation_eligible": frame.filter(pl.col("evaluation_eligible")).height,
         "records_with_augmented_leads": augmented.height,
         "records_with_proposed_exclusions": proposed.height,
@@ -184,6 +246,11 @@ def write_report(summary: dict[str, int], report: Path) -> None:
         "  eligible for validation/testing but needs explicit missing-lead handling.",
         "- `EXCLUDE` + augmented: reconstruct the lead from I and II and keep the",
         "  record in training.",
+        "- Complete flatline/no-signal records are dropped from both training and",
+        "  evaluation.",
+        "- Partial flatline records are retained as `partial_auto` records; they",
+        "  are not in the current training list but are available for later",
+        "  training with missing-lead handling.",
         "- Unconfirmed/proposed exclusions are not applied. They are listed",
         "  separately so erroneously flagged records are not lost.",
         "- The existing Experiment A/B scripts are not modified; this manifest",
@@ -193,7 +260,10 @@ def write_report(summary: dict[str, int], report: Path) -> None:
         "",
         f"- Records: **{summary['records']:,}**",
         f"- Training-eligible records: **{summary['training_eligible']:,}**",
+        f"- Training-eligible later (partial flatline): **{summary['training_eligible_later']:,}**",
         f"- Records dropped from training: **{summary['training_excluded']:,}**",
+        f"- Complete no-signal drops: **{summary['complete_drop_records']:,}**",
+        f"- Partial records: **{summary['partial_records']:,}**",
         f"- Records with augmented leads: **{summary['records_with_augmented_leads']:,}**",
         f"- Records with proposed exclusions: **{summary['records_with_proposed_exclusions']:,}**",
         f"- Confirmed excluded leads: **{summary['confirmed_excluded_leads']:,}**",
@@ -204,8 +274,11 @@ def write_report(summary: dict[str, int], report: Path) -> None:
         "```text",
         "cohort_lead_manifest.csv",
         "training_eligible_records.csv",
+        "training_eligible_later_records.csv",
         "training_excluded_records.csv",
         "evaluation_only_records.csv",
+        "complete_drop_cohort_records.csv",
+        "partial_cohort_records.csv",
         "augmented_leads.csv",
         "proposed_exclusions.csv",
         "summary.json",
@@ -255,8 +328,9 @@ def main() -> int:
         print(f"fetched decisions to {decisions_path}")
 
     decisions = load_decisions(decisions_path)
+    complete_drop, partial = load_auto_screen(out_dir)
     manifest = pl.read_parquet(manifest_path)
-    frame = build_manifests(manifest, decisions)
+    frame = build_manifests(manifest, decisions, complete_drop, partial)
     summary = write_outputs(frame, out_dir)
     write_report(summary, Path(args.report))
 

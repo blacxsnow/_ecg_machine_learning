@@ -1,7 +1,7 @@
 # ECG Workbench Integration — Challenge 2020 Manual Audit
 
 - **Upstream repo:** <https://github.com/blacxsnow/ecg-workbench>
-- **Git submodule:** `tools/ecg-workbench/` (pinned at `ec91e4b`; the upstream repository is the URL above)
+- **Git submodule:** `tools/ecg-workbench/` (pinned at `ca4e727`; the upstream repository is the URL above)
 - **Dataset links:** `datasets/ecg-workbench-links/` (symlinks; ignored by Git)
 - **Launcher:** `tools/run-ecg-workbench.sh`
 - **URL:** <http://127.0.0.1:5001>
@@ -123,11 +123,36 @@ conda run -n medresearch python experiments/33_build_review_queue.py \
   --validate
 ```
 
-The output adds `db`, `record`, `lead`, `lead_index`, `flagged_leads`,
-`flagged_lead_indices` and `priority` columns. `--validate` checks that every
-mapped record has a readable WFDB header; IKEM is skipped because it is read
-from HDF5. The priority subset is 14,407 rows; the full queue is 50,540 rows.
-Both contain ISP/MIMIC row-level identifiers and are local-only.
+The output adds `db`, `record`, `lead`, `lead_index`, `review_segment`,
+`window_start_s`, `raw_duration_s`, `audit_window`, `flagged_leads`,
+`flagged_lead_indices`, `flatline_leads` and `priority` columns. `--validate`
+checks that every mapped record has a readable WFDB header; IKEM is skipped
+because it is read from HDF5. The priority subset is 14,407 rows; the full
+queue is 50,540 rows. Both contain ISP/MIMIC row-level identifiers and are
+local-only.
+
+`--drop-flatline` omits records with any exact flatline lead. The current
+reduced queue is 10,876 priority rows and 47,009 total rows.
+
+### Audit windows
+
+The queue now records the window that produced the audit flag. This prevents
+the viewer from opening the wrong part of a long record:
+
+- **Frozen cohort** — the audit reads the cached centre 10 s window. Long PTB
+  and INCART records therefore open the centre segment, not segment 0.
+- **MIMIC / Chapman / CPSC / Georgia / PTB-XL / ISP / IKEM** — the audit uses
+  the full short record, so segment 0 is correct.
+- **MIT-BIH / INCART / Brugada / long LUDB** — the audit uses the full source
+  record. The queue opens the segment containing the strongest anomaly: the
+  rail sample for `digital_rail`, or the maximum-p2p 10 s window for
+  `extreme_amplitude` / `outlier_max_p2p`.
+- **PTB local `patient220/s0442_re`, lead III** — the source is normal at
+  segment 0 but flat from about 40 s onward; the cohort cache uses the centre
+  window (segment 5), which is flat. The queue opens segment 5.
+
+A source-level check of all 1,390 cohort flatline records matched the cache
+flatline leads in **1,390 / 1,390** cases.
 
 The viewer reads the queue with `--review-queue` or `ECG_REVIEW_QUEUE` and
 stores per-lead decisions in
@@ -160,6 +185,23 @@ and are not themselves excluded. The lead is then reconstructed from I and II.
 If either source lead becomes flagged or excluded, the augmented flag is
 cleared.
 
+### Flatline auto-screen
+
+`experiments/35_auto_screen_flatlines.py` marks exact flatline leads as
+auto-screened exclusions and writes:
+
+```text
+auto_screened_flatlines.csv      every auto-screened lead
+complete_drop_records.csv        522 records with all leads flat/zero
+partial_records.csv              3,009 records with some flat leads
+auto_screen_summary.json
+```
+
+Human decisions are preserved. Complete no-signal records are dropped from
+both training and evaluation. Partial records are retained for later training
+with missing-lead handling. The manual queue is regenerated without any record
+that has a flatline lead.
+
 ### Training and evaluation manifests
 
 `experiments/34_lead_decision_manifests.py` joins the exported decision CSV to
@@ -179,10 +221,18 @@ keep it in `evaluation_only_records.csv` for validation/testing. Augmented
 records remain training-eligible with a `requires_reconstruction` flag.
 Proposed exclusions are listed separately and are not applied.
 
+Auto-screened records are classified separately:
+
+- `complete_drop` — all leads flat/no-signal; excluded from training and
+  evaluation.
+- `partial_auto` — some leads flat; not in the current training list but
+  available via `training_eligible_later_records.csv` with missing-lead
+  handling.
+
 The existing Experiment A/B scripts are not modified by this workflow. Their
 next run should consume `training_eligible_records.csv` as the explicit drop
-list; evaluation-only records need a missing-lead strategy before they are used
-for validation/testing.
+list; `training_eligible_later_records.csv` requires a mask-aware or
+variable-lead path before use.
 
 ## Verified API checks
 
@@ -201,7 +251,11 @@ for validation/testing.
 /api/segment?...record=g1/I0069&lead=V4&segment=58
   -> 2,570 samples, 1,233 null (defect onset)
 /api/review?priority=1&limit=1
-  -> configured=true, total=14,407, stats.priority_total=14,407
+  -> configured=true, total=10,876, stats.priority_total=10,876
+/api/review?db=mitdb&limit=1
+  -> segment 119, anomaly segment, raw_duration_s 1805.556
+/api/review?db=ptb_local&limit=1
+  -> segment 5, centre 10 s, raw_duration_s 120.012
 /api/review/lead  POST decision=exclude
   -> auto_status=confirmed, requires_confirmation=false
 /api/review/lead  POST decision=exclude with unknown auto check

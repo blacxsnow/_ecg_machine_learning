@@ -74,6 +74,35 @@ def test_build_manifests_separates_training_and_evaluation(tmp_path):
     assert (tmp_path / "augmented_leads.csv").exists()
 
 
+def test_complete_and_partial_auto_screen_classes():
+    manifest = pl.DataFrame(
+        {
+            "record_uid": ["complete", "partial", "normal"],
+            "source": ["mimic", "chapman", "ptbxl"],
+            "split": ["test", "train", "train"],
+        }
+    )
+    frame = module.build_manifests(
+        manifest,
+        {},
+        complete_drop={"complete": {"flatline_leads": "I|II"}},
+        partial={"partial": {"flatline_leads": "V6"}},
+    )
+    by_uid = {row["record_uid"]: row for row in frame.iter_rows(named=True)}
+
+    assert by_uid["complete"]["decision_state"] == "complete_drop"
+    assert by_uid["complete"]["training_eligible"] is False
+    assert by_uid["complete"]["evaluation_eligible"] is False
+
+    assert by_uid["partial"]["decision_state"] == "partial_auto"
+    assert by_uid["partial"]["training_eligible"] is False
+    assert by_uid["partial"]["training_eligible_later"] is True
+    assert by_uid["partial"]["evaluation_eligible"] is True
+
+    assert by_uid["normal"]["decision_state"] == "undecided"
+    assert by_uid["normal"]["training_eligible"] is True
+
+
 def test_load_decisions_ignores_unconfirmed_exclusions(tmp_path):
     path = tmp_path / "decisions.csv"
     path.write_text(

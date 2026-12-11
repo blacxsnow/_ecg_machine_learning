@@ -24,6 +24,9 @@ Outputs go to `results/tables/` and `results/figures/`.
   the frozen cohort manifest and writes training-eligible, training-excluded,
   evaluation-only and augmented-lead manifests. Generated tables are
   local-only; the aggregate report is safe to publish.
+- `35_auto_screen_flatlines.py` — auto-screens exact flatline/no-signal leads,
+  writes complete-drop and partial-record manifests, and preserves human
+  decisions. Generated tables are local-only.
 - A 100 Hz versus 500 Hz comparison is not implemented yet. It is recorded as
   an open question, not as a completed experiment.
 - Paced versus non-paced analysis is not implemented yet. The archived notebook

@@ -30,6 +30,9 @@ import csv
 import os
 from pathlib import Path
 
+import numpy as np
+import wfdb
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LINKS = PROJECT_ROOT / "datasets" / "ecg-workbench-links"
 
@@ -69,13 +72,23 @@ LEAD_NAMES = {
     "mitdb": [],
 }
 
+LONG_DBS = {"ptb_local", "incart", "mitdb", "brugada", "ludb"}
+
 QUEUE_FIELDS = [
     "db",
     "record",
     "lead",
     "lead_index",
+    "review_segment",
+    "window_start_s",
+    "raw_duration_s",
+    "audit_window",
     "flagged_leads",
     "flagged_lead_indices",
+    "flatline_leads",
+    "flatline_lead_indices",
+    "all_zero",
+    "n_leads",
     "dataset",
     "record_uid",
     "flags",
@@ -220,6 +233,115 @@ def _lead_names(db: str, indices: list[int]) -> list[str]:
     ]
 
 
+def _review_info(
+    db: str,
+    root: Path | None,
+    record: str,
+    dataset: str,
+    flags: str,
+    lead_index: int | None,
+) -> tuple[int | None, str, str, str, str]:
+    """Return (lead_index, segment, window_start_s, raw_duration_s, audit_window)."""
+    if db not in LONG_DBS or root is None:
+        return lead_index, "0", "0", "", "full record"
+
+    try:
+        header = wfdb.rdheader(str(root / record))
+        sig_len = int(header.sig_len)
+        fs = float(header.fs)
+    except Exception:
+        return lead_index, "0", "0", "", "full record"
+    if sig_len <= 0 or fs <= 0:
+        return lead_index, "0", "0", "", "full record"
+
+    duration = sig_len / fs
+    segment_samples = int(round(10.0 * fs))
+    if segment_samples <= 0:
+        return lead_index, "0", "0", f"{duration:.3f}", "full record"
+
+    if dataset == "cohort":
+        # The frozen cohort audit reads the cache, which centre-crops long
+        # records to a 10 s window.
+        start = max(0, (sig_len - segment_samples) // 2)
+        segment = start // segment_samples
+        label = "centre 10 s" if duration > 10.5 else "full record"
+        return lead_index, str(segment), str(segment * 10), f"{duration:.3f}", label
+
+    if duration <= 10.5:
+        return lead_index, "0", "0", f"{duration:.3f}", "full record"
+
+    flag_set = set(_split(flags))
+    anomaly_flags = {
+        "digital_rail", "nonfinite", "extreme_amplitude",
+        "outlier_max_p2p", "outlier_max_abs",
+    }
+    if not (flag_set & anomaly_flags):
+        return lead_index, "0", "0", f"{duration:.3f}", "full record"
+
+    try:
+        sig, fields = wfdb.rdsamp(str(root / record))
+        values = np.asarray(sig, dtype=float)
+        raw_fs = float(fields.get("fs") or fs)
+        segment_samples = int(round(10.0 * raw_fs))
+        index = int(lead_index) if lead_index is not None else None
+
+        if "extreme_amplitude" in flag_set or "outlier_max_p2p" in flag_set:
+            n_segments = (values.shape[0] + segment_samples - 1) // segment_samples
+            if index is None:
+                # The audit's extreme-amplitude flag is record-wide.  Start
+                # from the lead with the largest full-record peak-to-peak.
+                best_full = -1.0
+                best_index = 0
+                for lead in range(values.shape[1]):
+                    column = values[:, lead]
+                    column = column[np.isfinite(column)]
+                    if column.size == 0:
+                        continue
+                    value = float(np.ptp(column))
+                    if value > best_full:
+                        best_full = value
+                        best_index = lead
+                index = best_index
+            best_p2p = -1.0
+            best_segment = 0
+            for candidate in range(n_segments):
+                window = values[
+                    candidate * segment_samples:(candidate + 1) * segment_samples,
+                    index,
+                ]
+                window = window[np.isfinite(window)]
+                if window.size == 0:
+                    continue
+                value = float(np.ptp(window))
+                if value > best_p2p:
+                    best_p2p = value
+                    best_segment = candidate
+            segment = best_segment
+        elif "nonfinite" in flag_set:
+            finite = np.isfinite(values)
+            if index is not None and index < values.shape[1] and not finite[:, index].all():
+                sample = int(np.argmin(finite[:, index]))
+            else:
+                candidates = [
+                    i for i in range(values.shape[1])
+                    if not finite[:, i].all()
+                ]
+                index = candidates[0] if candidates else (index or 0)
+                sample = int(np.argmin(finite[:, index]))
+            segment = sample // segment_samples
+        else:
+            magnitude = np.abs(values)
+            magnitude = np.where(np.isfinite(magnitude), magnitude, np.nan)
+            if index is None or index >= values.shape[1]:
+                index = int(np.nanargmax(np.nanmax(magnitude, axis=0)))
+            sample = int(np.nanargmax(magnitude[:, index]))
+            segment = sample // segment_samples
+
+        return index, str(segment), str(segment * 10), f"{duration:.3f}", "anomaly segment"
+    except Exception:
+        return lead_index, "0", "0", f"{duration:.3f}", "full record"
+
+
 def _priority(row: dict[str, str]) -> bool:
     if "priority" in row:
         return _truthy(row.get("priority"))
@@ -266,6 +388,11 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--drop-flatline",
+        action="store_true",
+        help="Omit records with any exact flatline lead from the generated queue.",
+    )
+    parser.add_argument(
         "--validate",
         action="store_true",
         help="Check that each mapped record has a readable WFDB header.",
@@ -300,8 +427,12 @@ def main() -> int:
 
     rows: list[dict[str, str]] = []
     skipped: list[str] = []
+    dropped_flatline = 0
     with source.open(newline="", encoding="utf-8") as handle:
         for raw in csv.DictReader(handle):
+            if args.drop_flatline and _split(raw.get("flatline_leads")):
+                dropped_flatline += 1
+                continue
             mapped = _resolve_record(raw, source_root, roots)
             if mapped is None:
                 skipped.append(f"{raw.get('dataset')}:{raw.get('record_uid')}")
@@ -310,14 +441,32 @@ def main() -> int:
             index = _lead_index(raw)
             indices = _lead_indices(raw)
             flagged_names = _lead_names(db, indices)
+            flat_indices = [
+                int(value)
+                for value in _split(raw.get("flatline_leads"))
+                if value.lstrip("-").isdigit()
+            ]
+            flat_names = _lead_names(db, flat_indices)
             flags = raw.get("flags") or ""
+            dataset = raw.get("dataset") or db
+            index, segment, window_start, raw_duration, audit_window = _review_info(
+                db, root_map.get(db), record, dataset, flags, index
+            )
             rows.append({
                 "db": db,
                 "record": record,
                 "lead": _lead_name(db, index),
                 "lead_index": "" if index is None else str(index),
+                "review_segment": segment,
+                "window_start_s": window_start,
+                "raw_duration_s": raw_duration,
+                "audit_window": audit_window,
                 "flagged_leads": "|".join(name for name in flagged_names if name),
                 "flagged_lead_indices": "|".join(str(item) for item in indices),
+                "flatline_leads": "|".join(name for name in flat_names if name),
+                "flatline_lead_indices": "|".join(str(item) for item in flat_indices),
+                "all_zero": raw.get("all_zero") or "",
+                "n_leads": raw.get("n_leads") or "",
                 "dataset": raw.get("dataset") or db,
                 "record_uid": raw.get("record_uid") or "",
                 "flags": flags,
@@ -349,6 +498,8 @@ def main() -> int:
             if row["priority"] == "1":
                 counts[1] += 1
         print(f"wrote {len(rows):,} rows to {destination}")
+        if dropped_flatline:
+            print(f"dropped {dropped_flatline:,} records with a flatline lead")
         for db in sorted(by_db):
             total, priority = by_db[db]
             print(f"  {db:24s} {total:7,d} total {priority:7,d} priority")

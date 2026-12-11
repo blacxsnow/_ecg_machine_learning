@@ -838,8 +838,12 @@ local audit tables with `experiments/33_build_review_queue.py`, then pass it
 with `--review-queue` or `ECG_REVIEW_QUEUE`. Each flagged lead gets a binary
 `INCLUDE` / `EXCLUDE` decision with an automated signal re-check and a manual
 confirmation when the automation disagrees. `III`/`aVR`/`aVL`/`aVF` exclusions
-can be marked `AUGMENTED` and reconstructed from clean `I`/`II`. Queue outputs
-contain row-level ISP/MIMIC identifiers and are local-only.
+can be marked `AUGMENTED` and reconstructed from clean `I`/`II`. Exact
+flatline/no-signal leads are auto-screened out of the manual queue and recorded
+as complete-drop or partial-record manifests. The viewer opens the same 10 s
+window that produced the flag, including centre windows for long cohort records
+and anomaly segments for MIT-BIH/INCART. Queue outputs contain row-level
+ISP/MIMIC identifiers and are local-only.
 
 ## Principal output locations
 

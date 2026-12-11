@@ -5,6 +5,9 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import numpy as np
+import wfdb
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = PROJECT_ROOT / "experiments" / "33_build_review_queue.py"
 
@@ -41,3 +44,47 @@ def test_priority_flag_union_matches_audit_definition():
     assert "digital_rail" in priority
     assert "extreme_amplitude" not in priority
     assert "outlier_max_p2p" not in priority
+
+
+def _write_record(path: Path, signal: np.ndarray, fs: float) -> None:
+    wfdb.wrsamp(
+        record_name="rec",
+        fs=fs,
+        units=["mV"] * signal.shape[1],
+        sig_name=["I", "II"][: signal.shape[1]],
+        p_signal=signal,
+        fmt=["16"] * signal.shape[1],
+        write_dir=str(path),
+    )
+
+
+def test_review_info_uses_centre_window_for_cohort(tmp_path):
+    signal = np.zeros((3000, 2), dtype=float)
+    signal[0:1000, 0] = np.linspace(-1.0, 1.0, 1000)
+    signal[1000:2000, 0] = 0.0
+    _write_record(tmp_path, signal, 100.0)
+
+    index, segment, start, duration, label = module._review_info(
+        "incart", tmp_path, "rec", "cohort", "flatline", 0
+    )
+    assert index == 0
+    assert segment == "1"
+    assert start == "10"
+    assert float(duration) == 30.0
+    assert label == "centre 10 s"
+
+
+def test_review_info_finds_anomaly_segment_for_long_source(tmp_path):
+    signal = np.zeros((1200, 2), dtype=float)
+    signal[:, 0] = np.linspace(-1.0, 1.0, 1200)
+    signal[1100:1105, 1] = 8.0
+    _write_record(tmp_path, signal, 100.0)
+
+    index, segment, start, duration, label = module._review_info(
+        "brugada", tmp_path, "rec", "brugada", "outlier_max_p2p", None
+    )
+    assert index == 1
+    assert segment == "1"
+    assert start == "10"
+    assert float(duration) == 12.0
+    assert label == "anomaly segment"

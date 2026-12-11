@@ -224,8 +224,9 @@ next record without opening the dropdown. This makes large datasets such as
 MIMIC-IV-ECG (800,035 records) and IKEM (98,130 records) usable without knowing
 a record name in advance.
 
-The diagnosis panel is at the top of the page behind a **Show diagnosis**
-toggle and is hidden by default.
+The diagnosis panel is behind a **Show diagnosis** toggle in the controls row
+and is hidden by default. When enabled it opens as a fixed-size card at the top
+right. The data-folder path is a small single line above the page title.
 
 ## Current API verification
 

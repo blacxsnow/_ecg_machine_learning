@@ -1,7 +1,7 @@
 # ECG Workbench Integration — Challenge 2020 Manual Audit
 
 - **Upstream repo:** <https://github.com/blacxsnow/ecg-workbench>
-- **Git submodule:** `tools/ecg-workbench/` (pinned at `48cf11c`; the upstream repository is the URL above)
+- **Git submodule:** `tools/ecg-workbench/` (pinned at `d77f153`; the upstream repository is the URL above)
 - **Dataset links:** `datasets/ecg-workbench-links/` (symlinks; ignored by Git)
 - **Launcher:** `tools/run-ecg-workbench.sh`
 - **URL:** <http://127.0.0.1:5001>

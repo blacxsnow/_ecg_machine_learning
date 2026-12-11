@@ -141,12 +141,14 @@ The split is deterministic. The SHA-256 digest is interpreted as an unsigned
 256-bit integer before applying modulo 100:
 
 $$
-h = \text{hex2int}\left(
-    \text{SHA256}\left(
-        \text{seed} \Vert \text{source} \Vert \text{split\_group\_id}
+h = \operatorname{hex2int}\left(
+    \operatorname{SHA256}\left(
+        \text{seed} \parallel \text{source} \parallel \text{split group id}
     \right)
 \right) \bmod 100
 $$
+
+Here `split group id` denotes the `split_group_id` field.
 
 | Split | Hash range | Records |
 |---|---:|---:|

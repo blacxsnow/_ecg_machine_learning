@@ -124,8 +124,9 @@ conda run -n medresearch python experiments/33_build_review_queue.py \
 ```
 
 The output adds `db`, `record`, `lead`, `lead_index`, `review_segment`,
-`window_start_s`, `raw_duration_s`, `audit_window`, `flagged_leads`,
-`flagged_lead_indices`, `flatline_leads` and `priority` columns. `--validate`
+`window_start_s`, `raw_duration_s`, `audit_window`, `units`, `rail_run_max`,
+`rail_position_s`, `rail_rule`, `flagged_leads`, `flagged_lead_indices`,
+`flatline_leads` and `priority` columns. `--validate`
 checks that every mapped record has a readable WFDB header; IKEM is skipped
 because it is read from HDF5. The priority subset is 14,407 rows; the full
 queue is 50,540 rows. Both contain ISP/MIMIC row-level identifiers and are
@@ -133,7 +134,7 @@ local-only.
 
 `--drop-flatline` omits records with any exact flatline lead. After the
 flatline/nonfinite auto-screen and the sustained-rail correction, the reduced
-queue is **21 priority rows** and **36,176 total rows**.
+queue is **7 priority rows** and **36,216 total rows** (4 ISP, 3 MIT-BIH).
 
 ### Audit windows
 
@@ -158,16 +159,18 @@ flatline leads in **1,390 / 1,390** cases.
 ### Tag definitions
 
 - **`flatline`** — the lead has zero peak-to-peak range over the audit window.
-- **`digital_rail`** — a sustained run (≥5 consecutive samples) at the ADC
-  format limit for that lead: 16-bit `-32768/32767`, 24-bit, 32-bit, 8-bit
-  `-128/127`, format 212 `-2048/2047`, or format 310 `-1024/1023`. It means
-  clipping/saturation or a sentinel value, not a physiological waveform. A
-  single full-scale sample is common for normal 8-bit peaks and is not a rail.
+- **`digital_rail`** — a sustained run (≥5 consecutive samples; ≥10 for ISP)
+  at the ADC format limit for that lead: 16-bit `-32768/32767`, 24-bit, 32-bit,
+  8-bit `-127/127`, format 212 `-2048/2047`, or format 310 `-1024/1023`. It
+  means clipping/saturation or a sentinel value, not a physiological waveform.
+  A single full-scale sample is common for normal 8-bit peaks and is not a rail.
+  8-bit ISP uses a symmetric ±127 range and never emits `-128`, so `-127` is
+  the negative rail. ISP runs of 5–9 samples are `quantization_peak`.
 - **`all_zero`** — every lead is exactly zero.
 - **`low_amplitude`** — the largest absolute lead value is below 0.05 mV
-  (50 mkv for ISP).
+  (50 mkv = 50 µV for ISP).
 - **`extreme_amplitude`** — the largest lead peak-to-peak range exceeds 20 mV
-  (50,000 mkv for ISP).
+  (50,000 mkv = 50 mV for ISP).
 - **`nonfinite`** — at least one sample is NaN or infinite.
 
 ### Tag validation
@@ -177,7 +180,7 @@ The audit tags were rechecked against the raw source, not just the cache:
 | Dataset | Checked | Mismatches |
 |---|---:|---:|
 | Frozen cohort | 3,185 flagged records | 1 cache resampling artifact |
-| ISP | 461 | 0 |
+| ISP | 475 | 0 |
 | MIT-BIH | 3 | 0 |
 | INCART | 29 | 0 |
 | Brugada | 1 | 0 |
@@ -448,7 +451,7 @@ z-scoring, bandpass filtering, 10 s cropping).
 | Dataset | Displayed units | Conversion |
 |---|---|---|
 | LUDB | `mV` | WFDB `p_signal` |
-| ISP | `mkv` | WFDB `p_signal` as reported; not converted to mV |
+| ISP | `mkv` → `mV` | `mkv` is microvolts; the adapter divides by 1000 before display |
 | MIMIC-IV-ECG | `mV` | WFDB `p_signal` |
 | MIT-BIH | `mV` | WFDB `p_signal` |
 | INCART | `mV` | WFDB `p_signal` |
@@ -458,7 +461,8 @@ z-scoring, bandpass filtering, 10 s cropping).
 | PTB-XL 1.0.3 | `mV` | WFDB `p_signal` |
 
 The chart now labels the y-axis as `Amplitude (<units>)` and uses the same unit
-in hover values. ISP remains `mkv` so it is not mislabelled as mV.
+in hover values. ISP is normalised from `mkv` (microvolts) to mV before
+display, so its amplitudes are comparable with the other datasets.
 
 LUDB is per-lead min-max normalised to 1.0 mV peak-to-peak by the dataset; the
 workbench displays that normalised amplitude, not absolute clinical amplitude.
@@ -492,7 +496,7 @@ Representative segment checks:
 
 ```text
 ludb  data/11                    1 lead i, 500 Hz, mV
-isp   train_data/1               1 lead i, 1000 Hz, mkv
+isp   train_data/1               1 lead i, 1000 Hz, mkv → mV
 mitdb 100                        MLII, 360 Hz, mV
 incart files/I01                 I, 257 Hz, mV
 ikem  1                          V1, 500 Hz, mV (4096 samples)

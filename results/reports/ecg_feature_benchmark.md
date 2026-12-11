@@ -279,6 +279,7 @@ All timings are CPU inference per record on this workstation and exclude one-off
 - MIT-BIH and INCART contribute R-peak evidence only; they cannot validate P/QRS/T boundaries.
 - MIMIC is unlabelled and has no adjudicated boundaries; QC flags and inter-model agreement are not accuracy.
 - SemiSegECG's class mapping was inferred as background/P/QRS/T. The observed feature-level F1 (not near zero) empirically confirms the mapping, but the checkpoint's training corpus is not fully documented.
+- ISP labels its header units `mkv`; the scale is microvolts, so 1 mkv = 0.001 mV. These tables were produced on ISP's native `mkv` input, while the Workbench and the default `isp_signal` path now return mV. NeuroKit2 boundary positions can shift by about one sample between the two scales, so rerun the benchmark before mixing ISP with the other datasets at feature-level granularity.
 - Pacing, severe arrhythmia, paediatric ECGs, non-standard lead placement and sample rates outside each model's native pipeline are not separately validated.
 
 ## Reproduction

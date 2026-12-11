@@ -548,6 +548,8 @@ records and is retained for comparison.
 - 12 leads.
 - 1000 Hz sampling frequency.
 - Approximately 9998–9999 samples per recording.
+- Units: `mkv` = **microvolts** (`1 mkv = 0.001 mV`); the Workbench and
+  feature loader normalize to mV. 8-bit samples use `-127 … +127`.
 - Annotation classes: `0=P`, `1=QRS`, `2=T`.
 - Annotations: P **5,105**, QRS **5,948**, T **5,653**.
 
@@ -854,8 +856,10 @@ include/exclude decisions and record flags to the live Workbench;
 copies under `datasets/ecg-workbench-processed/`. Source waveforms are never
 modified. The ISP `digital_rail` rule now requires a sustained run of at least
 five samples at the format limit; single full-scale 8-bit peaks are not rails.
-Findings for the reviewed records, PTB-XL pacing/noise proportions and the
-recommended noise-filter pipeline are in
+ISP's non-standard `mkv` unit is resolved as microvolts (`1 mkv = 0.001 mV`)
+and normalized to mV in the Workbench and feature loader. Findings for the
+reviewed records, PTB-XL pacing/noise proportions and the recommended
+noise-filter pipeline are in
 `results/reports/manual_review_investigations.md`.
 
 ## Principal output locations

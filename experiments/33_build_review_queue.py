@@ -77,7 +77,10 @@ DIGITAL_LIMITS = {
     "16": (-32768, 32767),
     "24": (-8388608, 8388607),
     "32": (-2147483648, 2147483647),
-    "80": (-128, 127),
+    # 8-bit ISP uses a symmetric +/-127 code range; -128 never occurs.
+    # Treat -127 as the negative rail so sustained negative plateaus are
+    # caught (a true -128 sample would also satisfy <= -127).
+    "80": (-127, 127),
     "212": (-2048, 2047),
     "310": (-1024, 1023),
 }
@@ -93,6 +96,10 @@ QUEUE_FIELDS = [
     "raw_duration_s",
     "audit_window",
     "lead_default",
+    "units",
+    "rail_run_max",
+    "rail_position_s",
+    "rail_rule",
     "flagged_leads",
     "flagged_lead_indices",
     "flatline_leads",
@@ -288,27 +295,87 @@ def _source_flatline_indices(root: Path | None, record: str) -> list[int]:
         return []
 
 
-def _max_run(mask: np.ndarray) -> int:
+def _runs(mask: np.ndarray) -> list[tuple[int, int]]:
     values = np.concatenate([[False], np.asarray(mask, dtype=bool), [False]])
     changes = np.diff(values.astype(int))
     starts = np.where(changes == 1)[0]
     ends = np.where(changes == -1)[0]
-    if starts.size == 0:
-        return 0
-    return int((ends - starts).max())
+    return [(int(start), int(end - start)) for start, end in zip(starts, ends)]
 
 
-def _source_rail_leads(root: Path | None, record: str) -> list[str] | None:
-    """Return leads with a sustained run at their own digital format limit."""
-    if root is None:
-        return None
+def _max_run(mask: np.ndarray) -> int:
+    runs = _runs(mask)
+    return max((length for _, length in runs), default=0)
+
+
+_IKEM_INDEX: dict[str, dict[int, tuple[Path, int, int]]] = {}
+
+
+def _ikem_index(root: Path) -> dict[int, tuple[Path, int, int]]:
+    """Map exam id -> (HDF5 path, row position, real length)."""
+    key = str(root)
+    cached = _IKEM_INDEX.get(key)
+    if cached is not None:
+        return cached
+    index: dict[int, tuple[Path, int, int]] = {}
+    parts = sorted(root.glob("exams_part_*.hdf5"))
+    if parts:
+        import h5py
+
+        for path in parts:
+            with h5py.File(path, "r") as handle:
+                ids = np.asarray(handle["exam_id"][:], dtype=np.int64)
+                lengths = np.asarray(handle["real_lengths"][:], dtype=np.int32)
+            for pos, exam in enumerate(ids):
+                index[int(exam)] = (path, pos, int(lengths[pos]))
+    _IKEM_INDEX[key] = index
+    return index
+
+
+def _source_digital(
+    root: Path,
+    record: str,
+    db: str,
+) -> tuple[np.ndarray, list[str]] | None:
+    """Return raw ADC codes and per-lead formats for one source record."""
+    if db == "ikem":
+        try:
+            exam = int(record)
+        except ValueError:
+            return None
+        entry = _ikem_index(root).get(exam)
+        if entry is None:
+            return None
+        import h5py
+
+        path, pos, length = entry
+        with h5py.File(path, "r") as handle:
+            raw = np.asarray(handle["tracings"][pos], dtype=np.int16)
+        if 0 < length <= raw.shape[0]:
+            raw = raw[:length]
+        return raw.astype(np.int64), ["16"] * raw.shape[1]
     try:
         record_obj = wfdb.rdrecord(str(root / record), physical=False)
         digital = np.asarray(record_obj.d_signal, dtype=np.int64)
         formats = [str(item) for item in record_obj.fmt]
     except Exception:
         return None
-    leads: list[str] = []
+    return digital, formats
+
+
+def _source_rail_info(
+    root: Path | None,
+    record: str,
+    db: str = "",
+) -> list[tuple[int, int, int, int]] | None:
+    """Return per-lead (index, max_run, first_sample, total_run) at the limit."""
+    if root is None:
+        return None
+    source = _source_digital(root, record, db)
+    if source is None:
+        return None
+    digital, formats = source
+    leads: list[tuple[int, int, int, int]] = []
     for index in range(digital.shape[1]):
         fmt = formats[index] if index < len(formats) else formats[0]
         limits = DIGITAL_LIMITS.get(fmt)
@@ -316,8 +383,14 @@ def _source_rail_leads(root: Path | None, record: str) -> list[str] | None:
             continue
         low, high = limits
         mask = (digital[:, index] <= low) | (digital[:, index] >= high)
-        if _max_run(mask) >= RAIL_MIN_RUN:
-            leads.append(str(index))
+        runs = [item for item in _runs(mask) if item[1] >= RAIL_MIN_RUN]
+        if runs:
+            leads.append((
+                index,
+                max(length for _, length in runs),
+                min(start for start, _ in runs),
+                sum(length for _, length in runs),
+            ))
     return leads
 
 
@@ -590,10 +663,46 @@ def main() -> int:
                 continue
 
             flags = raw.get("flags") or ""
+            rail_run_max = ""
+            rail_position_s = ""
+            rail_rule = ""
+            rail_primary = None
+            hard: list[tuple[int, int, int, int]] = []
+            short: list[tuple[int, int, int, int]] = []
             if args.source_rail and "digital_rail" in _split(flags):
-                true_rail = _source_rail_leads(root_map.get(db), record)
-                if true_rail is not None:
-                    if not true_rail:
+                rail_info = _source_rail_info(root_map.get(db), record, db)
+                if rail_info is not None:
+                    isp = db == "isp"
+                    hard_threshold = 10 if isp else RAIL_MIN_RUN
+                    hard = [
+                        item for item in rail_info
+                        if item[1] >= hard_threshold
+                    ]
+                    short = [
+                        item for item in rail_info
+                        if RAIL_MIN_RUN <= item[1] < hard_threshold
+                    ] if isp else []
+
+                    if hard:
+                        chosen = hard
+                        raw["rail_leads"] = "|".join(str(item[0]) for item in chosen)
+                        raw["rail_samples"] = str(sum(item[3] for item in chosen))
+                        rail_run_max = str(max(item[1] for item in chosen))
+                        rail_rule = "sustained_run_10" if isp else "sustained_run_5"
+                        rail_primary = chosen[0][0]
+                    elif short:
+                        flags = "|".join(
+                            item for item in _split(flags)
+                            if item != "digital_rail"
+                        )
+                        if "quantization_peak" not in _split(flags):
+                            flags = "|".join(filter(None, [flags, "quantization_peak"]))
+                        raw["rail_leads"] = "|".join(str(item[0]) for item in short)
+                        raw["rail_samples"] = str(sum(item[3] for item in short))
+                        rail_run_max = str(max(item[1] for item in short))
+                        rail_rule = "quantization_peak"
+                        rail_primary = short[0][0]
+                    else:
                         flags = "|".join(
                             item for item in _split(flags)
                             if item != "digital_rail"
@@ -605,12 +714,22 @@ def main() -> int:
                             continue
                         raw["rail_leads"] = ""
                         raw["rail_samples"] = "0"
-                    else:
-                        raw["rail_leads"] = "|".join(true_rail)
-                        raw["rail_samples"] = "1"
+
+                    if rail_primary is not None:
+                        fs = float(raw.get("fs") or 0)
+                        first = min(
+                            item[2] for item in (hard or short)
+                        )
+                        rail_position_s = f"{first / fs:.3f}" if fs else ""
                     raw["flags"] = flags
 
             index = _lead_index(raw)
+            if index is None and rail_primary is not None:
+                index = rail_primary
+            elif rail_primary is not None and index not in {
+                item[0] for item in (hard or short)
+            }:
+                index = rail_primary
             if index is None and flat_indices:
                 index = flat_indices[0]
             lead_default = False
@@ -624,6 +743,16 @@ def main() -> int:
             index, segment, window_start, raw_duration, audit_window = _review_info(
                 db, root_map.get(db), record, dataset, flags, index
             )
+            units = (raw.get("units") or "mV").strip()
+            max_p2p = raw.get("max_p2p") or ""
+            max_abs = raw.get("max_abs") or ""
+            if db == "isp":
+                # "mkv" is microvolts; normalise queue metrics to millivolts.
+                if max_p2p:
+                    max_p2p = f"{float(max_p2p) / 1000.0:.6g}"
+                if max_abs:
+                    max_abs = f"{float(max_abs) / 1000.0:.6g}"
+                units = "mV"
             rows.append({
                 "db": db,
                 "record": record,
@@ -634,6 +763,10 @@ def main() -> int:
                 "raw_duration_s": raw_duration,
                 "audit_window": audit_window,
                 "lead_default": "true" if lead_default else "false",
+                "units": units,
+                "rail_run_max": rail_run_max,
+                "rail_position_s": rail_position_s,
+                "rail_rule": rail_rule,
                 "flagged_leads": "|".join(name for name in flagged_names if name),
                 "flagged_lead_indices": "|".join(str(item) for item in indices),
                 "flatline_leads": "|".join(name for name in flat_names if name),
@@ -644,8 +777,8 @@ def main() -> int:
                 "record_uid": raw.get("record_uid") or "",
                 "flags": flags,
                 "priority": "1" if _priority(raw) else "0",
-                "max_p2p": raw.get("max_p2p") or "",
-                "max_abs": raw.get("max_abs") or "",
+                "max_p2p": max_p2p,
+                "max_abs": max_abs,
                 "rail_samples": raw.get("rail_samples") or "",
                 "nonfinite_samples": raw.get("nonfinite_samples") or "",
                 "source_path": raw.get("source_path") or "",

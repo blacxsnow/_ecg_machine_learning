@@ -3,8 +3,10 @@
 ## 1. ISP digital-rail correction
 
 ISP has **475 records** (12 leads, 1000 Hz, 8-bit format `80`, units `mkv`).
-The original audit flagged **461 / 475** records as `digital_rail` because any
-single sample at ±127 counted as a rail.
+The original audit used the nominal 8-bit range `-128/127` and flagged
+**461 / 475** records because any single sample at `+127` (or `-128`) counted
+as a rail. The stored signals never reach `-128`: the symmetric ADC floor is
+`-127`.
 
 Run-length analysis at ±127:
 
@@ -19,14 +21,72 @@ Run-length analysis at ±127:
 | ≥10 | 4 |
 
 Only 1–2 samples at ±127 are common for normal 8-bit R peaks. The queue now
-uses a **sustained run of ≥5 samples** as the rail rule. This reduced ISP from
-461 to **36 records with any sustained rail**, of which **13 remain priority**.
-The false-only rows were removed; records you marked for investigation
-(`test_data/18`, `test_data/28`, `test_data/3`) were retained with a
-`manual_review` flag.
+uses a **sustained run of ≥10 samples** for ISP `digital_rail`; runs of 5–9
+samples are labelled **`quantization_peak`** and are not priority. Treating
+`-127` as the negative rail also exposes plateaus the old `-128` limit missed,
+including `train_data/113` V1: **752 consecutive samples at `-127`** (0.75 s
+starting at 1.526 s).
 
-The same run rule keeps the three MIT-BIH format-212 rails (runs of 3, 62, 143,
-and 265 are present; the sustained runs pass).
+After the correction the queue holds **76 ISP rows**:
+
+```text
+digital_rail (priority)      4
+quantization_peak           52
+manual_review retained       3
+other outlier flags only    20
+```
+
+The four priority rails are `test_data/65` V6 (14 samples at 0.020 s),
+`train_data/44` V5 (11 at 0.000 s), `train_data/385` V5 (10 at 9.840 s) and
+`train_data/113` V1 (752 at 1.526 s). One further record (`train_data/323`,
+5-sample `-127` plateau) has no audit row, so the queue transform cannot add
+it; it is non-priority.
+
+The same run rule keeps the three MIT-BIH format-212 rails (runs of 62, 143 and
+265 samples pass; a 3-sample run does not).
+
+## ISP unit resolution: `mkv` = microvolts
+
+The ISP headers use the non-standard unit string `mkv`; it is **microvolts**.
+Across 5,700 leads:
+
+- The header gain is `0.0036–0.87` ADC counts per `mkv` (median `0.0675`),
+  i.e. an 8-bit full-scale span of **0.29–70 mV** per lead (median **3.8 mV**).
+- Lead II peak-to-peak is **1.6–4.3 mV** in sampled records — physiological.
+  Reading `mkv` as millivolts would make the same records **1.6–4.3 V**.
+- The median record maximum peak-to-peak is **7.2 mV** (p10 4.7 mV,
+  p90 13.2 mV).
+- The audit thresholds `50 mkv = 0.05 mV` and `50,000 mkv = 50 mV` are
+  physiological only under the microvolt interpretation.
+
+Consequently:
+
+```text
+1 mkv = 1 µV = 0.001 mV
+```
+
+The Workbench ISP adapter, queue metrics and
+`ecg_ml.feature_bench.datasets.isp_signal` now default to **mV**. The published
+benchmark table is kept on `units="native"` because it was produced before the
+unit was resolved, and NeuroKit2 boundary positions can shift by a sample when
+the scale changes; rerun the benchmark before comparing ISP with the other
+datasets. The audit tables retain the source `mkv` values for traceability.
+
+## IKEM single-sample rails
+
+Five IKEM records were tagged `digital_rail` from a single `+32767` sample:
+`100942`, `26578`, `71011`, `85289`, `85638`. None has a run ≥5, so they are
+single full-scale spikes, not sustained saturation. The queue now recomputes
+rails from the IKEM HDF5 source with the shared run rule and drops
+`digital_rail` from all five. They remain in the queue via `extreme_amplitude`
+(≈320 mV peak-to-peak) and are **not priority**.
+
+## ISP display gaps are rendering, not data
+
+All 12 leads of `test_data/2` return **9,998 samples and 0 nulls**. The small
+gaps visible in regular view are Plotly `scattergl` rasterization artifacts at
+~10 samples/pixel; Fast overview uses SVG min/max decimation and looks
+continuous. No missing values or API downsampling are involved.
 
 ## 2. INCART
 
@@ -153,8 +213,8 @@ Applied results:
 25 include/exclude decisions applied
 40 record flags applied
 human decisions retained: 818
-queue: 36,176 total / 21 priority
-priority composition: ISP 13, IKEM 5, MIT-BIH 3
+queue: 36,216 total / 7 priority
+priority composition: ISP 4, MIT-BIH 3
 ```
 
 The queue header shows **auto-saved**, and existing marks are retained and

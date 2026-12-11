@@ -176,7 +176,19 @@ def isp_rows() -> list[dict]:
     return rows
 
 
-def isp_signal(row: dict, lead: str = "ii") -> tuple[np.ndarray, float, str]:
+def isp_signal(
+    row: dict,
+    lead: str = "ii",
+    *,
+    units: str = "mV",
+) -> tuple[np.ndarray, float, str]:
+    """Return one ISP lead.
+
+    ``units="mV"`` (default) converts the header's ``mkv`` values, which are
+    microvolts, to millivolts. ``units="native"`` keeps the raw header scale so
+    the published benchmark tables (produced before the unit was resolved) stay
+    reproducible.
+    """
     path = ISP_ROOT / ("train_data" if row["split"] == "train" else "test_data") / row["file_name"]
     record = wfdb.rdrecord(str(path))
     names = [str(name).strip().lower() for name in record.sig_name]
@@ -184,7 +196,16 @@ def isp_signal(row: dict, lead: str = "ii") -> tuple[np.ndarray, float, str]:
     if key not in names:
         raise ValueError(f"ISP lead {lead!r} not in {names}")
     index = names.index(key)
-    return np.asarray(record.p_signal[:, index], dtype=np.float64), float(record.fs), key
+    signal = np.asarray(record.p_signal[:, index], dtype=np.float64)
+    header_units = list(getattr(record, "units", []) or [])
+    if (
+        units == "mV"
+        and header_units
+        and str(header_units[0]).strip().lower() == "mkv"
+    ):
+        # ISP uses the non-standard label "mkv" for microvolts.
+        signal = signal / 1000.0
+    return signal, float(record.fs), key
 
 
 def isp_reference(row: dict, lead: str = "ii") -> Reference:

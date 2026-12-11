@@ -57,6 +57,8 @@ results/tables/full_signal_audit
 results/tables/lead_decisions
 results/tables/manual_review
 datasets/ecg-workbench-processed
+# Generated per-run manifest report; the curated review report is tracked.
+results/reports/lead_decisions.md
 
 # ECG feature benchmark: row-level ISP/MIMIC-derived outputs stay local.
 results/tables/ecg_feature_benchmark/local_only/

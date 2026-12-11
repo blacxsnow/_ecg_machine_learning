@@ -1,7 +1,7 @@
 # ECG Workbench Integration — Challenge 2020 Manual Audit
 
 - **Upstream repo:** <https://github.com/blacxsnow/ecg-workbench>
-- **Git submodule:** `tools/ecg-workbench/` (pinned at `85c0257`; the upstream repository is the URL above)
+- **Git submodule:** `tools/ecg-workbench/` (pinned at `553898a`; the upstream repository is the URL above)
 - **Dataset links:** `datasets/ecg-workbench-links/` (symlinks; ignored by Git)
 - **Launcher:** `tools/run-ecg-workbench.sh`
 - **URL:** <http://127.0.0.1:5001>
@@ -132,8 +132,8 @@ queue is 50,540 rows. Both contain ISP/MIMIC row-level identifiers and are
 local-only.
 
 `--drop-flatline` omits records with any exact flatline lead. After the
-flatline and nonfinite auto-screen, the reduced queue is **469 priority rows**
-and **36,601 total rows**.
+flatline/nonfinite auto-screen and the sustained-rail correction, the reduced
+queue is **21 priority rows** and **36,176 total rows**.
 
 ### Audit windows
 
@@ -340,7 +340,7 @@ variable-lead path before use.
 /api/segment?...record=g1/I0069&lead=V4&segment=58
   -> 2,570 samples, 1,233 null (defect onset)
 /api/review?priority=1&limit=1
-  -> configured=true, total=469, stats.priority_total=469
+  -> configured=true, total=21, stats.priority_total=21
 /api/review?db=mitdb&limit=1
   -> segment 119, anomaly segment, raw_duration_s 1805.556
 /api/review?db=ptb_local&limit=1

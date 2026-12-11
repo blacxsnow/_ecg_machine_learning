@@ -847,6 +847,17 @@ viewer opens the same 10 s window that produced the flag, including centre
 windows for long cohort records and anomaly segments for MIT-BIH/INCART. Queue
 outputs contain row-level ISP/MIMIC identifiers and are local-only.
 
+Manual verdicts and split/zero-fill instructions are recorded in
+`results/tables/manual_review/`. `experiments/37_apply_manual_review.py` applies
+include/exclude decisions and record flags to the live Workbench;
+`experiments/38_apply_signal_actions.py` writes backed-up, zero-filled WFDB
+copies under `datasets/ecg-workbench-processed/`. Source waveforms are never
+modified. The ISP `digital_rail` rule now requires a sustained run of at least
+five samples at the format limit; single full-scale 8-bit peaks are not rails.
+Findings for the reviewed records, PTB-XL pacing/noise proportions and the
+recommended noise-filter pipeline are in
+`results/reports/manual_review_investigations.md`.
+
 ## Principal output locations
 
 | Path | Contents |
@@ -857,12 +868,15 @@ outputs contain row-level ISP/MIMIC identifiers and are local-only.
 | `results/tables/experiment_a/` | Frozen cohort manifest, training history, predictions and metrics; checkpoints local-only |
 | `results/tables/experiment_b/` | Transformer training history, predictions and metrics; checkpoints local-only |
 | `results/tables/external_ecg_datasets_audit/` | IKEM/ISP/MIMIC integrity, structure and metadata tables |
+| `results/tables/manual_review/` | Local-only manual verdicts, flags, processing manifest and backups |
 | `results/tables/ecg_feature_benchmark/` | Aggregate benchmark metrics/audits and LUDB/MIT-BIH/INCART row-level metrics; ISP/MIMIC row-level tables local-only |
+| `results/reports/manual_review_investigations.md` | Manual review findings, ISP rail correction, PTB-XL noise/pacing and filter recommendations |
 | `results/figures/experiment_a/`, `experiment_b/` | Aggregate learning curves, per-class F1 and calibration plots |
 | `results/reports/` | Cohort, experiment, audit and benchmark reports |
 
-Large raw datasets, the float16 cache, model checkpoints, benchmark overlay PNGs
-and restricted row-level tables remain local and are not included in Git.
+Large raw datasets, the float16 cache, model checkpoints, benchmark overlay PNGs,
+processed/zero-filled waveform copies, manual-review backups and restricted
+row-level tables remain local and are not included in Git.
 
 ## Data integrity and governance
 

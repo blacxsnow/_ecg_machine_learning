@@ -218,9 +218,14 @@ INCART and other datasets retain their native offsets and amplitude ranges.
 
 The record control is a browse-and-search list, not a filename-only search
 box. Selecting a database loads the first 50 records automatically; typing
-filters the list and the page buttons move through the result set. This makes
-large datasets such as MIMIC-IV-ECG (800,035 records) and IKEM (98,130
-records) usable without knowing a record name in advance.
+filters the list and the page buttons move through the result set. The ◀/▶
+buttons immediately left and right of the record box step to the previous or
+next record without opening the dropdown. This makes large datasets such as
+MIMIC-IV-ECG (800,035 records) and IKEM (98,130 records) usable without knowing
+a record name in advance.
+
+The diagnosis panel is at the top of the page behind a **Show diagnosis**
+toggle and is hidden by default.
 
 ## Current API verification
 

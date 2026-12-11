@@ -160,7 +160,7 @@
   .seg-btn:hover { background: #eee; }
   .seg-btn:disabled { opacity: 0.3; cursor: default; }
   .seg-label { font-size: 11px; color: #666; min-width: 50px; text-align: center; }
-  .seg-slider { width: 80px; }
+  .seg-slider { width: 260px; min-width: 240px; }
   .close-btn {
     border: none;
     background: none;

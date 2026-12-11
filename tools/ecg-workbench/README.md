@@ -36,13 +36,17 @@ python -m workbench.app
 2. The application automatically discovers supported ECG datasets.
 3. Select a database. The record browser immediately loads the first 50
    records (or filtered matches when you type). Use the search box to narrow
-   the list and the ◀/▶ controls to page through results. You do not need to
-   know a filename in advance.
-4. Select a record and lead to view the signal.
-5. Toggle annotation sources and diagnosis information on/off.
-6. Use multi-lead view by adding leads with the "Add Lead" control.
-7. Use **Keep lead panels** to preserve the current panel layout when switching records. When enabled, every current-record lead remains available in the Add Lead dropdown, even if that lead is already displayed; this allows duplicate panels for direct lead-to-lead comparison. Panels whose lead is absent from the new record show a clear "not available" message.
-8. Use the **Auto-populate** dropdown to create panels automatically for the selected lead groups (`All`, `I`, `II`, `III`, `aVR`, `aVL`, `aVF`, `V1–V6`). Auto-populate is applied when a record is selected and when the lead-group selection changes.
+   the list and the ◀/▶ page controls to move through results. You do not need
+   to know a filename in advance.
+4. Use the **◀ / ▶** buttons at the left and right of the record box to step to
+   the previous or next record directly.
+5. Select a record and lead to view the signal.
+6. Toggle annotation sources on/off.
+7. The **Show diagnosis** toggle sits above the signal panels and is off by
+   default; enable it to display the diagnosis panel at the top.
+8. Use multi-lead view by adding leads with the "Add Lead" control.
+9. Use **Keep lead panels** to preserve the current panel layout when switching records. When enabled, every current-record lead remains available in the Add Lead dropdown, even if that lead is already displayed; this allows duplicate panels for direct lead-to-lead comparison. Panels whose lead is absent from the new record show a clear "not available" message.
+10. Use the **Auto-populate** dropdown to create panels automatically for the selected lead groups (`All`, `I`, `II`, `III`, `aVR`, `aVL`, `aVF`, `V1–V6`). Auto-populate is applied when a record is selected and when the lead-group selection changes.
 
 ## Supported ECG Formats
 

@@ -38,6 +38,13 @@
   $: allAutoLeads = AUTO_LEAD_KEYS.every(key => $autoLeads[key]);
   $: pageStart = recTotal > 0 ? recOffset + 1 : 0;
   $: pageEnd = Math.min(recOffset + LIMIT, recTotal);
+  $: recordIndex = recResults.indexOf($record);
+  $: canPrev = recResults.length > 0 && (recordIndex > 0 || recOffset > 0);
+  $: canNext = recResults.length > 0 && (
+    recordIndex >= 0
+      ? recordIndex < recResults.length - 1 || recOffset + LIMIT < recTotal
+      : true
+  );
 
   onMount(() => { loadConfig(); });
 
@@ -195,6 +202,30 @@
     }
   }
 
+  async function stepRecord(delta) {
+    if (!$db) return;
+    if (!recResults.length) await loadRecords();
+    const current = recResults.indexOf($record);
+    if (current === -1) {
+      if (delta > 0 && recResults.length) selectRecord(recResults[0]);
+      return;
+    }
+    const next = current + delta;
+    if (next < 0) {
+      if (recOffset <= 0) return;
+      recOffset = Math.max(0, recOffset - LIMIT);
+      await loadRecords();
+      if (recResults.length) selectRecord(recResults[recResults.length - 1]);
+    } else if (next >= recResults.length) {
+      if (recOffset + LIMIT >= recTotal) return;
+      recOffset += LIMIT;
+      await loadRecords();
+      if (recResults.length) selectRecord(recResults[0]);
+    } else {
+      selectRecord(recResults[next]);
+    }
+  }
+
   function selectRecord(r) {
     $record = r;
     recQuery = r;
@@ -266,10 +297,14 @@
     <div class="ctrl-group">
       <label for="rec-search">Record</label>
       <div class="rec-search-wrap">
+        <button class="rec-step" on:click={() => stepRecord(-1)} disabled={!canPrev}
+          title="Previous record" aria-label="Previous record">◀</button>
         <input id="rec-search" type="text" placeholder="Search or browse records…"
           bind:value={recQuery} on:input={onRecInput}
           on:blur={() => setTimeout(() => recOpen = false, 200)}
           on:focus={onRecFocus}>
+        <button class="rec-step" on:click={() => stepRecord(1)} disabled={!canNext}
+          title="Next record" aria-label="Next record">▶</button>
         {#if recLoading}
           <span class="rec-spinner">⌛</span>
         {/if}
@@ -407,7 +442,14 @@
     padding: 5px 0;
   }
   .rec-search-wrap { display: flex; align-items: center; gap: 4px; }
-  .rec-search-wrap input { min-width: 280px; }
+  .rec-search-wrap input { min-width: 392px; }
+  .rec-step {
+    padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px;
+    background: white; color: #333; cursor: pointer; font-size: 12px;
+    line-height: 1.2;
+  }
+  .rec-step:hover:not(:disabled) { background: #eef6ff; border-color: #1f77b4; }
+  .rec-step:disabled { opacity: 0.35; cursor: default; }
   .rec-spinner { font-size: 14px; }
   .rec-dropdown {
     position: absolute; top: 100%; left: 0; right: 0; z-index: 100;

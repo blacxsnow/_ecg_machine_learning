@@ -87,3 +87,6 @@ results/tables/ventricular_localisation
 results/figures/qrs_rpeak_position
 results/figures/ventricular_localisation/overlays
 results/figures/consensus_ablation
+results/tables/mimic_full_localisation
+results/figures/mimic_full_localisation
+results/reports/mimic_full_localisation*.md

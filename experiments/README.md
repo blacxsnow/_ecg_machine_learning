@@ -15,27 +15,31 @@ Outputs go to `results/tables/` and `results/figures/`.
 - `01_pca_reconstruction_100hz.py` — extracted from `ptb_full_pca.ipynb`.
   Trains on folds 1-8, evaluates fold 9. Supports `--max-train`,
   `--max-validation` and `--k` for smoke runs.
-- `33_build_review_queue.py` — converts a full-signal audit CSV into the
-  Workbench review-queue format (`db`, `record`, `lead`, `flagged_leads`,
-  `priority`). Requires the local audit tables under
-  `results/tables/full_signal_audit/` and the viewer dataset links; generated
-  queues are local-only.
-- `34_lead_decision_manifests.py` — joins exported Workbench lead decisions to
-  the frozen cohort manifest and writes training-eligible, training-excluded,
-  evaluation-only and augmented-lead manifests. Generated tables are
-  local-only; the aggregate report is safe to publish.
-- `35_auto_screen_flatlines.py` — auto-screens exact flatline/no-signal leads,
-  writes complete-drop and partial-record manifests, and preserves human
-  decisions. Generated tables are local-only.
-- `36_auto_screen_nonfinite.py` — detects MIMIC `-32768`/NaN sentinels,
-  reclassifies them from `digital_rail` to `nonfinite`, writes partial/complete
-  manifests, and builds the combined queue drop list. Generated tables are
-  local-only.
-- `37_apply_manual_review.py` — applies the structured manual verdicts and
-  record flags to the running Workbench.
-- `38_apply_signal_actions.py` — writes backed-up, zero-filled WFDB copies for
-  explicit split/cut actions. Source datasets are never modified; outputs are
-  local-only.
+- A 100 Hz versus 500 Hz comparison is not implemented yet. It is recorded as
+  an open question, not as a completed experiment.
+- Paced versus non-paced analysis is not implemented yet. The archived notebook
+  contains a single paced observation (ECG 21522) that is hypothesis-generating,
+  not a finding.
+
+- `30_amplitude_audit.py` — read-only cross-dataset amplitude and calibration
+  audit (50 records/dataset, all leads, seed 20261210). Outputs:
+  `results/tables/amplitude_audit/`,
+  `results/figures/amplitude_audit/`, and
+  `results/reports/amplitude_audit.md`.
+
+- `31_remaining_amplitude_audit.py` — amplitude/calibration audit for LUDB,
+  ISP, MIMIC, MIT-BIH, INCART, Brugada-HUCA and IKEM (50 records/dataset where
+  available; seed 20261210). Outputs:
+  `results/tables/amplitude_audit_remaining/`,
+  `results/figures/amplitude_audit_remaining/`, and
+  `results/reports/amplitude_audit_remaining.md`.
+
+- `32_full_signal_audit.py` — full read-only signal audit over the frozen cohort
+  and all remaining datasets (980,017 records), with a manual-review queue.
+  MIMIC supports bounded multiprocessing (`--workers`). Outputs:
+  `results/tables/full_signal_audit/` and
+  `results/reports/full_signal_audit.md`.
+
 - `39_qrs_rpeak_position.py` — read-only measurement of where the reference QRS
   apex sits inside annotated QRS intervals. LUDB is the only dataset with both
   annotation types. Outputs: `results/tables/qrs_rpeak_position/`,
@@ -51,12 +55,6 @@ Outputs go to `results/tables/` and `results/figures/`.
   `results/reports/ventricular_localisation.md`. Row-level outputs and overlays
   are local-only.
 
-- A 100 Hz versus 500 Hz comparison is not implemented yet. It is recorded as
-  an open question, not as a completed experiment.
-- Paced versus non-paced analysis is not implemented yet. The archived notebook
-  contains a single paced observation (ECG 21522) that is hypothesis-generating,
-  not a finding.
-
 - `41_failure_mode_analysis.py` — read-only sensitivity and failure-mode
   analysis: matching-tolerance sweep, alpha-transfer sensitivity, RR edge
   policy, patient-cluster F1 bootstrap, zone coverage and duration outliers.
@@ -69,3 +67,11 @@ Outputs go to `results/tables/` and `results/figures/`.
   F1, HR error, coverage and infeasible two-model cases. Outputs:
   `results/tables/consensus_ablation/` and
   `results/reports/consensus_ablation.md`.
+
+- `43_mimic_full_localisation.py` — resumable full-cohort MIMIC-IV-ECG lead-II
+  ventricular localisation, consensus and HR evaluation. Uses a CPU inference
+  path (NeuroKit2 R-peaks only), SQLite checkpointing, per-record manifest and
+  aggregate reports. Outputs are local-only because they contain MIMIC
+  identifiers: `results/tables/mimic_full_localisation/`,
+  `results/figures/mimic_full_localisation/` and
+  `results/reports/mimic_full_localisation.md`.

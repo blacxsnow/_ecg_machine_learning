@@ -1,0 +1,190 @@
+{
+  "created_utc": "2026-12-09T20:02:31.703147+00:00",
+  "datasets": [
+    {
+      "available": true,
+      "dataset": "LUDB",
+      "duplicate_extra_records": 0,
+      "duplicate_groups": 0,
+      "duration_max_s": 10.0,
+      "duration_median_s": 10.0,
+      "duration_min_s": 10.0,
+      "fs_values": {
+        "500.0": 200
+      },
+      "labels_per_record": {
+        "2": 25,
+        "3": 28,
+        "4": 43,
+        "5": 32,
+        "6": 17,
+        "7": 17,
+        "8": 20,
+        "9": 9,
+        "10": 3,
+        "11": 5,
+        "12": 1
+      },
+      "lead_counts": {
+        "12": 200
+      },
+      "n_labels": 83,
+      "patients": 200,
+      "quality_noisy": 0,
+      "quality_sampled": 200,
+      "quality_severely_limited": 3,
+      "quality_unreadable": 0,
+      "quality_usable": 197,
+      "records": 200,
+      "top_labels": {
+        "Atrial fibrillation": 15,
+        "Early repolarization syndrome": 9,
+        "Electric axis of the heart: horizontal": 20,
+        "Electric axis of the heart: left axis deviation": 66,
+        "Electric axis of the heart: normal": 75,
+        "Electric axis of the heart: vertical": 26,
+        "I degree av block": 10,
+        "Incomplete right bundle branch block": 29,
+        "Ischemia: inferior wall": 10,
+        "Ischemia: lateral wall": 8,
+        "Left anterior hemiblock": 16,
+        "Left atrial hypertrophy": 102,
+        "Left atrial overload": 11,
+        "Left ventricular hypertrophy": 108,
+        "Left ventricular overload": 11,
+        "Non-specific repolarization abnormalities: anterior wall": 18,
+        "Non-specific repolarization abnormalities: apical": 11,
+        "Non-specific repolarization abnormalities: inferior wall": 19,
+        "Non-specific repolarization abnormalities: lateral wall": 13,
+        "Non-specific repolarization abnormalities: posterior wall": 9,
+        "Non-specific repolarization abnormalities: septal": 15,
+        "Pacemaker presence, undefined": 9,
+        "Right atrial overload": 17,
+        "Scar formation: septal": 9,
+        "Sinus bradycardia": 25,
+        "Sinus rhythm": 143,
+        "Stemi: anterior wall": 8,
+        "Undefined ischemia/scar/supp.nstemi: anterior wall": 12,
+        "Undefined ischemia/scar/supp.nstemi: apical": 11,
+        "Undefined ischemia/scar/supp.nstemi: lateral wall": 16
+      }
+    },
+    {
+      "available": true,
+      "dataset": "Brugada-HUCA",
+      "duplicate_extra_records": 4,
+      "duplicate_groups": 4,
+      "duration_max_s": 12.0,
+      "duration_median_s": 12.0,
+      "duration_min_s": 12.0,
+      "fs_values": {
+        "100.0": 363
+      },
+      "labels_per_record": {
+        "0": 200,
+        "1": 97,
+        "2": 44,
+        "3": 20,
+        "4": 2
+      },
+      "lead_counts": {
+        "12": 363
+      },
+      "n_labels": 5,
+      "patients": 363,
+      "quality_noisy": 218,
+      "quality_sampled": 250,
+      "quality_severely_limited": 0,
+      "quality_unreadable": 0,
+      "quality_usable": 32,
+      "records": 363,
+      "top_labels": {
+        "any_basal_pattern": 46,
+        "basal_pattern_1": 27,
+        "basal_pattern_2": 7,
+        "brugada": 162,
+        "sudden_death": 11
+      }
+    },
+    {
+      "available": true,
+      "dataset": "Chapman-Shaoxing/Ningbo",
+      "duplicate_extra_records": 87,
+      "duplicate_groups": 87,
+      "duration_max_s": 10.0,
+      "duration_median_s": 10.0,
+      "duration_min_s": 10.0,
+      "fs_values": {
+        "500.0": 45151
+      },
+      "labels_per_record": {
+        "1": 22177,
+        "2": 11871,
+        "3": 5913,
+        "4": 2902,
+        "5": 1423,
+        "6": 588,
+        "7": 188,
+        "8": 65,
+        "9": 15,
+        "10": 7,
+        "11": 1,
+        "12": 1
+      },
+      "lead_counts": {
+        "12": 45151
+      },
+      "n_labels": 94,
+      "patients": 45151,
+      "quality_noisy": 4,
+      "quality_sampled": 250,
+      "quality_severely_limited": 12,
+      "quality_unreadable": 0,
+      "quality_usable": 234,
+      "records": 45151,
+      "top_labels": {
+        "10370003": 1182,
+        "111975006": 394,
+        "164873001": 647,
+        "164889003": 1780,
+        "164890007": 8060,
+        "164917005": 1063,
+        "164930006": 801,
+        "164934002": 7043,
+        "251146004": 1043,
+        "270492004": 1140,
+        "284470004": 1312,
+        "365413008": 638,
+        "39732003": 1545,
+        "426177001": 16559,
+        "426761007": 724,
+        "426783006": 8125,
+        "427084000": 7254,
+        "427172004": 1091,
+        "427393009": 2550,
+        "428750005": 1158,
+        "429622005": 1668,
+        "47665007": 853,
+        "55827005": 5401,
+        "55930002": 4232,
+        "59118001": 649,
+        "59931005": 2877,
+        "61721007": 653,
+        "6374002": 385,
+        "698252002": 771,
+        "713427006": 1096
+      }
+    }
+  ],
+  "ecg_arrhythmia_available": true,
+  "ecg_arrhythmia_corrupted_headers": 1,
+  "ecg_arrhythmia_nominal_records": 45152,
+  "ecg_arrhythmia_path": "/home/raptor/workspace/sandbox/main-projects/portfolio-projects/_ecg_machine_learning/datasets/ecg-arrhythmia-1.0.0/a-large-scale-12-lead-electrocardiogram-database-for-arrhythmia-study-1.0.0",
+  "ecg_arrhythmia_readable_records": 45151,
+  "notes": [
+    "No original signals or labels were modified.",
+    "LUDB and Brugada-HUCA were already present and checksum-verified.",
+    "Chapman-Shaoxing/Ningbo was downloaded from PhysioNet ecg-arrhythmia 1.0.0.",
+    "Signal-quality flags are heuristic, not clinical readability judgments."
+  ]
+}

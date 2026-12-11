@@ -1,0 +1,2 @@
+record_id,header_path,error
+JS01052,datasets/ecg-arrhythmia-1.0.0/a-large-scale-12-lead-electrocardiogram-database-for-arrhythmia-study-1.0.0/WFDBRecords/01/019/JS01052.hea,"ValueError(""time data '/' does not match format '%d/%m/%Y'"")"

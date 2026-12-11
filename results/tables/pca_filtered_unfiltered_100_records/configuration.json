@@ -1,0 +1,72 @@
+{
+  "coefficient_domain": "SVD of centred record; reconstruction restores per-lead means",
+  "cohort_manifest_sha256": "e153dd95004f4704be2e1ea4a6c3375ae5815c4f33fab897152009c3e0eca6ae",
+  "dataset": "PTB-XL 1.0.3",
+  "dataset_path": "/home/raptor/workspace/sandbox/main-projects/portfolio-projects/_ecg_machine_learning/datasets/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3",
+  "environment": {
+    "git": {
+      "branch": "main",
+      "dirty": true,
+      "head": "5e8c5681be078e6b10d7c307f502b68bf40aade28cefaa091c19f2f1f0b2c858",
+      "status_porcelain": "?? experiments/02_pca_filtered_unfiltered_100_records.py\n?? experiments/__init__.py\n?? experiments/pca_filtered_unfiltered.py\n?? results/figures/pca_filtered_unfiltered/\n?? results/tables/pca_filtered_unfiltered_100_records/\n?? tests/test_filtered_unfiltered_pca.py",
+      "toplevel": "/home/raptor/workspace/sandbox/main-projects/portfolio-projects/_ecg_machine_learning"
+    },
+    "machine": "x86_64",
+    "packages": {
+      "matplotlib": "3.10.9",
+      "numpy": "2.4.6",
+      "polars": "2.2.0",
+      "pytest": "9.0.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "wfdb": "4.3.1"
+    },
+    "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "processor": "",
+    "python_executable": "/home/raptor/.miniconda/envs/medresearch/bin/python",
+    "python_implementation": "CPython",
+    "python_version": "3.11.15"
+  },
+  "experiment": "filtered_vs_unfiltered_individual_record_pca",
+  "filter": {
+    "applied_to": "physical mV signal, each lead independently",
+    "family": "Butterworth",
+    "high_hz": 40.0,
+    "implementation": "scipy.signal.sosfiltfilt",
+    "low_hz": 0.5,
+    "order": 4,
+    "padding": "odd",
+    "padlen": 60,
+    "phase": "zero-phase (forward-backward SOS)",
+    "type": "bandpass"
+  },
+  "k_values": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    12
+  ],
+  "leads": [
+    "I",
+    "II",
+    "III",
+    "aVR",
+    "aVL",
+    "aVF",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "n_patients": 100,
+  "n_records": 100,
+  "sampling_hz": 100,
+  "selection": {
+    "method": "shuffle unique patient IDs with NumPy default_rng; choose one record per selected patient",
+    "seed": 20261209
+  }
+}

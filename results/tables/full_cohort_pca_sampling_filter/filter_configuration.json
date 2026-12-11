@@ -1,0 +1,25 @@
+{
+  "filter": {
+    "applied_to": "physical mV signal, each lead independently",
+    "family": "Butterworth",
+    "high_hz": 40.0,
+    "implementation": "scipy.signal.sosfiltfilt",
+    "low_hz": 0.5,
+    "order": 4,
+    "padding": "odd",
+    "padlen": 60,
+    "padlen_samples": {
+      "100": 60,
+      "500": 300
+    },
+    "padlen_seconds": 0.6,
+    "phase": "zero-phase (forward-backward SOS)",
+    "type": "bandpass"
+  },
+  "note": "Filtering alteration is separate from PCA reconstruction error.",
+  "rates": [
+    100,
+    500
+  ],
+  "records": 21799
+}

@@ -1,0 +1,54 @@
+{
+  "batch_size": 8,
+  "compute_time_ms": {
+    "mean": 6.987387528643012,
+    "median": 6.562438982655294
+  },
+  "cpu_rss_mb": 2087.265625,
+  "created_utc": "2026-12-09T23:09:07Z",
+  "data_time_ms": {
+    "mean": 12.767584831744898,
+    "median": 12.866920485976152
+  },
+  "device": "cuda",
+  "estimated_30_epoch_hours": 1.1910274612569403,
+  "estimated_30_epoch_seconds": 4287.698860524985,
+  "estimated_epoch_seconds": 142.92329535083283,
+  "estimated_train_epoch_seconds": 139.7269195050237,
+  "estimated_val_epoch_seconds": 3.1963758458091434,
+  "full_train_steps": 7073,
+  "full_val_batches": 1507,
+  "gpu_context": {
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_mb": 3974.10304,
+    "nvidia_smi": "620.73.04, 16 %, 511 MiB, 4096 MiB",
+    "torch_version": "2.12.0+cu130"
+  },
+  "gpu_peak_allocated_mb_train": 146.075136,
+  "gpu_peak_allocated_mb_validation": 101.833728,
+  "gpu_peak_reserved_mb_train": 163.577856,
+  "notes": [
+    "Times exclude per-epoch metric computation and checkpoint writing.",
+    "The held-out test split was not read.",
+    "The validation inference pass uses forward-only execution.",
+    "Data loading uses num_workers=0 and the real memmap cache."
+  ],
+  "parameters": 4378683,
+  "status": "bounded performance check; not a training result",
+  "step_time_ms": {
+    "max": 35.15990899177268,
+    "mean": 19.75497236038791,
+    "median": 19.78369799326174,
+    "min": 10.597990010865033,
+    "p95": 26.978069014148787
+  },
+  "timed_steps": 100,
+  "train_samples_per_second": 404.9613360148944,
+  "train_steps_per_second": 50.6201670018618,
+  "train_subset_records": 4096,
+  "val_subset_records": 1024,
+  "validation_ms_per_batch": 2.1210191412137647,
+  "validation_samples_per_second": 3771.771713206679,
+  "warmup_steps": 10
+}

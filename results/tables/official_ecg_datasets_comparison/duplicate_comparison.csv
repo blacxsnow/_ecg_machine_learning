@@ -1,0 +1,7 @@
+source,official_duplicate_policy,challenge_duplicate_groups,challenge_duplicate_extra_records,notes
+ptb-xl,v1.0.2 removed 36 records; v1.0.3 removed 2 further triplicates and published consensus labels,34,36,Official 1.0.3 is effectively deduplicated; Challenge retains duplicates and lacks consensus labels.
+st_petersburg_incart,No official duplicate policy identified,0,0,Official has 75 records; Challenge has 74. No exact duplicate group identified in the Challenge audit.
+ptb,No official duplicate policy identified,0,0,"Challenge uses 516 of 549 records, 12 of 15 leads, and different gain; exact identity is not expected."
+cpsc_2018,No official duplicate policy identified,0,0,Challenge contains the public training source; duplicate groups in CPSC-Extra are separately audited.
+cpsc_2018_extra,No official duplicate policy identified,included in Challenge 763 groups,included in Challenge 789 extra records,Many CPSC-Extra records duplicate CPSC 2018 records; see Challenge dedup audit.
+georgia,No official duplicate policy identified,included in Challenge 763 groups,included in Challenge 789 extra records,Georgia duplicates are included in the Challenge dedup audit; no separate official release.

@@ -1,0 +1,10 @@
+dataset,role,records,patients,native_system,native_labels,harmonised_classes
+cpsc_2018,training_auxiliary,6877,,SNOMED-CT,9,9
+cpsc_2018_extra,training_auxiliary,3453,,SNOMED-CT,72,29
+georgia,training_auxiliary,10344,,SNOMED-CT,67,33
+ptb,training_auxiliary,549,290,clinical free text,170,9
+ptb-xl,training_auxiliary,21799,18869,SCP-ECG,71,29
+incart,training_auxiliary,75,32,clinical diagnosis text,6,7
+chapman_ningbo,training_auxiliary,45151,45151,SNOMED-CT,94,34
+ludb,external_validation,200,200,human-readable category,83,19
+brugada_huca,external_validation,363,363,Brugada category,5,5

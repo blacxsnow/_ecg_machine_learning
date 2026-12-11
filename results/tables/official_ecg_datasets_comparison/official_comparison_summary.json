@@ -1,0 +1,219 @@
+{
+  "challenge_source_counts": {
+    "cpsc_2018": 6877,
+    "cpsc_2018_extra": 3453,
+    "georgia": 10344,
+    "ptb": 516,
+    "ptb-xl": 21837,
+    "st_petersburg_incart": 74
+  },
+  "created_utc": "2026-12-09T19:31:24.840222+00:00",
+  "incart_beat_annotations_all": {
+    "annotations": 175919,
+    "records": 75,
+    "symbol_counts": {
+      "+": 12,
+      "A": 1944,
+      "B": 1,
+      "F": 219,
+      "N": 150410,
+      "Q": 6,
+      "R": 3174,
+      "S": 16,
+      "V": 20013,
+      "j": 92,
+      "n": 32
+    },
+    "unreadable_annotation_files": 0
+  },
+  "incart_beat_annotations_sample": {
+    "annotations_sampled": 20213,
+    "records_sampled": 10,
+    "symbol_counts": {
+      "+": 7,
+      "A": 48,
+      "B": 1,
+      "F": 12,
+      "N": 17488,
+      "R": 8,
+      "S": 4,
+      "V": 2645
+    }
+  },
+  "incart_official": {
+    "duration_max_s": 1800.0,
+    "duration_median_s": 1800.0,
+    "duration_min_s": 1800.0,
+    "fs_values": [
+      257.0
+    ],
+    "lead_counts": [
+      12
+    ],
+    "patients": 32,
+    "records": 75,
+    "with_diagnosis_text": 41
+  },
+  "incart_signal_match_sample": [
+    {
+      "available_in_challenge": true,
+      "challenge_record": "I0071",
+      "max_abs_difference_mv": 0.0004838709677419395,
+      "mean_lead_correlation": 0.9999995249821395,
+      "official_record": "I71"
+    },
+    {
+      "available_in_challenge": true,
+      "challenge_record": "I0039",
+      "max_abs_difference_mv": 0.0004980544747086313,
+      "mean_lead_correlation": 0.9999999581742597,
+      "official_record": "I39"
+    },
+    {
+      "available_in_challenge": true,
+      "challenge_record": "I0062",
+      "max_abs_difference_mv": 0.0004980544747086313,
+      "mean_lead_correlation": 0.9999999743410215,
+      "official_record": "I62"
+    },
+    {
+      "available_in_challenge": true,
+      "challenge_record": "I0061",
+      "max_abs_difference_mv": 0.0004991896272286134,
+      "mean_lead_correlation": 0.9999996493241262,
+      "official_record": "I61"
+    },
+    {
+      "available_in_challenge": true,
+      "challenge_record": "I0032",
+      "max_abs_difference_mv": 0.0004991896272286134,
+      "mean_lead_correlation": 0.9999998759347494,
+      "official_record": "I32"
+    },
+    {
+      "available_in_challenge": true,
+      "challenge_record": "I0019",
+      "max_abs_difference_mv": 0.0004967320261446417,
+      "mean_lead_correlation": 0.9999999877395566,
+      "official_record": "I19"
+    },
+    {
+      "available_in_challenge": true,
+      "challenge_record": "I0054",
+      "max_abs_difference_mv": 0.0004967320261446417,
+      "mean_lead_correlation": 0.9999999451161194,
+      "official_record": "I54"
+    },
+    {
+      "available_in_challenge": true,
+      "challenge_record": "I0040",
+      "max_abs_difference_mv": 0.0004991974317825054,
+      "mean_lead_correlation": 0.9999999913255601,
+      "official_record": "I40"
+    }
+  ],
+  "notes": [
+    "No original signals or labels were modified.",
+    "INCART official was downloaded and checksum-verified.",
+    "CPSC and Georgia have no separate public official release with richer labels in this project.",
+    "PTB and PTB-XL official releases are already local."
+  ],
+  "official_only_incart_record": "I0036",
+  "official_signal_quality_summary": [
+    {
+      "dataset": "cpsc_2018",
+      "median_flatline_fraction": 0.08084682678634673,
+      "median_high_freq_noise_ratio": 0.17260073521408742,
+      "noisy": 0,
+      "records_sampled": 50,
+      "severely_limited": 1,
+      "unreadable": 0,
+      "usable": 49
+    },
+    {
+      "dataset": "cpsc_2018_extra",
+      "median_flatline_fraction": 0.08701047580936037,
+      "median_high_freq_noise_ratio": 0.15901365769841802,
+      "noisy": 1,
+      "records_sampled": 50,
+      "severely_limited": 0,
+      "unreadable": 0,
+      "usable": 49
+    },
+    {
+      "dataset": "georgia",
+      "median_flatline_fraction": 0.4164332866573314,
+      "median_high_freq_noise_ratio": 0.16211253685176905,
+      "noisy": 0,
+      "records_sampled": 50,
+      "severely_limited": 16,
+      "unreadable": 0,
+      "usable": 34
+    },
+    {
+      "dataset": "incart_official",
+      "median_flatline_fraction": 0.08556002334781762,
+      "median_high_freq_noise_ratio": 0.1676440536012937,
+      "noisy": 0,
+      "records_sampled": 30,
+      "severely_limited": 13,
+      "unreadable": 0,
+      "usable": 17
+    },
+    {
+      "dataset": "ptb_official",
+      "median_flatline_fraction": 0.04820080334672244,
+      "median_high_freq_noise_ratio": 0.046428488870215646,
+      "noisy": 0,
+      "records_sampled": 50,
+      "severely_limited": 4,
+      "unreadable": 0,
+      "usable": 46
+    },
+    {
+      "dataset": "ptbxl_official",
+      "median_flatline_fraction": 0.35217043408681736,
+      "median_high_freq_noise_ratio": 0.1571888370540792,
+      "noisy": 0,
+      "records_sampled": 50,
+      "severely_limited": 2,
+      "unreadable": 0,
+      "usable": 48
+    }
+  ],
+  "ptb_official": {
+    "duration_max_s": 120.012,
+    "duration_median_s": 115.2,
+    "duration_min_s": 32.0,
+    "fs_values": [
+      1000.0
+    ],
+    "lead_counts": [
+      15
+    ],
+    "patient_directories": 290,
+    "patients": 294,
+    "patients_documented": 294,
+    "records": 549,
+    "with_catheterization": 549,
+    "with_diagnosis": 0,
+    "with_echo": 549,
+    "with_reason_for_admission": 549,
+    "with_ventriculography": 549
+  },
+  "ptbxl_official": {
+    "duration_s": 10.0,
+    "folds_9_10": 4381,
+    "fs": 500,
+    "initial_autogenerated_report_false": 14986,
+    "initial_autogenerated_report_true": 6813,
+    "n_leads": 12,
+    "patients": 18869,
+    "records": 21799,
+    "scp_statements": 71,
+    "second_opinion_true": 555,
+    "validated_by_human_false": 5743,
+    "validated_by_human_true": 16056,
+    "validated_by_nonnull": 12421
+  }
+}

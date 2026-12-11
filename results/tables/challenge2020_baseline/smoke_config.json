@@ -1,0 +1,50 @@
+{
+  "batch_size": 8,
+  "center_mean": true,
+  "crop_before_resample": true,
+  "epochs": 2,
+  "learning_rate": 0.001,
+  "loss": "BCEWithLogitsLoss",
+  "model": {
+    "conv_channels": [
+      32,
+      64,
+      128
+    ],
+    "flatten_dim": 160000,
+    "input_length": 5000,
+    "kernels": [
+      7,
+      7,
+      5
+    ],
+    "n_classes": 27,
+    "n_leads": 12,
+    "name": "BaselineCNN1D",
+    "output": "logits (no sigmoid in model)",
+    "padding": [
+      3,
+      3,
+      2
+    ],
+    "parameter_count": 4378683,
+    "pooling": [
+      "max2",
+      "max2",
+      null
+    ]
+  },
+  "optimizer": "Adam",
+  "samples_per_source": {
+    "cpsc_2018": 20,
+    "cpsc_2018_extra": 15,
+    "georgia": 25,
+    "ptb": 10,
+    "ptb-xl": 40,
+    "st_petersburg_incart": 10
+  },
+  "seed": 20261209,
+  "target_fs": 500,
+  "target_length": 5000,
+  "target_seconds": 10.0
+}

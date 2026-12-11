@@ -1,0 +1,183 @@
+dataset,label,label_name,count
+LUDB,Sinus rhythm,Sinus rhythm,143
+LUDB,Left ventricular hypertrophy,Left ventricular hypertrophy,108
+LUDB,Left atrial hypertrophy,Left atrial hypertrophy,102
+LUDB,Electric axis of the heart: normal,Electric axis of the heart: normal,75
+LUDB,Electric axis of the heart: left axis deviation,Electric axis of the heart: left axis deviation,66
+LUDB,Incomplete right bundle branch block,Incomplete right bundle branch block,29
+LUDB,Electric axis of the heart: vertical,Electric axis of the heart: vertical,26
+LUDB,Sinus bradycardia,Sinus bradycardia,25
+LUDB,Electric axis of the heart: horizontal,Electric axis of the heart: horizontal,20
+LUDB,Non-specific repolarization abnormalities: inferior wall,Non-specific repolarization abnormalities: inferior wall,19
+LUDB,Non-specific repolarization abnormalities: anterior wall,Non-specific repolarization abnormalities: anterior wall,18
+LUDB,Right atrial overload,Right atrial overload,17
+LUDB,Undefined ischemia/scar/supp.nstemi: lateral wall,Undefined ischemia/scar/supp.nstemi: lateral wall,16
+LUDB,Left anterior hemiblock,Left anterior hemiblock,16
+LUDB,Atrial fibrillation,Atrial fibrillation,15
+LUDB,Non-specific repolarization abnormalities: septal,Non-specific repolarization abnormalities: septal,15
+LUDB,Non-specific repolarization abnormalities: lateral wall,Non-specific repolarization abnormalities: lateral wall,13
+LUDB,Undefined ischemia/scar/supp.nstemi: anterior wall,Undefined ischemia/scar/supp.nstemi: anterior wall,12
+LUDB,Left ventricular overload,Left ventricular overload,11
+LUDB,Undefined ischemia/scar/supp.nstemi: apical,Undefined ischemia/scar/supp.nstemi: apical,11
+LUDB,Non-specific repolarization abnormalities: apical,Non-specific repolarization abnormalities: apical,11
+LUDB,Left atrial overload,Left atrial overload,11
+LUDB,Ischemia: inferior wall,Ischemia: inferior wall,10
+LUDB,I degree av block,I degree av block,10
+LUDB,Non-specific repolarization abnormalities: posterior wall,Non-specific repolarization abnormalities: posterior wall,9
+LUDB,"Pacemaker presence, undefined","Pacemaker presence, undefined",9
+LUDB,Scar formation: septal,Scar formation: septal,9
+LUDB,Early repolarization syndrome,Early repolarization syndrome,9
+LUDB,Ischemia: lateral wall,Ischemia: lateral wall,8
+LUDB,Stemi: anterior wall,Stemi: anterior wall,8
+LUDB,Stemi: septal,Stemi: septal,8
+LUDB,Sinus arrhythmia,Sinus arrhythmia,8
+LUDB,Scar formation: anterior wall,Scar formation: anterior wall,8
+LUDB,Stemi: lateral wall,Stemi: lateral wall,7
+LUDB,Ischemia: apical,Ischemia: apical,6
+LUDB,Unipolar ventricular pacing,Unipolar ventricular pacing,6
+LUDB,Incomplete left bundle branch block,Incomplete left bundle branch block,6
+LUDB,"Ventricular extrasystole, type: single pvc","Ventricular extrasystole, type: single pvc",6
+LUDB,Scar formation: posterior wall,Scar formation: posterior wall,6
+LUDB,Ischemia: anterior wall,Ischemia: anterior wall,5
+LUDB,Stemi: apical,Stemi: apical,5
+LUDB,Undefined ischemia/scar/supp.nstemi: septal,Undefined ischemia/scar/supp.nstemi: septal,5
+LUDB,Scar formation: apical,Scar formation: apical,5
+LUDB,Iii degree av-block,Iii degree av-block,5
+LUDB,Ischemia: septal,Ischemia: septal,4
+LUDB,"Atrial extrasystole, type: single pac","Atrial extrasystole, type: single pac",4
+LUDB,Complete right bundle branch block,Complete right bundle branch block,4
+LUDB,Complete left bundle branch block,Complete left bundle branch block,4
+LUDB,Undefined ischemia/scar/supp.nstemi: posterior wall,Undefined ischemia/scar/supp.nstemi: posterior wall,4
+LUDB,Non-specific intravintricular conduction delay,Non-specific intravintricular conduction delay,4
+LUDB,Sinus tachycardia,Sinus tachycardia,4
+LUDB,Scar formation: inferior wall,Scar formation: inferior wall,3
+LUDB,Undefined ischemia/scar/supp.nstemi: inferior wall,Undefined ischemia/scar/supp.nstemi: inferior wall,3
+LUDB,Atrial extrasystole: sa-nodal extrasystole,Atrial extrasystole: sa-nodal extrasystole,3
+LUDB,Right ventricular hypertrophy,Right ventricular hypertrophy,3
+LUDB,Scar formation: lateral wall,Scar formation: lateral wall,3
+LUDB,"Atrial flutter, typical","Atrial flutter, typical",3
+LUDB,"Ventricular extrasystole, localisation: rvot, anterior wall","Ventricular extrasystole, localisation: rvot, anterior wall",3
+LUDB,Electric axis of the heart: right axis deviation,Electric axis of the heart: right axis deviation,3
+LUDB,Wandering atrial pacemaker,Wandering atrial pacemaker,3
+LUDB,Atrial extrasystole: undefined,Atrial extrasystole: undefined,2
+LUDB,Ischemia: posterior wall,Ischemia: posterior wall,2
+LUDB,"Ventricular extrasystole, type: intercalary pvc","Ventricular extrasystole, type: intercalary pvc",2
+LUDB,Atrial extrasystole: left atrial,Atrial extrasystole: left atrial,2
+LUDB,P-synchrony,P-synchrony,2
+LUDB,"Ventricular extrasystole, type: couplet","Ventricular extrasystole, type: couplet",2
+LUDB,"Ventricular extrasystole, morphology: polymorphic","Ventricular extrasystole, morphology: polymorphic",2
+LUDB,"Ventricular extrasystole, localisation: lvot, lvs","Ventricular extrasystole, localisation: lvot, lvs",2
+LUDB,Bipolar ventricular pacing,Bipolar ventricular pacing,2
+LUDB,Irregular sinus rhythm,Irregular sinus rhythm,2
+LUDB,Unipolar atrial pacing,Unipolar atrial pacing,1
+LUDB,Stemi: inferior wall,Stemi: inferior wall,1
+LUDB,Atrial extrasystole: low atrial,Atrial extrasystole: low atrial,1
+LUDB,Biventricular pacing,Biventricular pacing,1
+LUDB,"Ventricular extrasystole, localisation: ivs, middle part","Ventricular extrasystole, localisation: ivs, middle part",1
+LUDB,"Ventricular extrasystole, localisation: rvot, antero-septal part","Ventricular extrasystole, localisation: rvot, antero-septal part",1
+LUDB,"Atrial extrasystole, type: quadrigemini","Atrial extrasystole, type: quadrigemini",1
+LUDB,Aberrant conduction,Aberrant conduction,1
+LUDB,Right atrial hypertrophy,Right atrial hypertrophy,1
+LUDB,"Ventricular extrasystole, localisation: lv, undefined","Ventricular extrasystole, localisation: lv, undefined",1
+LUDB,"Atrial extrasystole, type: allorhythmic pattern","Atrial extrasystole, type: allorhythmic pattern",1
+LUDB,"Atrial extrasystole, type: bigemini","Atrial extrasystole, type: bigemini",1
+LUDB,"Sinoatrial blockade, undefined","Sinoatrial blockade, undefined",1
+Brugada-HUCA,brugada,brugada,162
+Brugada-HUCA,any_basal_pattern,any_basal_pattern,46
+Brugada-HUCA,basal_pattern_1,basal_pattern_1,27
+Brugada-HUCA,sudden_death,sudden_death,11
+Brugada-HUCA,basal_pattern_2,basal_pattern_2,7
+Chapman-Shaoxing/Ningbo,426177001,Sinus Bradycardia,16559
+Chapman-Shaoxing/Ningbo,426783006,Sinus Rhythm,8125
+Chapman-Shaoxing/Ningbo,164890007,Atrial Flutter,8060
+Chapman-Shaoxing/Ningbo,427084000,Sinus Tachycardia,7254
+Chapman-Shaoxing/Ningbo,164934002,T wave Change,7043
+Chapman-Shaoxing/Ningbo,55827005,55827005,5401
+Chapman-Shaoxing/Ningbo,55930002,55930002,4232
+Chapman-Shaoxing/Ningbo,59931005,T wave opposite,2877
+Chapman-Shaoxing/Ningbo,427393009,Sinus Irregularity,2550
+Chapman-Shaoxing/Ningbo,164889003,Atrial Fibrillation,1780
+Chapman-Shaoxing/Ningbo,429622005,ST drop down,1668
+Chapman-Shaoxing/Ningbo,39732003,Axis left shift,1545
+Chapman-Shaoxing/Ningbo,284470004,atrial premature beats,1312
+Chapman-Shaoxing/Ningbo,10370003,10370003,1182
+Chapman-Shaoxing/Ningbo,428750005,ST-T Change,1158
+Chapman-Shaoxing/Ningbo,270492004,1 degree atrioventricular block,1140
+Chapman-Shaoxing/Ningbo,713427006,713427006,1096
+Chapman-Shaoxing/Ningbo,427172004,427172004,1091
+Chapman-Shaoxing/Ningbo,164917005,abnormal Q wave,1063
+Chapman-Shaoxing/Ningbo,251146004,lower voltage QRS in all lead,1043
+Chapman-Shaoxing/Ningbo,47665007,Axis right shift,853
+Chapman-Shaoxing/Ningbo,164930006,ST extension,801
+Chapman-Shaoxing/Ningbo,698252002,Intraventricular block,771
+Chapman-Shaoxing/Ningbo,426761007,Supraventricular Tachycardia,724
+Chapman-Shaoxing/Ningbo,61721007,61721007,653
+Chapman-Shaoxing/Ningbo,59118001,right bundle branch block,649
+Chapman-Shaoxing/Ningbo,164873001,left ventricle hypertrophy,647
+Chapman-Shaoxing/Ningbo,365413008,365413008,638
+Chapman-Shaoxing/Ningbo,111975006,QT interval extension,394
+Chapman-Shaoxing/Ningbo,6374002,6374002,385
+Chapman-Shaoxing/Ningbo,445118002,445118002,380
+Chapman-Shaoxing/Ningbo,428417006,Early repolarization of the ventricles,366
+Chapman-Shaoxing/Ningbo,713422000,Atrial Tachycardia,297
+Chapman-Shaoxing/Ningbo,17338001,ventricular premature beat,294
+Chapman-Shaoxing/Ningbo,713426002,713426002,246
+Chapman-Shaoxing/Ningbo,233917008,atrioventricular block,244
+Chapman-Shaoxing/Ningbo,164909002,left front bundle branch block,240
+Chapman-Shaoxing/Ningbo,251223006,251223006,215
+Chapman-Shaoxing/Ningbo,106068003,106068003,215
+Chapman-Shaoxing/Ningbo,733534002,733534002,213
+Chapman-Shaoxing/Ningbo,164931005,ST tilt up,176
+Chapman-Shaoxing/Ningbo,251199005,countercolockwise rotation,162
+Chapman-Shaoxing/Ningbo,164912004,P wave Change,142
+Chapman-Shaoxing/Ningbo,29320008,29320008,139
+Chapman-Shaoxing/Ningbo,164937009,U wave,136
+Chapman-Shaoxing/Ningbo,164865005,Myocardial infraction in the side wall,123
+Chapman-Shaoxing/Ningbo,13640000,ventricular fusion wave,116
+Chapman-Shaoxing/Ningbo,89792004,right ventricle hypertrophy,110
+Chapman-Shaoxing/Ningbo,425856008,425856008,109
+Chapman-Shaoxing/Ningbo,251205003,251205003,106
+Chapman-Shaoxing/Ningbo,81898007,81898007,96
+Chapman-Shaoxing/Ningbo,251198002,colockwise rotation,76
+Chapman-Shaoxing/Ningbo,27885002,3 degree atrioventricular block,76
+Chapman-Shaoxing/Ningbo,426995002,junctional escape beat,75
+Chapman-Shaoxing/Ningbo,74390002,WPW,72
+Chapman-Shaoxing/Ningbo,195042002,2 degree atrioventricular block,66
+Chapman-Shaoxing/Ningbo,251170000,251170000,62
+Chapman-Shaoxing/Ningbo,50799005,50799005,59
+Chapman-Shaoxing/Ningbo,164896001,164896001,59
+Chapman-Shaoxing/Ningbo,54329005,54329005,57
+Chapman-Shaoxing/Ningbo,75532003,ventricular escape beat,56
+Chapman-Shaoxing/Ningbo,164947007,PR interval extension,52
+Chapman-Shaoxing/Ningbo,57054005,57054005,49
+Chapman-Shaoxing/Ningbo,446358003,right atrial hypertrophy,36
+Chapman-Shaoxing/Ningbo,67751000119106,67751000119106,36
+Chapman-Shaoxing/Ningbo,5609005,5609005,33
+Chapman-Shaoxing/Ningbo,54016002,2 degree atrioventricular block(Type one),31
+Chapman-Shaoxing/Ningbo,233897008,Atrioventricular Reentrant Tachycardia,26
+Chapman-Shaoxing/Ningbo,426648003,426648003,24
+Chapman-Shaoxing/Ningbo,49578007,49578007,23
+Chapman-Shaoxing/Ningbo,251187003,251187003,17
+Chapman-Shaoxing/Ningbo,251166008,251166008,16
+Chapman-Shaoxing/Ningbo,233892002,233892002,16
+Chapman-Shaoxing/Ningbo,61277005,61277005,14
+Chapman-Shaoxing/Ningbo,195060002,ventricular preexcitation,12
+Chapman-Shaoxing/Ningbo,426664006,426664006,12
+Chapman-Shaoxing/Ningbo,251164006,junctional premature beat,11
+Chapman-Shaoxing/Ningbo,63593006,63593006,9
+Chapman-Shaoxing/Ningbo,251180001,ventricular escape trigeminy,8
+Chapman-Shaoxing/Ningbo,446813000,446813000,8
+Chapman-Shaoxing/Ningbo,17366009,17366009,7
+Chapman-Shaoxing/Ningbo,426627000,426627000,7
+Chapman-Shaoxing/Ningbo,111288001,111288001,7
+Chapman-Shaoxing/Ningbo,426183003,426183003,7
+Chapman-Shaoxing/Ningbo,251120003,251120003,6
+Chapman-Shaoxing/Ningbo,65778007,65778007,5
+Chapman-Shaoxing/Ningbo,445211001,445211001,5
+Chapman-Shaoxing/Ningbo,418818005,418818005,5
+Chapman-Shaoxing/Ningbo,251173003,atrial bigeminy,3
+Chapman-Shaoxing/Ningbo,164942001,fQRS Wave,3
+Chapman-Shaoxing/Ningbo,11157007,ventricular bigeminy,3
+Chapman-Shaoxing/Ningbo,195101003,Sinus Atrium to Atrial Wandering Rhythm,2
+Chapman-Shaoxing/Ningbo,77867006,77867006,2
+Chapman-Shaoxing/Ningbo,67741000119109,67741000119109,1

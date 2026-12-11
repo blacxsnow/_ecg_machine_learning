@@ -1,0 +1,38 @@
+{
+  "alternative_groups": 1,
+  "classification_counts": {
+    "compatible_complementary": 196,
+    "hierarchical_or_granularity": 160,
+    "unclear_or_alternative": 1
+  },
+  "contains_equivalent_pair_groups": 44,
+  "contradictory_groups": 0,
+  "equivalent_only_groups": 0,
+  "genuinely_contradictory_or_unresolved": 1,
+  "hierarchical_review_groups": 158,
+  "high_confidence_groups": 14,
+  "manual_review_required_count": 343,
+  "non_ptbxl_classification_counts": {
+    "compatible_complementary": 184,
+    "hierarchical_or_granularity": 158,
+    "unclear_or_alternative": 1
+  },
+  "non_ptbxl_groups": 343,
+  "ptbxl_groups_total": 14,
+  "ptbxl_official_consensus_groups": 14,
+  "requires_expert_review": 343,
+  "source_mix_counts": {
+    "[\"cpsc_2018\", \"cpsc_2018_extra\"]": 317,
+    "[\"cpsc_2018\"]": 1,
+    "[\"cpsc_2018_extra\"]": 25,
+    "[\"ptb-xl\"]": 14
+  },
+  "status_counts": {
+    "expert_review_required": 159,
+    "official_consensus_available": 14,
+    "proposed_union_pending_review": 184
+  },
+  "total_conflict_groups": 357,
+  "union_candidate_groups": 184,
+  "unknown_groups": 0
+}

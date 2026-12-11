@@ -1,0 +1,3 @@
+file,expected_md5,actual_md5,expected_size,actual_size,status
+isp_delineation_dataset.zip,a070d5f7d5ff88ce823dbedc7412ee28,a070d5f7d5ff88ce823dbedc7412ee28,41016366,41016366,PASS
+isp_segmentation_dataset.zip,1ccd51e502d1af69b26e7e2b8af0cce7,1ccd51e502d1af69b26e7e2b8af0cce7,43091833,43091833,PASS

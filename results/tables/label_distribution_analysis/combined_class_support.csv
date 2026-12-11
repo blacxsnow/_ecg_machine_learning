@@ -1,0 +1,123 @@
+analysis,harmonised_class,records,pct_records,n_datasets_supporting,dataset_contributions,total_records_in_analysis
+raw_training_auxiliary,NSR,28939,32.79281116852506,7,"{""chapman_ningbo"": 8125, ""cpsc_2018"": 918, ""cpsc_2018_extra"": 4, ""georgia"": 1752, ""incart"": 2, ""ptb"": 80, ""ptb-xl"": 18058}",88248
+raw_training_auxiliary,SB,18918,21.437313026924123,4,"{""chapman_ningbo"": 16559, ""cpsc_2018_extra"": 45, ""georgia"": 1677, ""ptb-xl"": 637}",88248
+raw_training_auxiliary,Other,15678,17.765841718792494,6,"{""chapman_ningbo"": 9344, ""cpsc_2018_extra"": 183, ""georgia"": 1500, ""incart"": 33, ""ptb"": 436, ""ptb-xl"": 4182}",88248
+raw_training_auxiliary,TAb,11712,13.27168887680174,4,"{""chapman_ningbo"": 7043, ""cpsc_2018_extra"": 22, ""georgia"": 2306, ""ptb-xl"": 2341}",88248
+raw_training_auxiliary,ST/T other,11575,13.116444565315929,4,"{""chapman_ningbo"": 6088, ""cpsc_2018_extra"": 1771, ""georgia"": 2601, ""ptb-xl"": 1115}",88248
+raw_training_auxiliary,STach,9644,10.92829299247575,4,"{""chapman_ningbo"": 7254, ""cpsc_2018_extra"": 303, ""georgia"": 1261, ""ptb-xl"": 826}",88248
+raw_training_auxiliary,MI,9219,10.446695675822681,6,"{""chapman_ningbo"": 169, ""cpsc_2018_extra"": 1849, ""georgia"": 7, ""incart"": 6, ""ptb"": 368, ""ptb-xl"": 6820}",88248
+raw_training_auxiliary,AFL,8414,9.534493699573929,4,"{""chapman_ningbo"": 8060, ""cpsc_2018_extra"": 93, ""georgia"": 188, ""ptb-xl"": 73}",88248
+raw_training_auxiliary,AF,5238,5.935545281479467,5,"{""chapman_ningbo"": 1780, ""cpsc_2018"": 1221, ""cpsc_2018_extra"": 153, ""georgia"": 570, ""ptb-xl"": 1514}",88248
+raw_training_auxiliary,LVH,4454,5.047139878524159,6,"{""chapman_ningbo"": 647, ""cpsc_2018_extra"": 160, ""georgia"": 1265, ""incart"": 11, ""ptb"": 7, ""ptb-xl"": 2364}",88248
+raw_training_auxiliary,TInv,3988,4.51908258544103,4,"{""chapman_ningbo"": 2877, ""cpsc_2018_extra"": 5, ""georgia"": 812, ""ptb-xl"": 294}",88248
+raw_training_auxiliary,PVC,3836,4.346840721602756,6,"{""chapman_ningbo"": 1385, ""cpsc_2018"": 700, ""cpsc_2018_extra"": 194, ""georgia"": 395, ""incart"": 11, ""ptb-xl"": 1151}",88248
+raw_training_auxiliary,SA,3788,4.29244855407488,4,"{""chapman_ningbo"": 2550, ""cpsc_2018_extra"": 11, ""georgia"": 455, ""ptb-xl"": 772}",88248
+raw_training_auxiliary,STD,3641,4.12587254102076,5,"{""chapman_ningbo"": 1668, ""cpsc_2018"": 869, ""cpsc_2018_extra"": 57, ""georgia"": 38, ""ptb-xl"": 1009}",88248
+raw_training_auxiliary,IAVB,3530,4.0000906536125465,5,"{""chapman_ningbo"": 1140, ""cpsc_2018"": 722, ""cpsc_2018_extra"": 106, ""georgia"": 769, ""ptb-xl"": 793}",88248
+raw_training_auxiliary,PAC,3256,3.689602030640921,5,"{""chapman_ningbo"": 1321, ""cpsc_2018"": 616, ""cpsc_2018_extra"": 124, ""georgia"": 640, ""ptb-xl"": 555}",88248
+raw_training_auxiliary,RBBB,3049,3.4550358081769557,4,"{""chapman_ningbo"": 649, ""cpsc_2018"": 1857, ""cpsc_2018_extra"": 1, ""georgia"": 542}",88248
+raw_training_auxiliary,LAD,2485,2.815927839724413,2,"{""chapman_ningbo"": 1545, ""georgia"": 940}",88248
+raw_training_auxiliary,LAnFB,2183,2.4737104523615265,3,"{""chapman_ningbo"": 380, ""georgia"": 180, ""ptb-xl"": 1623}",88248
+raw_training_auxiliary,QAb,2076,2.352461245580636,4,"{""chapman_ningbo"": 1063, ""cpsc_2018_extra"": 1, ""georgia"": 464, ""ptb-xl"": 548}",88248
+raw_training_auxiliary,Ischemia,2008,2.2754056749161453,4,"{""georgia"": 1587, ""incart"": 17, ""ptb"": 18, ""ptb-xl"": 386}",88248
+raw_training_auxiliary,LQT,1906,2.159822318919409,4,"{""chapman_ningbo"": 394, ""cpsc_2018_extra"": 4, ""georgia"": 1391, ""ptb-xl"": 117}",88248
+raw_training_auxiliary,IRBBB,1857,2.104296981234702,4,"{""chapman_ningbo"": 246, ""cpsc_2018_extra"": 86, ""georgia"": 407, ""ptb-xl"": 1118}",88248
+raw_training_auxiliary,CRBBB,1778,2.014776538845073,4,"{""chapman_ningbo"": 1096, ""cpsc_2018_extra"": 113, ""georgia"": 28, ""ptb-xl"": 541}",88248
+raw_training_auxiliary,NSIVCB,1765,2.0000453268062732,4,"{""chapman_ningbo"": 771, ""cpsc_2018_extra"": 4, ""georgia"": 203, ""ptb-xl"": 787}",88248
+raw_training_auxiliary,LQRSV,1599,1.8119390807723688,3,"{""chapman_ningbo"": 1043, ""georgia"": 374, ""ptb-xl"": 182}",88248
+raw_training_auxiliary,LBBB,1494,1.69295621430514,5,"{""chapman_ningbo"": 453, ""cpsc_2018"": 236, ""cpsc_2018_extra"": 38, ""georgia"": 231, ""ptb-xl"": 536}",88248
+raw_training_auxiliary,PR,1479,1.6759586619526787,3,"{""chapman_ningbo"": 1182, ""cpsc_2018_extra"": 3, ""ptb-xl"": 294}",88248
+raw_training_auxiliary,RAD,937,1.0617804369504125,3,"{""chapman_ningbo"": 853, ""cpsc_2018_extra"": 1, ""georgia"": 83}",88248
+raw_training_auxiliary,STE,624,0.7070981778623878,5,"{""chapman_ningbo"": 176, ""cpsc_2018"": 220, ""cpsc_2018_extra"": 66, ""georgia"": 134, ""ptb-xl"": 28}",88248
+raw_training_auxiliary,BBB,523,0.5926479920224821,3,"{""chapman_ningbo"": 385, ""georgia"": 116, ""ptb"": 22}",88248
+raw_training_auxiliary,LPR,392,0.4442027014776539,2,"{""chapman_ningbo"": 52, ""ptb-xl"": 340}",88248
+raw_training_auxiliary,Brady,284,0.3218203245399329,3,"{""chapman_ningbo"": 7, ""cpsc_2018_extra"": 271, ""georgia"": 6}",88248
+raw_training_auxiliary,ILBBB,211,0.2390989030912882,4,"{""chapman_ningbo"": 6, ""cpsc_2018_extra"": 42, ""georgia"": 86, ""ptb-xl"": 77}",88248
+raw_training_auxiliary,Cardiomyopathy/HF,26,0.029462424077599494,1,"{""ptb"": 26}",88248
+raw_training_auxiliary,Valve disease,12,0.013598041881968996,1,"{""ptb"": 12}",88248
+raw_training_auxiliary,Myocarditis,5,0.005665850784153749,1,"{""ptb"": 5}",88248
+deduplicated_training_auxiliary,NSR,28902,33.19588812955838,7,"{""chapman_ningbo"": 8108, ""cpsc_2018_canonical"": 917, ""cpsc_2018_extra_canonical"": 4, ""georgia_canonical"": 1733, ""incart"": 2, ""ptb"": 80, ""ptb-xl"": 18058}",87065
+deduplicated_training_auxiliary,SB,18879,21.683799460173432,4,"{""chapman_ningbo"": 16547, ""cpsc_2018_extra_canonical"": 40, ""georgia_canonical"": 1655, ""ptb-xl"": 637}",87065
+deduplicated_training_auxiliary,Other,15594,17.910756331476485,6,"{""chapman_ningbo"": 9301, ""cpsc_2018_extra_canonical"": 151, ""georgia_canonical"": 1491, ""incart"": 33, ""ptb"": 436, ""ptb-xl"": 4182}",87065
+deduplicated_training_auxiliary,TAb,11679,13.414115890426693,4,"{""chapman_ningbo"": 7034, ""cpsc_2018_extra_canonical"": 22, ""georgia_canonical"": 2282, ""ptb-xl"": 2341}",87065
+deduplicated_training_auxiliary,ST/T other,11339,13.023603055188651,4,"{""chapman_ningbo"": 6075, ""cpsc_2018_extra_canonical"": 1567, ""georgia_canonical"": 2582, ""ptb-xl"": 1115}",87065
+deduplicated_training_auxiliary,STach,9584,11.007867685062884,4,"{""chapman_ningbo"": 7248, ""cpsc_2018_extra_canonical"": 259, ""georgia_canonical"": 1251, ""ptb-xl"": 826}",87065
+deduplicated_training_auxiliary,MI,8945,10.27393326824786,6,"{""chapman_ningbo"": 165, ""cpsc_2018_extra_canonical"": 1579, ""georgia_canonical"": 7, ""incart"": 6, ""ptb"": 368, ""ptb-xl"": 6820}",87065
+deduplicated_training_auxiliary,AFL,8368,9.611210015505657,4,"{""chapman_ningbo"": 8046, ""cpsc_2018_extra_canonical"": 64, ""georgia_canonical"": 185, ""ptb-xl"": 73}",87065
+deduplicated_training_auxiliary,AF,4934,5.667030379601448,5,"{""chapman_ningbo"": 1778, ""cpsc_2018_canonical"": 1005, ""cpsc_2018_extra_canonical"": 75, ""georgia_canonical"": 562, ""ptb-xl"": 1514}",87065
+deduplicated_training_auxiliary,LVH,4425,5.082409693906851,6,"{""chapman_ningbo"": 646, ""cpsc_2018_extra_canonical"": 139, ""georgia_canonical"": 1258, ""incart"": 11, ""ptb"": 7, ""ptb-xl"": 2364}",87065
+deduplicated_training_auxiliary,TInv,3977,4.56785160512261,4,"{""chapman_ningbo"": 2876, ""cpsc_2018_extra_canonical"": 5, ""georgia_canonical"": 802, ""ptb-xl"": 294}",87065
+deduplicated_training_auxiliary,SA,3780,4.341583874117039,4,"{""chapman_ningbo"": 2550, ""cpsc_2018_extra_canonical"": 9, ""georgia_canonical"": 449, ""ptb-xl"": 772}",87065
+deduplicated_training_auxiliary,PVC,3684,4.231321426520416,6,"{""chapman_ningbo"": 1383, ""cpsc_2018_canonical"": 610, ""cpsc_2018_extra_canonical"": 137, ""georgia_canonical"": 392, ""incart"": 11, ""ptb-xl"": 1151}",87065
+deduplicated_training_auxiliary,STD,3560,4.088899098374777,5,"{""chapman_ningbo"": 1667, ""cpsc_2018_canonical"": 810, ""cpsc_2018_extra_canonical"": 36, ""georgia_canonical"": 38, ""ptb-xl"": 1009}",87065
+deduplicated_training_auxiliary,IAVB,3426,3.934991098604491,5,"{""chapman_ningbo"": 1139, ""cpsc_2018_canonical"": 671, ""cpsc_2018_extra_canonical"": 63, ""georgia_canonical"": 760, ""ptb-xl"": 793}",87065
+deduplicated_training_auxiliary,PAC,3140,3.606500890139551,5,"{""chapman_ningbo"": 1321, ""cpsc_2018_canonical"": 542, ""cpsc_2018_extra_canonical"": 88, ""georgia_canonical"": 634, ""ptb-xl"": 555}",87065
+deduplicated_training_auxiliary,RBBB,2808,3.2251765922012288,3,"{""chapman_ningbo"": 646, ""cpsc_2018_canonical"": 1628, ""georgia_canonical"": 534}",87065
+deduplicated_training_auxiliary,LAD,2480,2.848446562912766,2,"{""chapman_ningbo"": 1544, ""georgia_canonical"": 936}",87065
+deduplicated_training_auxiliary,LAnFB,2183,2.5073221156607133,3,"{""chapman_ningbo"": 380, ""georgia_canonical"": 180, ""ptb-xl"": 1623}",87065
+deduplicated_training_auxiliary,QAb,2065,2.371791190489864,3,"{""chapman_ningbo"": 1061, ""georgia_canonical"": 456, ""ptb-xl"": 548}",87065
+deduplicated_training_auxiliary,Ischemia,1994,2.2902429219548615,4,"{""georgia_canonical"": 1573, ""incart"": 17, ""ptb"": 18, ""ptb-xl"": 386}",87065
+deduplicated_training_auxiliary,LQT,1900,2.182277608683168,4,"{""chapman_ningbo"": 394, ""cpsc_2018_extra_canonical"": 4, ""georgia_canonical"": 1385, ""ptb-xl"": 117}",87065
+deduplicated_training_auxiliary,IRBBB,1813,2.082352265548728,4,"{""chapman_ningbo"": 245, ""cpsc_2018_extra_canonical"": 46, ""georgia_canonical"": 404, ""ptb-xl"": 1118}",87065
+deduplicated_training_auxiliary,NSIVCB,1759,2.0203296387756273,4,"{""chapman_ningbo"": 770, ""cpsc_2018_extra_canonical"": 3, ""georgia_canonical"": 199, ""ptb-xl"": 787}",87065
+deduplicated_training_auxiliary,CRBBB,1728,1.984724056739218,4,"{""chapman_ningbo"": 1094, ""cpsc_2018_extra_canonical"": 66, ""georgia_canonical"": 27, ""ptb-xl"": 541}",87065
+deduplicated_training_auxiliary,LQRSV,1598,1.8354103256187906,3,"{""chapman_ningbo"": 1042, ""georgia_canonical"": 374, ""ptb-xl"": 182}",87065
+deduplicated_training_auxiliary,PR,1478,1.6975822661230116,3,"{""chapman_ningbo"": 1182, ""cpsc_2018_extra_canonical"": 2, ""ptb-xl"": 294}",87065
+deduplicated_training_auxiliary,LBBB,1434,1.6470453109745593,5,"{""chapman_ningbo"": 452, ""cpsc_2018_canonical"": 186, ""cpsc_2018_extra_canonical"": 33, ""georgia_canonical"": 227, ""ptb-xl"": 536}",87065
+deduplicated_training_auxiliary,RAD,934,1.0727617297421466,3,"{""chapman_ningbo"": 853, ""cpsc_2018_extra_canonical"": 1, ""georgia_canonical"": 80}",87065
+deduplicated_training_auxiliary,STE,529,0.6075920289438925,5,"{""chapman_ningbo"": 175, ""cpsc_2018_canonical"": 165, ""cpsc_2018_extra_canonical"": 30, ""georgia_canonical"": 131, ""ptb-xl"": 28}",87065
+deduplicated_training_auxiliary,BBB,523,0.6007006259691036,3,"{""chapman_ningbo"": 385, ""georgia_canonical"": 116, ""ptb"": 22}",87065
+deduplicated_training_auxiliary,LPR,392,0.45023832768621147,2,"{""chapman_ningbo"": 52, ""ptb-xl"": 340}",87065
+deduplicated_training_auxiliary,Brady,253,0.29058749210360074,3,"{""chapman_ningbo"": 7, ""cpsc_2018_extra_canonical"": 240, ""georgia_canonical"": 6}",87065
+deduplicated_training_auxiliary,ILBBB,188,0.21593062654338713,4,"{""chapman_ningbo"": 6, ""cpsc_2018_extra_canonical"": 19, ""georgia_canonical"": 86, ""ptb-xl"": 77}",87065
+deduplicated_training_auxiliary,Cardiomyopathy/HF,26,0.029862746224085454,1,"{""ptb"": 26}",87065
+deduplicated_training_auxiliary,Valve disease,12,0.013782805949577901,1,"{""ptb"": 12}",87065
+deduplicated_training_auxiliary,Myocarditis,5,0.0057428358123241255,1,"{""ptb"": 5}",87065
+raw_external_validation,Other,191,33.92539964476021,1,"{""ludb"": 191}",563
+raw_external_validation,Brugada::brugada,162,28.77442273534636,1,"{""brugada_huca"": 162}",563
+raw_external_validation,NSR,145,25.75488454706927,1,"{""ludb"": 145}",563
+raw_external_validation,LVH,108,19.182948490230906,1,"{""ludb"": 108}",563
+raw_external_validation,LAD,66,11.72291296625222,1,"{""ludb"": 66}",563
+raw_external_validation,TAb,49,8.703374777975133,1,"{""ludb"": 49}",563
+raw_external_validation,Brugada::any_basal_pattern,46,8.170515097690942,1,"{""brugada_huca"": 46}",563
+raw_external_validation,MI,37,6.571936056838366,1,"{""ludb"": 37}",563
+raw_external_validation,IRBBB,29,5.150976909413854,1,"{""ludb"": 29}",563
+raw_external_validation,Brugada::basal_pattern_1,27,4.7957371225577266,1,"{""brugada_huca"": 27}",563
+raw_external_validation,SB,25,4.440497335701599,1,"{""ludb"": 25}",563
+raw_external_validation,Ischemia,18,3.197158081705151,1,"{""ludb"": 18}",563
+raw_external_validation,LAnFB,16,2.841918294849023,1,"{""ludb"": 16}",563
+raw_external_validation,AF,15,2.664298401420959,1,"{""ludb"": 15}",563
+raw_external_validation,PR,12,2.1314387211367674,1,"{""ludb"": 12}",563
+raw_external_validation,Brugada::sudden_death,11,1.9538188277087034,1,"{""brugada_huca"": 11}",563
+raw_external_validation,IAVB,10,1.7761989342806395,1,"{""ludb"": 10}",563
+raw_external_validation,SA,8,1.4209591474245116,1,"{""ludb"": 8}",563
+raw_external_validation,Brugada::basal_pattern_2,7,1.2433392539964476,1,"{""brugada_huca"": 7}",563
+raw_external_validation,ILBBB,6,1.0657193605683837,1,"{""ludb"": 6}",563
+raw_external_validation,CRBBB,4,0.7104795737122558,1,"{""ludb"": 4}",563
+raw_external_validation,STach,4,0.7104795737122558,1,"{""ludb"": 4}",563
+raw_external_validation,AFL,3,0.5328596802841918,1,"{""ludb"": 3}",563
+raw_external_validation,RAD,3,0.5328596802841918,1,"{""ludb"": 3}",563
+deduplicated_external_validation,Other,191,34.16815742397138,1,"{""ludb"": 191}",559
+deduplicated_external_validation,Brugada::brugada,160,28.622540250447226,1,"{""brugada_huca"": 160}",559
+deduplicated_external_validation,NSR,145,25.9391771019678,1,"{""ludb"": 145}",559
+deduplicated_external_validation,LVH,108,19.32021466905188,1,"{""ludb"": 108}",559
+deduplicated_external_validation,LAD,66,11.806797853309481,1,"{""ludb"": 66}",559
+deduplicated_external_validation,TAb,49,8.765652951699463,1,"{""ludb"": 49}",559
+deduplicated_external_validation,Brugada::any_basal_pattern,45,8.050089445438283,1,"{""brugada_huca"": 45}",559
+deduplicated_external_validation,MI,37,6.618962432915922,1,"{""ludb"": 37}",559
+deduplicated_external_validation,IRBBB,29,5.18783542039356,1,"{""ludb"": 29}",559
+deduplicated_external_validation,Brugada::basal_pattern_1,26,4.651162790697675,1,"{""brugada_huca"": 26}",559
+deduplicated_external_validation,SB,25,4.47227191413238,1,"{""ludb"": 25}",559
+deduplicated_external_validation,Ischemia,18,3.2200357781753133,1,"{""ludb"": 18}",559
+deduplicated_external_validation,LAnFB,16,2.862254025044723,1,"{""ludb"": 16}",559
+deduplicated_external_validation,AF,15,2.6833631484794274,1,"{""ludb"": 15}",559
+deduplicated_external_validation,PR,12,2.146690518783542,1,"{""ludb"": 12}",559
+deduplicated_external_validation,Brugada::sudden_death,11,1.9677996422182469,1,"{""brugada_huca"": 11}",559
+deduplicated_external_validation,IAVB,10,1.7889087656529516,1,"{""ludb"": 10}",559
+deduplicated_external_validation,SA,8,1.4311270125223614,1,"{""ludb"": 8}",559
+deduplicated_external_validation,Brugada::basal_pattern_2,7,1.2522361359570662,1,"{""brugada_huca"": 7}",559
+deduplicated_external_validation,ILBBB,6,1.073345259391771,1,"{""ludb"": 6}",559
+deduplicated_external_validation,CRBBB,4,0.7155635062611807,1,"{""ludb"": 4}",559
+deduplicated_external_validation,STach,4,0.7155635062611807,1,"{""ludb"": 4}",559
+deduplicated_external_validation,AFL,3,0.5366726296958855,1,"{""ludb"": 3}",559
+deduplicated_external_validation,RAD,3,0.5366726296958855,1,"{""ludb"": 3}",559

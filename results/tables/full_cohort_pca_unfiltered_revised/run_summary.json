@@ -1,0 +1,27 @@
+{
+  "comparison_validation": {
+    "comparison_available": true,
+    "joined_rows": 261576,
+    "max_abs_diff_relative_frobenius": 0.0,
+    "max_abs_diff_rmse_uV": 0.0,
+    "original_unfiltered_excluding_10565_rows": 261576,
+    "revised_rows": 261576
+  },
+  "elapsed_seconds": 522.8800983740002,
+  "k_values": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    12
+  ],
+  "processed_records": 21798,
+  "rates": [
+    100,
+    500
+  ],
+  "records_excluded": 1,
+  "records_included": 21798,
+  "records_total": 21799
+}

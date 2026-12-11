@@ -1,0 +1,63 @@
+{
+  "by_source": [
+    {
+      "canonical_records": 6622,
+      "duplicate_extra_records": 255,
+      "modelling_included": 6304,
+      "original_records": 6877,
+      "source": "cpsc_2018"
+    },
+    {
+      "canonical_records": 3049,
+      "duplicate_extra_records": 404,
+      "modelling_included": 3024,
+      "original_records": 3453,
+      "source": "cpsc_2018_extra"
+    },
+    {
+      "canonical_records": 10250,
+      "duplicate_extra_records": 94,
+      "modelling_included": 10244,
+      "original_records": 10344,
+      "source": "georgia"
+    },
+    {
+      "canonical_records": 516,
+      "duplicate_extra_records": 0,
+      "modelling_included": 516,
+      "original_records": 516,
+      "source": "ptb"
+    },
+    {
+      "canonical_records": 21801,
+      "duplicate_extra_records": 36,
+      "modelling_included": 21787,
+      "original_records": 21837,
+      "source": "ptb-xl"
+    },
+    {
+      "canonical_records": 74,
+      "duplicate_extra_records": 0,
+      "modelling_included": 72,
+      "original_records": 74,
+      "source": "st_petersburg_incart"
+    }
+  ],
+  "canonical_recordings": 42312,
+  "duplicate_extra_records": 789,
+  "elapsed_seconds": 1.4059945469925879,
+  "exact_duplicate_groups": 763,
+  "excluded_extreme_rail": 0,
+  "excluded_nonfinite": 8,
+  "excluded_unresolved_conflict": 357,
+  "final_modelling_inventory": 41947,
+  "original_records": 43101,
+  "ptbxl_verification": {
+    "audit_challenge_only_records": 2,
+    "audit_duplicate_extra_records": 36,
+    "audit_hashes_checked": 21837,
+    "challenge_ptbxl_records": 21837,
+    "hash_mismatches": 0
+  },
+  "unresolved_annotation_conflicts": 357
+}

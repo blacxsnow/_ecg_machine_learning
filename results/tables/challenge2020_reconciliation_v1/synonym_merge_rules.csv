@@ -1,0 +1,3 @@
+mapping_version,canonical_code,canonical_label,source_codes,source_labels,policy,rule
+challenge2020-reconciliation-v1,284470004,PAC,"[""284470004"", ""63593006""]","[""PAC"", ""SVPB""]",merge_synonym,Map every source code to the canonical representative; preserve original code in provenance.
+challenge2020-reconciliation-v1,427172004,PVC,"[""427172004"", ""17338001""]","[""PVC"", ""VPB""]",merge_synonym,Map every source code to the canonical representative; preserve original code in provenance.

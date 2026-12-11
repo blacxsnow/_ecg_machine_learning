@@ -1,0 +1,8 @@
+metric,value
+rows,98130
+unique_exam_ids,98130
+unique_hashes,98130
+duplicate_exam_ids,0
+duplicate_hashes,0
+real_length_2500,48
+real_length_4096,98082

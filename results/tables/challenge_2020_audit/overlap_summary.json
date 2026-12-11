@@ -1,0 +1,91 @@
+{
+  "ptb": {
+    "challenge_fs": [
+      1000.0
+    ],
+    "challenge_gains": [
+      "1000.0"
+    ],
+    "challenge_leads": [
+      12
+    ],
+    "challenge_records": 516,
+    "challenge_sample_counts": [
+      {
+        "n_samples": 32000,
+        "records": 3
+      },
+      {
+        "n_samples": 38400,
+        "records": 32
+      },
+      {
+        "n_samples": 76800,
+        "records": 1
+      },
+      {
+        "n_samples": 87910,
+        "records": 1
+      },
+      {
+        "n_samples": 91987,
+        "records": 1
+      },
+      {
+        "n_samples": 96588,
+        "records": 1
+      },
+      {
+        "n_samples": 97000,
+        "records": 1
+      },
+      {
+        "n_samples": 115174,
+        "records": 3
+      },
+      {
+        "n_samples": 115200,
+        "records": 359
+      },
+      {
+        "n_samples": 118184,
+        "records": 1
+      },
+      {
+        "n_samples": 120012,
+        "records": 113
+      }
+    ],
+    "challenge_source": "ptb",
+    "exact_signal_matches": null,
+    "existing_dataset": "ptb-diagnostic-ecg-database-1.0.0",
+    "existing_fs": [
+      1000.0
+    ],
+    "existing_gains": [
+      "2000.0"
+    ],
+    "existing_leads": [
+      15
+    ],
+    "existing_records": 549,
+    "method": "Source-level comparison. Challenge PTB uses renumbered IDs, 12 of the original 15 leads, gain 1000 instead of 2000, and variable-length recordings (mostly 115.2 s or 120.012 s; only 32 records are 38.4 s), so byte-level identity is not expected."
+  },
+  "ptb-xl": {
+    "challenge_duplicate_extra_records": 36,
+    "challenge_duplicate_groups": 34,
+    "challenge_only_hashes": 2,
+    "challenge_only_records": 2,
+    "challenge_records": 21837,
+    "challenge_records_matched": 21835,
+    "challenge_source": "ptb-xl",
+    "challenge_unique_hashes": 21801,
+    "exact_signal_matches": 21799,
+    "existing_dataset": "ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3",
+    "existing_only_hashes": 0,
+    "existing_records": 21799,
+    "existing_records_matched": 21799,
+    "existing_unique_hashes": 21799,
+    "method": "SHA-256 of raw int16 payload; challenge MATLAB offset honoured"
+  }
+}

@@ -1,0 +1,28 @@
+dataset,code,abbreviation,description,records,percent
+Chapman-Shaoxing/Ningbo,270492004,IAVB,1st degree av block,1140,2.525
+Chapman-Shaoxing/Ningbo,164889003,AF,atrial fibrillation,1780,3.942
+Chapman-Shaoxing/Ningbo,164890007,AFL,atrial flutter,8060,17.851
+Chapman-Shaoxing/Ningbo,426627000,Brady,bradycardia,7,0.016
+Chapman-Shaoxing/Ningbo,713427006,CRBBB,complete right bundle branch block,1096,2.427
+Chapman-Shaoxing/Ningbo,713426002,IRBBB,incomplete right bundle branch block,246,0.545
+Chapman-Shaoxing/Ningbo,445118002,LAnFB,left anterior fascicular block,380,0.842
+Chapman-Shaoxing/Ningbo,39732003,LAD,left axis deviation,1545,3.422
+Chapman-Shaoxing/Ningbo,164909002,LBBB,left bundle branch block,240,0.532
+Chapman-Shaoxing/Ningbo,251146004,LQRSV,low qrs voltages,1043,2.31
+Chapman-Shaoxing/Ningbo,698252002,NSIVCB,nonspecific intraventricular conduction disorder,771,1.708
+Chapman-Shaoxing/Ningbo,10370003,PR,pacing rhythm,1182,2.618
+Chapman-Shaoxing/Ningbo,284470004,PAC,premature atrial contraction,1312,2.906
+Chapman-Shaoxing/Ningbo,427172004,PVC,premature ventricular contractions,1091,2.416
+Chapman-Shaoxing/Ningbo,164947007,LPR,prolonged pr interval,52,0.115
+Chapman-Shaoxing/Ningbo,111975006,LQT,prolonged qt interval,394,0.873
+Chapman-Shaoxing/Ningbo,164917005,QAb,qwave abnormal,1063,2.354
+Chapman-Shaoxing/Ningbo,47665007,RAD,right axis deviation,853,1.889
+Chapman-Shaoxing/Ningbo,59118001,RBBB,right bundle branch block,649,1.437
+Chapman-Shaoxing/Ningbo,427393009,SA,sinus arrhythmia,2550,5.648
+Chapman-Shaoxing/Ningbo,426177001,SB,sinus bradycardia,16559,36.675
+Chapman-Shaoxing/Ningbo,426783006,NSR,sinus rhythm,8125,17.995
+Chapman-Shaoxing/Ningbo,427084000,STach,sinus tachycardia,7254,16.066
+Chapman-Shaoxing/Ningbo,63593006,SVPB,supraventricular premature beats,9,0.02
+Chapman-Shaoxing/Ningbo,164934002,TAb,t wave abnormal,7043,15.599
+Chapman-Shaoxing/Ningbo,59931005,TInv,t wave inversion,2877,6.372
+Chapman-Shaoxing/Ningbo,17338001,VPB,ventricular premature beats,294,0.651

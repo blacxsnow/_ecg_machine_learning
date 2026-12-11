@@ -1,0 +1,37 @@
+{
+  "canonical_classes": 25,
+  "canonical_total_positive_labels": 59111,
+  "original_classes": 27,
+  "original_total_positive_labels": 59114,
+  "records_scored": 41947,
+  "synonym_merge": [
+    {
+      "both_support": 1,
+      "canonical_label": "PVC",
+      "canonical_support_after": 490,
+      "primary_code": "427172004",
+      "primary_label": "PVC",
+      "primary_support": 132,
+      "synonym_code": "17338001",
+      "synonym_label": "VPB",
+      "synonym_support": 359,
+      "union_support": 490
+    },
+    {
+      "both_support": 2,
+      "canonical_label": "PAC",
+      "canonical_support_after": 1825,
+      "primary_code": "284470004",
+      "primary_label": "PAC",
+      "primary_support": 1627,
+      "synonym_code": "63593006",
+      "synonym_label": "SVPB",
+      "synonym_support": 200,
+      "union_support": 1825
+    }
+  ],
+  "unknown_code_count": 0,
+  "unknown_positive_labels": 0,
+  "unscored_code_count": 83,
+  "unscored_positive_labels": 32459
+}

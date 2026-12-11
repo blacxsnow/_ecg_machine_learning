@@ -1,0 +1,65 @@
+{
+  "all_losses_finite": true,
+  "batch_size": 32,
+  "compute_time_ms": {
+    "mean": 203.76773419920937,
+    "median": 203.28048749797745
+  },
+  "cpu_rss_mb": 2116.328125,
+  "created_utc": "2026-12-10T23:25:16Z",
+  "cuda_available": true,
+  "data_time_ms": {
+    "mean": 91.62838260162971,
+    "median": 92.34688300421112
+  },
+  "device": "cuda",
+  "estimated_epoch_seconds": 570.132543979845,
+  "estimated_hours": {
+    "10_epochs": 1.5837015110551247,
+    "15_epochs": 2.3755522665826874,
+    "20_epochs": 3.1674030221102494,
+    "30_epochs": 4.751104533165375,
+    "50_epochs": 7.9185075552756246
+  },
+  "estimated_train_epoch_seconds": 522.2603345038835,
+  "estimated_val_epoch_seconds": 47.87220947596143,
+  "full_train_steps": 1768,
+  "full_val_batches": 377,
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "gpu_peak_allocated_mb_train": 1068.485632,
+  "gpu_peak_allocated_mb_validation": 1068.485632,
+  "gpu_peak_reserved_mb_train": 1281.359872,
+  "losses": [
+    0.5228832960128784,
+    0.4910134971141815,
+    0.4476093053817749,
+    0.4068933129310608,
+    0.3596975803375244,
+    0.33838385343551636,
+    0.3108105957508087,
+    0.2861614525318146,
+    0.2589243948459625,
+    0.23030807077884674
+  ],
+  "mixed_precision": true,
+  "nvidia_smi": "620.73.04, 66 %, 1533 MiB, 4096 MiB",
+  "parameters": 3346203,
+  "status": "bounded OOM/bug/timing check; not a training result",
+  "step_time_ms": {
+    "max": 306.10890700336313,
+    "mean": 295.3961168008391,
+    "median": 296.9985990021087,
+    "min": 285.15651199995773
+  },
+  "torch_version": "2.12.0+cu130",
+  "train_samples_per_second": 108.32911531323522,
+  "train_steps_per_second": 3.3852848535386006,
+  "train_subset_records": 512,
+  "val_subset_records": 256,
+  "validation_challenge_score": -0.5335007443316977,
+  "validation_loss": 0.22445208579301834,
+  "validation_macro_auroc": 0.5801185344299061,
+  "validation_macro_f1": 0.0,
+  "validation_ms_per_batch": 126.98198799989768,
+  "validation_seconds": 1.0158559039991815
+}

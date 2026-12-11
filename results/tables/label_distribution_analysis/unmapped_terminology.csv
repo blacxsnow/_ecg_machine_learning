@@ -1,0 +1,38 @@
+dataset,native_code,native_label,records,reason
+cpsc_2018_extra,65778007,sinoatrial block,9,No harmonised mapping in current rule set
+cpsc_2018_extra,75532003,ventricular escape beat,3,No harmonised mapping in current rule set
+cpsc_2018_extra,49578007,shortened pr interval,3,No harmonised mapping in current rule set
+cpsc_2018_extra,251170000,blocked premature atrial contraction,2,No harmonised mapping in current rule set
+cpsc_2018_extra,426648003,junctional tachycardia,2,No harmonised mapping in current rule set
+cpsc_2018_extra,77867006,decreased qt interval,1,No harmonised mapping in current rule set
+cpsc_2018_extra,426749004,chronic atrial fibrillation,1,No harmonised mapping in current rule set
+georgia,426664006,accelerated junctional rhythm,19,No harmonised mapping in current rule set
+georgia,253339007,right atrial abnormality,14,No harmonised mapping in current rule set
+georgia,251139008,suspect arm ecg leads reversed,12,No harmonised mapping in current rule set
+georgia,195101003,wandering atrial pacemaker,7,No harmonised mapping in current rule set
+georgia,426648003,junctional tachycardia,4,No harmonised mapping in current rule set
+georgia,49578007,shortened pr interval,2,No harmonised mapping in current rule set
+incart,"",no native label,34,No harmonised mapping in current rule set
+chapman_ningbo,251198002,colockwise rotation,76,No harmonised mapping in current rule set
+chapman_ningbo,251170000,blocked premature atrial contraction,62,No harmonised mapping in current rule set
+chapman_ningbo,50799005,50799005,59,No harmonised mapping in current rule set
+chapman_ningbo,75532003,ventricular escape beat,56,No harmonised mapping in current rule set
+chapman_ningbo,57054005,acute myocardial infarction,49,No harmonised mapping in current rule set
+chapman_ningbo,67751000119106,67751000119106,36,No harmonised mapping in current rule set
+chapman_ningbo,5609005,5609005,33,No harmonised mapping in current rule set
+chapman_ningbo,54016002,2 degree atrioventricular block(Type one),31,No harmonised mapping in current rule set
+chapman_ningbo,426648003,junctional tachycardia,24,No harmonised mapping in current rule set
+chapman_ningbo,49578007,shortened pr interval,23,No harmonised mapping in current rule set
+chapman_ningbo,251187003,251187003,17,No harmonised mapping in current rule set
+chapman_ningbo,251166008,251166008,16,No harmonised mapping in current rule set
+chapman_ningbo,233892002,233892002,16,No harmonised mapping in current rule set
+chapman_ningbo,61277005,61277005,14,No harmonised mapping in current rule set
+chapman_ningbo,426664006,accelerated junctional rhythm,12,No harmonised mapping in current rule set
+chapman_ningbo,17366009,17366009,7,No harmonised mapping in current rule set
+chapman_ningbo,426183003,426183003,7,No harmonised mapping in current rule set
+chapman_ningbo,65778007,sinoatrial block,5,No harmonised mapping in current rule set
+chapman_ningbo,418818005,418818005,5,No harmonised mapping in current rule set
+chapman_ningbo,251173003,atrial bigeminy,3,No harmonised mapping in current rule set
+chapman_ningbo,164942001,fQRS Wave,3,No harmonised mapping in current rule set
+chapman_ningbo,195101003,Sinus Atrium to Atrial Wandering Rhythm,2,No harmonised mapping in current rule set
+chapman_ningbo,77867006,decreased qt interval,2,No harmonised mapping in current rule set

@@ -1,0 +1,201 @@
+analysis,class_a,class_b,records,pct_records
+raw_training_auxiliary,MI,NSR,4820,5.461880155924214
+raw_training_auxiliary,NSR,Other,3827,4.336642190191279
+raw_training_auxiliary,MI,Other,3619,4.100942797570483
+raw_training_auxiliary,Other,SB,3438,3.8958389991841176
+raw_training_auxiliary,Other,ST/T other,2858,3.2386003082222827
+raw_training_auxiliary,SB,TAb,2582,2.9258453449369957
+raw_training_auxiliary,NSR,TAb,2491,2.8227268606653975
+raw_training_auxiliary,AFL,ST/T other,2465,2.793264436587798
+raw_training_auxiliary,Other,TAb,2444,2.769467863294352
+raw_training_auxiliary,AFL,Other,2442,2.7672015229806908
+raw_training_auxiliary,AFL,TAb,2132,2.4159187743631585
+raw_training_auxiliary,ST/T other,STach,1951,2.2108149759767928
+raw_training_auxiliary,Other,STach,1797,2.036306771824857
+raw_training_auxiliary,TAb,TInv,1773,2.009110688060919
+raw_training_auxiliary,LVH,NSR,1763,1.9977789864926117
+raw_training_auxiliary,ST/T other,STD,1615,1.8300698032816607
+raw_training_auxiliary,STach,TAb,1538,1.742815701205693
+raw_training_auxiliary,ST/T other,TInv,1527,1.7303508294805547
+raw_training_auxiliary,LVH,MI,1495,1.6940893844619709
+raw_training_auxiliary,SB,ST/T other,1463,1.6578279394433868
+raw_training_auxiliary,ST/T other,TAb,1407,1.594370410660865
+raw_training_auxiliary,Ischemia,TAb,1311,1.485586075605113
+raw_training_auxiliary,LAnFB,NSR,1273,1.4425256096455443
+raw_training_auxiliary,LQT,ST/T other,1204,1.3643368688242226
+raw_training_auxiliary,STD,TInv,1199,1.358671018040069
+raw_training_auxiliary,AFL,TInv,1171,1.3269422536488078
+raw_training_auxiliary,LVH,ST/T other,1157,1.3110778714531774
+raw_training_auxiliary,NSR,ST/T other,1086,1.230622790318194
+raw_training_auxiliary,Other,TInv,1074,1.217024748436225
+raw_training_auxiliary,AF,TAb,1072,1.2147584081225637
+raw_training_auxiliary,AF,ST/T other,1020,1.1558335599673648
+raw_training_auxiliary,IAVB,SB,1004,1.1377028374580727
+raw_training_auxiliary,AF,MI,989,1.1207052851056114
+raw_training_auxiliary,SB,TInv,959,1.086710180400689
+raw_training_auxiliary,Other,PVC,917,1.0391170338137974
+raw_training_auxiliary,QAb,TAb,894,1.0130541202066903
+raw_training_auxiliary,IRBBB,NSR,884,1.0017224186383828
+raw_training_auxiliary,LAnFB,MI,864,0.9790590155017678
+raw_training_auxiliary,LVH,Other,841,0.9529961018946606
+raw_training_auxiliary,SA,SB,832,0.9427975704831838
+raw_training_auxiliary,AF,Other,823,0.932599039071707
+raw_training_auxiliary,MI,ST/T other,818,0.9269331882875532
+raw_training_auxiliary,NSR,STD,806,0.9133351464055842
+raw_training_auxiliary,STD,TAb,801,0.9076692956214305
+raw_training_auxiliary,NSR,PVC,759,0.860076149034539
+raw_training_auxiliary,MI,STD,740,0.8385459160547548
+raw_training_auxiliary,IAVB,NSR,729,0.8260810443296165
+raw_training_auxiliary,PAC,STach,727,0.823814704015955
+raw_training_auxiliary,MI,PVC,726,0.8226815338591242
+raw_training_auxiliary,Other,PAC,699,0.7920859396246941
+raw_training_auxiliary,AFL,PR,679,0.769422536488079
+raw_training_auxiliary,LVH,STD,676,0.7660230260175868
+raw_training_auxiliary,AFL,STD,674,0.7637566857039253
+raw_training_auxiliary,PVC,ST/T other,665,0.7535581542924485
+raw_training_auxiliary,Other,STD,665,0.7535581542924485
+raw_training_auxiliary,IAVB,Other,660,0.7478923035082948
+raw_training_auxiliary,LQT,TAb,654,0.7410932825673103
+raw_training_auxiliary,LVH,TAb,653,0.7399601124104795
+raw_training_auxiliary,NSR,SA,636,0.7206962197443568
+raw_training_auxiliary,LAD,SB,635,0.719563049587526
+raw_training_auxiliary,PVC,TAb,610,0.6912337956667574
+raw_training_auxiliary,NSIVCB,NSR,600,0.6799020940984498
+raw_training_auxiliary,LAnFB,Other,592,0.6708367328438039
+raw_training_auxiliary,AFL,PVC,591,0.6697035626869731
+raw_training_auxiliary,PAC,TAb,586,0.6640377119028193
+raw_training_auxiliary,MI,STach,575,0.6515728401776811
+raw_training_auxiliary,PAC,ST/T other,574,0.6504396700208503
+raw_training_auxiliary,STach,TInv,570,0.6459069893935273
+raw_training_auxiliary,NSR,QAb,568,0.6436406490798658
+raw_training_auxiliary,LAD,TAb,563,0.6379747982957121
+raw_training_auxiliary,MI,TAb,559,0.6334421176683891
+raw_training_auxiliary,PAC,SB,559,0.6334421176683891
+raw_training_auxiliary,LVH,TInv,549,0.6221104161000816
+raw_training_auxiliary,NSR,PAC,538,0.6096455443749433
+raw_training_auxiliary,CRBBB,Other,532,0.6028465234339588
+raw_training_auxiliary,AFL,CRBBB,532,0.6028465234339588
+raw_training_auxiliary,IAVB,MI,523,0.5926479920224821
+raw_training_auxiliary,MI,QAb,516,0.5847158009246668
+raw_training_auxiliary,AFL,LAD,511,0.5790499501405131
+raw_training_auxiliary,LAD,Other,504,0.5711177590426979
+raw_training_auxiliary,NSIVCB,Other,503,0.5699845888858671
+raw_training_auxiliary,QAb,ST/T other,497,0.5631855679448826
+raw_training_auxiliary,Other,SA,496,0.5620523977880518
+raw_training_auxiliary,NSR,TInv,491,0.5563865470038981
+raw_training_auxiliary,IAVB,TAb,470,0.5325899737104524
+raw_training_auxiliary,MI,NSIVCB,468,0.5303236333967909
+raw_training_auxiliary,CRBBB,NSR,464,0.5257909527694679
+raw_training_auxiliary,PVC,STach,459,0.5201251019853141
+raw_training_auxiliary,AFL,NSIVCB,455,0.5155924213579911
+raw_training_auxiliary,IRBBB,Other,448,0.5076602302601758
+raw_training_auxiliary,STD,STach,446,0.5053938899465144
+raw_training_auxiliary,IAVB,ST/T other,440,0.49859486900552985
+raw_training_auxiliary,AF,STD,438,0.4963285286918684
+raw_training_auxiliary,QAb,TInv,432,0.4895295077508839
+raw_training_auxiliary,AFL,LVH,431,0.4883963375940531
+raw_training_auxiliary,LQT,Other,423,0.47933097633940713
+raw_training_auxiliary,QAb,SB,414,0.4691324449279304
+raw_training_auxiliary,LBBB,NSR,405,0.45893391351645363
+raw_training_auxiliary,AF,PVC,399,0.4521348925754691
+raw_training_auxiliary,LAD,ST/T other,389,0.44080319100716164
+deduplicated_training_auxiliary,MI,NSR,4820,5.536093723080457
+deduplicated_training_auxiliary,NSR,Other,3827,4.395566530752886
+deduplicated_training_auxiliary,MI,Other,3602,4.1371389191983
+deduplicated_training_auxiliary,Other,SB,3434,3.9441796359042094
+deduplicated_training_auxiliary,Other,ST/T other,2831,3.25159363693792
+deduplicated_training_auxiliary,SB,TAb,2575,2.957560443346925
+deduplicated_training_auxiliary,NSR,TAb,2489,2.85878366737495
+deduplicated_training_auxiliary,AFL,ST/T other,2447,2.810543846551427
+deduplicated_training_auxiliary,Other,TAb,2441,2.803652443576638
+deduplicated_training_auxiliary,AFL,Other,2435,2.796761040601849
+deduplicated_training_auxiliary,AFL,TAb,2126,2.4418537874002184
+deduplicated_training_auxiliary,ST/T other,STach,1925,2.2109917877447884
+deduplicated_training_auxiliary,Other,STach,1789,2.0547866536495722
+deduplicated_training_auxiliary,TAb,TInv,1766,2.028369608912881
+deduplicated_training_auxiliary,LVH,NSR,1763,2.0249239074254866
+deduplicated_training_auxiliary,ST/T other,STD,1614,1.8537874002182277
+deduplicated_training_auxiliary,STach,TAb,1534,1.7619020272210417
+deduplicated_training_auxiliary,ST/T other,TInv,1524,1.7504163555963934
+deduplicated_training_auxiliary,LVH,MI,1485,1.7056222362602653
+deduplicated_training_auxiliary,SB,ST/T other,1459,1.6757594900361799
+deduplicated_training_auxiliary,ST/T other,TAb,1404,1.6125882961006144
+deduplicated_training_auxiliary,Ischemia,TAb,1301,1.4942858783667374
+deduplicated_training_auxiliary,LAnFB,NSR,1273,1.4621259978177223
+deduplicated_training_auxiliary,LQT,ST/T other,1201,1.379429162120255
+deduplicated_training_auxiliary,STD,TInv,1199,1.3771320277953254
+deduplicated_training_auxiliary,AFL,TInv,1171,1.3449721472463103
+deduplicated_training_auxiliary,LVH,ST/T other,1141,1.3105151323723654
+deduplicated_training_auxiliary,NSR,ST/T other,1086,1.2473439384368001
+deduplicated_training_auxiliary,Other,TInv,1074,1.2335611324872222
+deduplicated_training_auxiliary,AF,TAb,1068,1.2266697295124331
+deduplicated_training_auxiliary,IAVB,SB,998,1.1462700281398954
+deduplicated_training_auxiliary,AF,ST/T other,978,1.123298684890599
+deduplicated_training_auxiliary,SB,TInv,955,1.096881640153908
+deduplicated_training_auxiliary,AF,MI,942,1.0819502670418653
+deduplicated_training_auxiliary,Other,PVC,914,1.0497903864928502
+deduplicated_training_auxiliary,QAb,TAb,887,1.0187790731062998
+deduplicated_training_auxiliary,IRBBB,NSR,884,1.0153333716189055
+deduplicated_training_auxiliary,LAnFB,MI,864,0.992362028369609
+deduplicated_training_auxiliary,LVH,Other,838,0.9624992821455235
+deduplicated_training_auxiliary,SA,SB,829,0.95216217768334
+deduplicated_training_auxiliary,AF,Other,815,0.9360822374088325
+deduplicated_training_auxiliary,NSR,STD,806,0.9257451329466491
+deduplicated_training_auxiliary,STD,TAb,801,0.9200022971343249
+deduplicated_training_auxiliary,NSR,PVC,758,0.8706139091483375
+deduplicated_training_auxiliary,IAVB,NSR,729,0.8373054614368575
+deduplicated_training_auxiliary,MI,STD,726,0.833859759949463
+deduplicated_training_auxiliary,PAC,STach,720,0.8269683569746741
+deduplicated_training_auxiliary,MI,ST/T other,714,0.8200769539998851
+deduplicated_training_auxiliary,Other,PAC,694,0.7971056107505886
+deduplicated_training_auxiliary,MI,PVC,687,0.7890656406133348
+deduplicated_training_auxiliary,AFL,PR,679,0.7798771033136163
+deduplicated_training_auxiliary,LVH,STD,675,0.7752828346637569
+deduplicated_training_auxiliary,AFL,STD,673,0.7729857003388273
+deduplicated_training_auxiliary,Other,STD,661,0.7592028943892494
+deduplicated_training_auxiliary,IAVB,Other,658,0.755757192901855
+deduplicated_training_auxiliary,LQT,TAb,650,0.7465686556021364
+deduplicated_training_auxiliary,LVH,TAb,649,0.7454200884396716
+deduplicated_training_auxiliary,PVC,ST/T other,643,0.7385286854648826
+deduplicated_training_auxiliary,NSR,SA,636,0.7304887153276288
+deduplicated_training_auxiliary,LAD,SB,635,0.7293401481651639
+deduplicated_training_auxiliary,PVC,TAb,610,0.7006259691035434
+deduplicated_training_auxiliary,NSIVCB,NSR,600,0.689140297478895
+deduplicated_training_auxiliary,LAnFB,Other,592,0.6799517601791765
+deduplicated_training_auxiliary,AFL,PVC,587,0.6742089243668523
+deduplicated_training_auxiliary,PAC,TAb,583,0.6696146557169931
+deduplicated_training_auxiliary,STach,TInv,568,0.6523861482800207
+deduplicated_training_auxiliary,NSR,QAb,568,0.6523861482800207
+deduplicated_training_auxiliary,LAD,TAb,561,0.6443461781427668
+deduplicated_training_auxiliary,MI,TAb,559,0.6420490438178372
+deduplicated_training_auxiliary,PAC,SB,556,0.6386033423304428
+deduplicated_training_auxiliary,PAC,ST/T other,552,0.6340090736805835
+deduplicated_training_auxiliary,LVH,TInv,548,0.6294148050307242
+deduplicated_training_auxiliary,MI,STach,545,0.6259691035433297
+deduplicated_training_auxiliary,NSR,PAC,538,0.6179291334060759
+deduplicated_training_auxiliary,AFL,CRBBB,529,0.6075920289438925
+deduplicated_training_auxiliary,CRBBB,Other,526,0.604146327456498
+deduplicated_training_auxiliary,MI,QAb,515,0.591512088669385
+deduplicated_training_auxiliary,AFL,LAD,511,0.5869178200195256
+deduplicated_training_auxiliary,LAD,Other,504,0.5788778498822719
+deduplicated_training_auxiliary,NSIVCB,Other,502,0.5765807155573422
+deduplicated_training_auxiliary,Other,SA,496,0.5696893125825533
+deduplicated_training_auxiliary,QAb,ST/T other,496,0.5696893125825533
+deduplicated_training_auxiliary,NSR,TInv,491,0.5639464767702291
+deduplicated_training_auxiliary,IAVB,MI,490,0.5627979096077643
+deduplicated_training_auxiliary,IAVB,TAb,467,0.5363808648710733
+deduplicated_training_auxiliary,MI,NSIVCB,467,0.5363808648710733
+deduplicated_training_auxiliary,CRBBB,NSR,464,0.5329351633836789
+deduplicated_training_auxiliary,AFL,NSIVCB,455,0.5225980589214955
+deduplicated_training_auxiliary,PVC,STach,454,0.5214494917590307
+deduplicated_training_auxiliary,STD,STach,441,0.5065181186469879
+deduplicated_training_auxiliary,IRBBB,Other,438,0.5030724171595934
+deduplicated_training_auxiliary,QAb,TInv,430,0.4938838798598748
+deduplicated_training_auxiliary,IAVB,ST/T other,428,0.49158674553494514
+deduplicated_training_auxiliary,AFL,LVH,427,0.4904381783724803
+deduplicated_training_auxiliary,LQT,Other,421,0.48354677539769136
+deduplicated_training_auxiliary,AF,STD,419,0.48124964107276175
+deduplicated_training_auxiliary,QAb,SB,412,0.473209670935508
+deduplicated_training_auxiliary,LBBB,NSR,405,0.4651697007982542
+deduplicated_training_auxiliary,LAD,ST/T other,389,0.446792626198817
+deduplicated_training_auxiliary,AF,PVC,389,0.446792626198817

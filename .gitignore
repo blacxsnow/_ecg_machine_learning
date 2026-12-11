@@ -1,0 +1,60 @@
+# Raw datasets and archives (large, externally managed)
+/datasets/
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# SQLite runtime files (schema/migrations are tracked; the live DB is local)
+database/research.db
+database/research.db-*
+database/*.db
+database/*.db-*
+database/backups/
+
+# Runtime logs
+logs/*
+!logs/.gitkeep
+!logs/agent_runs/
+logs/agent_runs/*
+!logs/agent_runs/.gitkeep
+!logs/errors/
+logs/errors/*
+!logs/errors/.gitkeep
+
+# Local scratch / OS files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+tmp/
+scratch/
+
+# Obsidian local UI state
+results/dataset_observatory/.obsidian/workspace.json
+results/dataset_observatory/.obsidian/workspace-mobile.json
+results/dataset_observatory/.obsidian/cache
+
+# Full-cohort Parquet results are kept locally and registered as artifacts;
+# they are too large to commit to the source tree.
+results/tables/full_cohort_pca_sampling_filter/*.parquet
+
+# Large local experiment artifacts (kept outside Git)
+results/tables/**/*.pt
+results/tables/**/*.pth
+results/tables/**/*.npy
+results/tables/experiment_a/cache/
+results/tables/experiment_a/cohort_manifest.csv
+results/tables/full_cohort_pca_unfiltered_revised/*.parquet
+results/tables/external_ecg_datasets_audit/local_only/

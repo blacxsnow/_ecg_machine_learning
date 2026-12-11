@@ -1,0 +1,53 @@
+space,class_code,abbreviation,description,positive_records,prevalence_pct
+original,270492004,IAVB,1st degree av block,2285,5.447350227668248
+original,164889003,AF,atrial fibrillation,3173,7.564307340215033
+original,164890007,AFL,atrial flutter,302,0.7199561351228931
+original,426627000,Brady,bradycardia,256,0.61029394235583
+original,713427006,CRBBB,complete right bundle branch block,634,1.5114310916156102
+original,713426002,IRBBB,incomplete right bundle branch block,1568,3.7380503969294585
+original,445118002,LAnFB,left anterior fascicular block,1801,4.293513242901757
+original,39732003,LAD,left axis deviation,6081,14.49686509166329
+original,164909002,LBBB,left bundle branch block,982,2.3410494195055667
+original,251146004,LQRSV,low qrs voltages,556,1.3254821560540682
+original,698252002,NSIVCB,nonspecific intraventricular conduction disorder,989,2.3577371444918587
+original,10370003,PR,pacing rhythm,295,0.7032684101366009
+original,284470004,PAC,premature atrial contraction,1627,3.878704078956779
+original,427172004,PVC,premature ventricular contractions,132,0.3146828140272248
+original,164947007,LPR,prolonged pr interval,340,0.8105466421913367
+original,111975006,LQT,prolonged qt interval,1505,3.5878608720528287
+original,164917005,QAb,qwave abnormal,1004,2.3934965551767706
+original,47665007,RAD,right axis deviation,424,1.0107993420268433
+original,59118001,RBBB,right bundle branch block,2164,5.158890981476625
+original,427393009,SA,sinus arrhythmia,1231,2.9346556368751044
+original,426177001,SB,sinus bradycardia,2332,5.559396381147638
+original,426783006,NSR,sinus rhythm,20781,49.54108756287696
+original,427084000,STach,sinus tachycardia,2346,5.592771831120223
+original,63593006,SVPB,supraventricular premature beats,200,0.4767921424654922
+original,164934002,TAb,t wave abnormal,4646,11.075881469473384
+original,59931005,TInv,t wave inversion,1101,2.6247407442725343
+original,17338001,VPB,ventricular premature beats,359,0.8558418957255585
+canonical_training,270492004,IAVB,1st degree av block,2285,5.447350227668248
+canonical_training,164889003,AF,atrial fibrillation,3173,7.564307340215033
+canonical_training,164890007,AFL,atrial flutter,302,0.7199561351228931
+canonical_training,426627000,Brady,bradycardia,256,0.61029394235583
+canonical_training,713427006,CRBBB,complete right bundle branch block,634,1.5114310916156102
+canonical_training,713426002,IRBBB,incomplete right bundle branch block,1568,3.7380503969294585
+canonical_training,445118002,LAnFB,left anterior fascicular block,1801,4.293513242901757
+canonical_training,39732003,LAD,left axis deviation,6081,14.49686509166329
+canonical_training,164909002,LBBB,left bundle branch block,982,2.3410494195055667
+canonical_training,251146004,LQRSV,low qrs voltages,556,1.3254821560540682
+canonical_training,698252002,NSIVCB,nonspecific intraventricular conduction disorder,989,2.3577371444918587
+canonical_training,10370003,PR,pacing rhythm,295,0.7032684101366009
+canonical_training,284470004,PAC,premature atrial contraction,1825,4.350728299997616
+canonical_training,427172004,PVC,premature ventricular contractions,490,1.1681407490404558
+canonical_training,164947007,LPR,prolonged pr interval,340,0.8105466421913367
+canonical_training,111975006,LQT,prolonged qt interval,1505,3.5878608720528287
+canonical_training,164917005,QAb,qwave abnormal,1004,2.3934965551767706
+canonical_training,47665007,RAD,right axis deviation,424,1.0107993420268433
+canonical_training,59118001,RBBB,right bundle branch block,2164,5.158890981476625
+canonical_training,427393009,SA,sinus arrhythmia,1231,2.9346556368751044
+canonical_training,426177001,SB,sinus bradycardia,2332,5.559396381147638
+canonical_training,426783006,NSR,sinus rhythm,20781,49.54108756287696
+canonical_training,427084000,STach,sinus tachycardia,2346,5.592771831120223
+canonical_training,164934002,TAb,t wave abnormal,4646,11.075881469473384
+canonical_training,59931005,TInv,t wave inversion,1101,2.6247407442725343

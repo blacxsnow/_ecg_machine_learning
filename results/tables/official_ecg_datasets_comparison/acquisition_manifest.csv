@@ -1,0 +1,6 @@
+dataset,source_url,local_path,version,download_status,archive_path,archive_size_mb,extracted_size_mb,checksum_verification
+INCART official,https://physionet.org/content/incartdb/1.0.0/,datasets/incartdb-1.0.0/files,1.0.0,downloaded and extracted,datasets/incartdb-1.0.0.zip,564,796,SHA256SUMS.txt verified
+PTB-XL official,https://physionet.org/content/ptb-xl/1.0.3/,datasets/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3,1.0.3,already present; no download,datasets/ptb-xl-1.0.3.zip,1800,3200,"existing PTB-XL signal-overlap/dedup audit verified 21,799 signals"
+PTB official,https://physionet.org/content/ptbdb/1.0.0/,datasets/ptb-diagnostic-ecg-database-1.0.0,1.0.0,already present; no download,datasets/ptbdb-1.0.0.zip,1700,1700,SHA256SUMS.txt verified
+CPSC / CPSC-Extra,Challenge 2020 public training data,datasets/challenge-2020-1.0.2/training/cpsc_2018 and cpsc_2018_extra,Challenge-hosted,already present; no separate official copy retrieved,datasets/challenge-2020-1.0.2.zip,4500,7800,verified by existing Challenge audit
+Georgia G12EC,Challenge 2020/2021 public training data,datasets/challenge-2020-1.0.2/training/georgia,Challenge-hosted,already present; no separate official release found,datasets/challenge-2020-1.0.2.zip,4500,7800,verified by existing Challenge audit

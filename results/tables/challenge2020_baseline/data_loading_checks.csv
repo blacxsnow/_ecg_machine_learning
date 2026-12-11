@@ -1,0 +1,13 @@
+canonical_id,source,record,fs,duration_s,raw_shape,processed_shape,leads_ok,units,finite,label_count,scored_positive_count,processed_finite,processed_dtype
+challenge:cpsc_2018/g5/A4587,cpsc_2018,A4587,500.0,19.0,9500x12,12x5000,true,mv,true,1,1,true,float32
+challenge:cpsc_2018/g4/A3959,cpsc_2018,A3959,500.0,12.474,6237x12,12x5000,true,mv,true,1,1,true,float32
+challenge:cpsc_2018_extra/g3/Q3053,cpsc_2018_extra,Q3053,500.0,10.0,5000x12,12x5000,true,mv,true,2,1,true,float32
+challenge:cpsc_2018_extra/g1/Q0001,cpsc_2018_extra,Q0001,500.0,10.0,5000x12,12x5000,true,mv,true,2,1,true,float32
+challenge:georgia/g8/E07847,georgia,E07847,500.0,10.0,5000x12,12x5000,true,mv,true,2,1,true,float32
+challenge:georgia/g7/E06918,georgia,E06918,500.0,10.0,5000x12,12x5000,true,mv,true,5,4,true,float32
+challenge:ptb/g1/S0471,ptb,S0471,1000.0,120.012,120012x12,12x5000,true,mv,true,1,1,true,float32
+challenge:ptb/g1/S0534,ptb,S0534,1000.0,120.012,120012x12,12x5000,true,mv,true,1,1,true,float32
+ptbxl-local:10236_hr,ptb-xl,HR10236,500.0,10.0,5000x12,12x5000,true,mv,true,7,4,true,float32
+ptbxl-local:09383_hr,ptb-xl,HR09383,500.0,10.0,5000x12,12x5000,true,mv,true,3,2,true,float32
+challenge:st_petersburg_incart/g1/I0034,st_petersburg_incart,I0034,257.0,1800.0,462600x12,12x5000,true,mv,true,3,1,true,float32
+challenge:st_petersburg_incart/g1/I0033,st_petersburg_incart,I0033,257.0,1800.0,462600x12,12x5000,true,mv,true,3,1,true,float32

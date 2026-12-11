@@ -1,0 +1,26 @@
+{
+  "by_inclusion_status": {
+    "excluded_nonfinite": 8,
+    "excluded_pending_reconciliation": 357,
+    "included": 41947
+  },
+  "by_reconciliation_status": {
+    "alternative_interpretation": 1,
+    "compatible_review_pending": 184,
+    "hierarchical_review_pending": 158,
+    "not_affected": 41955,
+    "official_resolution_verified": 14
+  },
+  "by_source": {
+    "cpsc_2018": 6622,
+    "cpsc_2018_extra": 3049,
+    "georgia": 10250,
+    "ptb": 516,
+    "ptb-xl": 21801,
+    "st_petersburg_incart": 74
+  },
+  "inventory_version": "challenge2020-reconciliation-v1-draft",
+  "note": "Draft only. Conflicting groups remain excluded; no group has been reintegrated. The original 41,947-record inventory is unchanged.",
+  "original_modelling_inventory_unchanged": 41947,
+  "records_total": 42312
+}

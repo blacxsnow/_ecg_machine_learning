@@ -1,0 +1,39 @@
+{
+  "batch_size": 8,
+  "checks": {
+    "checkpoint_reload_ok": true,
+    "gradients_finite": true,
+    "loss_finite": true,
+    "no_nan_or_inf": true,
+    "outputs_finite": true,
+    "parameter_delta": 0.014432963915169239,
+    "parameter_updated": true
+  },
+  "device": "cuda",
+  "elapsed_seconds": 3.387940222004545,
+  "epochs": 2,
+  "gpu_memory_mb": 155.8,
+  "input_shape": [
+    8,
+    12,
+    5000
+  ],
+  "learning_rate": 0.001,
+  "macro_f1": 0.03164983164983165,
+  "micro_f1": 0.21052631578947367,
+  "n_train": 96,
+  "n_val": 24,
+  "output_shape": [
+    8,
+    27
+  ],
+  "parameter_count": 4378683,
+  "seed": 20261209,
+  "threshold": 0.5,
+  "train_batches_per_epoch": 12,
+  "train_loss_first": 0.7175969481468201,
+  "train_loss_last": 0.5444689989089966,
+  "train_loss_mean": 1.4671441335231066,
+  "val_batches": 3,
+  "val_loss_mean": 0.5120670994122823
+}

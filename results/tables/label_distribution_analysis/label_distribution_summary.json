@@ -1,0 +1,34 @@
+{
+  "brugada_unique_records": 359,
+  "chapman_conflict_groups": 43,
+  "chapman_unique_records": 45064,
+  "cpsc_canonical_records_with_resolved_labels": 19578,
+  "created_utc": "2026-12-09T20:21:28.175607+00:00",
+  "deduplicated_external_validation_records": 559,
+  "deduplicated_training_auxiliary_records": 87065,
+  "notes": [
+    "Raw prevalence includes all records in each source.",
+    "Deduplicated prevalence uses canonical/resolved records where available and one representative per exact duplicate group.",
+    "Chapman duplicate-conflict groups are not unioned.",
+    "Brugada categories are reported separately and are not forced into the Challenge ontology."
+  ],
+  "rare_absent_rows": 38,
+  "raw_external_validation_records": 563,
+  "raw_training_auxiliary_records": 88248,
+  "roles": {
+    "external_validation": [
+      "ludb",
+      "brugada_huca"
+    ],
+    "training_auxiliary": [
+      "cpsc_2018",
+      "cpsc_2018_extra",
+      "georgia",
+      "ptb",
+      "ptb-xl",
+      "incart",
+      "chapman_ningbo"
+    ]
+  },
+  "unmapped_terminology_rows": 37
+}

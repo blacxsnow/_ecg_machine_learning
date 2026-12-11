@@ -1,0 +1,86 @@
+{
+  "calibration_sample_max_abs_diff_mV": {
+    "100": 0.0,
+    "500": 0.0
+  },
+  "coefficient_domain": "SVD of each centred record; per-lead means restored",
+  "dataset": "PTB-XL 1.0.3",
+  "dataset_path": "/home/raptor/workspace/sandbox/main-projects/portfolio-projects/_ecg_machine_learning/datasets/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3",
+  "environment": {
+    "git": {
+      "branch": "main",
+      "dirty": true,
+      "head": "6979c1452e652810d7a017c819d0352c8d9788ed95305ac4a0fd0da499bc650e",
+      "status_porcelain": "M experiments/structural_rank.py\n?? experiments/05_full_cohort_pca_sampling_filter.py\n?? results/tables/full_cohort_pca_sampling_filter/",
+      "toplevel": "/home/raptor/workspace/sandbox/main-projects/portfolio-projects/_ecg_machine_learning"
+    },
+    "machine": "x86_64",
+    "packages": {
+      "matplotlib": "3.10.9",
+      "numpy": "2.4.6",
+      "polars": "2.2.0",
+      "pytest": "9.0.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "wfdb": "4.3.1"
+    },
+    "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "processor": "",
+    "python_executable": "/home/raptor/.miniconda/envs/medresearch/bin/python",
+    "python_implementation": "CPython",
+    "python_version": "3.11.15"
+  },
+  "experiment": "full_cohort_pca_sampling_filter",
+  "filter": {
+    "applied_to": "physical mV signal, each lead independently",
+    "family": "Butterworth",
+    "high_hz": 40.0,
+    "implementation": "scipy.signal.sosfiltfilt",
+    "low_hz": 0.5,
+    "order": 4,
+    "padding": "odd",
+    "padlen": 60,
+    "padlen_samples": {
+      "100": 60,
+      "500": 300
+    },
+    "padlen_seconds": 0.6,
+    "phase": "zero-phase (forward-backward SOS)",
+    "type": "bandpass"
+  },
+  "k_values": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    12
+  ],
+  "patient_overlap": {
+    "train_test": 0,
+    "train_validation": 0,
+    "validation_test": 0
+  },
+  "patients": 18869,
+  "rates_hz": [
+    100,
+    500
+  ],
+  "records": 21799,
+  "splits": {
+    "test_fold": 10,
+    "train_folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation_fold": 9
+  },
+  "structural_basis": "I, II, V1..V6 with exact limb transform",
+  "structural_rank": 8
+}

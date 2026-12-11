@@ -1,0 +1,578 @@
+dataset,role,native_code,native_label,native_system,records,pct_records,patients,pct_patients
+cpsc_2018,training_auxiliary,59118001,right bundle branch block,SNOMED-CT,1857,27.003053657117928,,
+cpsc_2018,training_auxiliary,164889003,atrial fibrillation,SNOMED-CT,1221,17.754834957103387,,
+cpsc_2018,training_auxiliary,426783006,sinus rhythm,SNOMED-CT,918,13.348843972662499,,
+cpsc_2018,training_auxiliary,429622005,st depression,SNOMED-CT,869,12.636323978478988,,
+cpsc_2018,training_auxiliary,270492004,1st degree av block,SNOMED-CT,722,10.498763995928456,,
+cpsc_2018,training_auxiliary,164884008,ventricular ectopics,SNOMED-CT,700,10.178857059764432,,
+cpsc_2018,training_auxiliary,284470004,premature atrial contraction,SNOMED-CT,616,8.9573942125927,,
+cpsc_2018,training_auxiliary,164909002,left bundle branch block,SNOMED-CT,236,3.431728951577723,,
+cpsc_2018,training_auxiliary,164931005,st elevation,SNOMED-CT,220,3.19906936164025,,
+cpsc_2018_extra,training_auxiliary,428750005,nonspecific st t abnormality,SNOMED-CT,1290,37.35881841876629,,
+cpsc_2018_extra,training_auxiliary,164867002,old myocardial infarction,SNOMED-CT,1168,33.82565884737909,,
+cpsc_2018_extra,training_auxiliary,164930006,st interval abnormal,SNOMED-CT,481,13.92991601505937,,
+cpsc_2018_extra,training_auxiliary,164861001,myocardial ischemia,SNOMED-CT,384,11.120764552562989,,
+cpsc_2018_extra,training_auxiliary,164865005,myocardial infarction,SNOMED-CT,376,10.889081957717927,,
+cpsc_2018_extra,training_auxiliary,427084000,sinus tachycardia,SNOMED-CT,303,8.774978279756732,,
+cpsc_2018_extra,training_auxiliary,426627000,bradycardia,SNOMED-CT,271,7.848247900376484,,
+cpsc_2018_extra,training_auxiliary,427172004,premature ventricular contractions,SNOMED-CT,188,5.444540978858964,,
+cpsc_2018_extra,training_auxiliary,413844008,chronic myocardial ischemia,SNOMED-CT,161,4.662612221256878,,
+cpsc_2018_extra,training_auxiliary,164873001,left ventricular hypertrophy,SNOMED-CT,158,4.57573124818998,,
+cpsc_2018_extra,training_auxiliary,164889003,atrial fibrillation,SNOMED-CT,153,4.430929626411816,,
+cpsc_2018_extra,training_auxiliary,713427006,complete right bundle branch block,SNOMED-CT,113,3.2725166521865043,,
+cpsc_2018_extra,training_auxiliary,270492004,1st degree av block,SNOMED-CT,106,3.069794381697075,,
+cpsc_2018_extra,training_auxiliary,713426002,incomplete right bundle branch block,SNOMED-CT,86,2.4905878945844195,,
+cpsc_2018_extra,training_auxiliary,284470004,premature atrial contraction,SNOMED-CT,73,2.114103677961193,,
+cpsc_2018_extra,training_auxiliary,164931005,st elevation,SNOMED-CT,66,1.9113814074717637,,
+cpsc_2018_extra,training_auxiliary,54329005,anterior myocardial infarction,SNOMED-CT,62,1.7955401100492325,,
+cpsc_2018_extra,training_auxiliary,429622005,st depression,SNOMED-CT,57,1.6507384882710687,,
+cpsc_2018_extra,training_auxiliary,164890007,atrial flutter,SNOMED-CT,54,1.5638575152041703,,
+cpsc_2018_extra,training_auxiliary,63593006,supraventricular premature beats,SNOMED-CT,53,1.5348971908485376,,
+cpsc_2018_extra,training_auxiliary,426177001,sinus bradycardia,SNOMED-CT,45,1.3032145960034753,,
+cpsc_2018_extra,training_auxiliary,251120003,incomplete left bundle branch block,SNOMED-CT,42,1.2163336229365769,,
+cpsc_2018_extra,training_auxiliary,446813000,left atrial hypertrophy,SNOMED-CT,40,1.1584129742253113,,
+cpsc_2018_extra,training_auxiliary,195080001,atrial fibrillation and flutter,SNOMED-CT,39,1.1294526498696786,,
+cpsc_2018_extra,training_auxiliary,164909002,left bundle branch block,SNOMED-CT,38,1.1004923255140457,,
+cpsc_2018_extra,training_auxiliary,27885002,complete heart block,SNOMED-CT,27,0.7819287576020851,,
+cpsc_2018_extra,training_auxiliary,164934002,t wave abnormal,SNOMED-CT,22,0.6371271358239212,,
+cpsc_2018_extra,training_auxiliary,195042002,2nd degree av block,SNOMED-CT,21,0.6081668114682884,,
+cpsc_2018_extra,training_auxiliary,89792004,right ventricular hypertrophy,SNOMED-CT,20,0.5792064871126557,,
+cpsc_2018_extra,training_auxiliary,446358003,right atrial hypertrophy,SNOMED-CT,18,0.5212858384013901,,
+cpsc_2018_extra,training_auxiliary,713422000,atrial tachycardia,SNOMED-CT,15,0.43440486533449174,,
+cpsc_2018_extra,training_auxiliary,427393009,sinus arrhythmia,SNOMED-CT,11,0.3185635679119606,,
+cpsc_2018_extra,training_auxiliary,164896001,ventricular fibrillation,SNOMED-CT,10,0.2896032435563278,,
+cpsc_2018_extra,training_auxiliary,65778007,sinoatrial block,SNOMED-CT,9,0.26064291920069504,,
+cpsc_2018_extra,training_auxiliary,17338001,ventricular premature beats,SNOMED-CT,8,0.23168259484506226,,
+cpsc_2018_extra,training_auxiliary,195060002,ventricular pre excitation,SNOMED-CT,6,0.1737619461337967,,
+cpsc_2018_extra,training_auxiliary,29320008,atrioventricular junctional rhythm,SNOMED-CT,6,0.1737619461337967,,
+cpsc_2018_extra,training_auxiliary,11157007,ventricular bigeminy,SNOMED-CT,5,0.1448016217781639,,
+cpsc_2018_extra,training_auxiliary,266249003,ventricular hypertrophy,SNOMED-CT,5,0.1448016217781639,,
+cpsc_2018_extra,training_auxiliary,233917008,av block,SNOMED-CT,5,0.1448016217781639,,
+cpsc_2018_extra,training_auxiliary,59931005,t wave inversion,SNOMED-CT,5,0.1448016217781639,,
+cpsc_2018_extra,training_auxiliary,426995002,junctional escape,SNOMED-CT,4,0.11584129742253113,,
+cpsc_2018_extra,training_auxiliary,426783006,sinus rhythm,SNOMED-CT,4,0.11584129742253113,,
+cpsc_2018_extra,training_auxiliary,111975006,prolonged qt interval,SNOMED-CT,4,0.11584129742253113,,
+cpsc_2018_extra,training_auxiliary,251180001,ventricular trigeminy,SNOMED-CT,4,0.11584129742253113,,
+cpsc_2018_extra,training_auxiliary,698252002,nonspecific intraventricular conduction disorder,SNOMED-CT,4,0.11584129742253113,,
+cpsc_2018_extra,training_auxiliary,426761007,supraventricular tachycardia,SNOMED-CT,3,0.08688097306689835,,
+cpsc_2018_extra,training_auxiliary,10370003,pacing rhythm,SNOMED-CT,3,0.08688097306689835,,
+cpsc_2018_extra,training_auxiliary,75532003,ventricular escape beat,SNOMED-CT,3,0.08688097306689835,,
+cpsc_2018_extra,training_auxiliary,49578007,shortened pr interval,SNOMED-CT,3,0.08688097306689835,,
+cpsc_2018_extra,training_auxiliary,251170000,blocked premature atrial contraction,SNOMED-CT,2,0.057920648711265565,,
+cpsc_2018_extra,training_auxiliary,426648003,junctional tachycardia,SNOMED-CT,2,0.057920648711265565,,
+cpsc_2018_extra,training_auxiliary,251164006,junctional premature complex,SNOMED-CT,2,0.057920648711265565,,
+cpsc_2018_extra,training_auxiliary,195126007,atrial hypertrophy,SNOMED-CT,2,0.057920648711265565,,
+cpsc_2018_extra,training_auxiliary,413444003,acute myocardial ischemia,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,370365005,left ventricular strain,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,67741000119109,left atrial enlargement,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,74615001,brady tachy syndrome,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,704997005,inferior ST segment depression,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,164895002,ventricular tachycardia,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,82226007,diffuse intraventricular block,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,111288001,ventricular flutter,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,164917005,qwave abnormal,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,59118001,right bundle branch block,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,251259000,high t-voltage,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,47665007,right axis deviation,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,164921003,r wave abnormal,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,81898007,ventricular escape rhythm,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,55930002,s t changes,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,164937009,u wave abnormal,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,77867006,decreased qt interval,SNOMED-CT,1,0.028960324355632783,,
+cpsc_2018_extra,training_auxiliary,426749004,chronic atrial fibrillation,SNOMED-CT,1,0.028960324355632783,,
+georgia,training_auxiliary,164934002,t wave abnormal,SNOMED-CT,2306,22.29311678267595,,
+georgia,training_auxiliary,428750005,nonspecific st t abnormality,SNOMED-CT,1883,18.203789636504254,,
+georgia,training_auxiliary,426783006,sinus rhythm,SNOMED-CT,1752,16.937354988399072,,
+georgia,training_auxiliary,426177001,sinus bradycardia,SNOMED-CT,1677,16.2122969837587,,
+georgia,training_auxiliary,111975006,prolonged qt interval,SNOMED-CT,1391,13.447409126063418,,
+georgia,training_auxiliary,427084000,sinus tachycardia,SNOMED-CT,1261,12.190641918020109,,
+georgia,training_auxiliary,164873001,left ventricular hypertrophy,SNOMED-CT,1232,11.910286156225832,,
+georgia,training_auxiliary,164930006,st interval abnormal,SNOMED-CT,992,9.590100541376643,,
+georgia,training_auxiliary,39732003,left axis deviation,SNOMED-CT,940,9.08739365815932,,
+georgia,training_auxiliary,425623009,lateral ischaemia,SNOMED-CT,903,8.72969837587007,,
+georgia,training_auxiliary,67741000119109,left atrial enlargement,SNOMED-CT,870,8.410672853828306,,
+georgia,training_auxiliary,59931005,t wave inversion,SNOMED-CT,812,7.849961330239752,,
+georgia,training_auxiliary,270492004,1st degree av block,SNOMED-CT,769,7.434261407579273,,
+georgia,training_auxiliary,284470004,premature atrial contraction,SNOMED-CT,639,6.177494199535963,,
+georgia,training_auxiliary,164889003,atrial fibrillation,SNOMED-CT,570,5.510440835266821,,
+georgia,training_auxiliary,59118001,right bundle branch block,SNOMED-CT,542,5.239752513534416,,
+georgia,training_auxiliary,164917005,qwave abnormal,SNOMED-CT,464,4.4856921887084305,,
+georgia,training_auxiliary,427393009,sinus arrhythmia,SNOMED-CT,455,4.398685228151585,,
+georgia,training_auxiliary,425419005,inferior ischaemia,SNOMED-CT,451,4.360015467904099,,
+georgia,training_auxiliary,713426002,incomplete right bundle branch block,SNOMED-CT,407,3.934648105181748,,
+georgia,training_auxiliary,251146004,low qrs voltages,SNOMED-CT,374,3.6156225831399844,,
+georgia,training_auxiliary,17338001,ventricular premature beats,SNOMED-CT,357,3.4512761020881673,,
+georgia,training_auxiliary,426434006,anterior ischemia,SNOMED-CT,281,2.716550657385924,,
+georgia,training_auxiliary,164909002,left bundle branch block,SNOMED-CT,231,2.2331786542923435,,
+georgia,training_auxiliary,698252002,nonspecific intraventricular conduction disorder,SNOMED-CT,203,1.962490332559938,,
+georgia,training_auxiliary,164890007,atrial flutter,SNOMED-CT,186,1.7981438515081207,,
+georgia,training_auxiliary,445118002,left anterior fascicular block,SNOMED-CT,180,1.740139211136891,,
+georgia,training_auxiliary,428417006,early repolarization,SNOMED-CT,140,1.3534416086620262,,
+georgia,training_auxiliary,164931005,st elevation,SNOMED-CT,134,1.2954369682907967,,
+georgia,training_auxiliary,6374002,bundle branch block,SNOMED-CT,116,1.1214230471771076,,
+georgia,training_auxiliary,89792004,right ventricular hypertrophy,SNOMED-CT,86,0.831399845320959,,
+georgia,training_auxiliary,251120003,incomplete left bundle branch block,SNOMED-CT,86,0.831399845320959,,
+georgia,training_auxiliary,47665007,right axis deviation,SNOMED-CT,83,0.8023975251353441,,
+georgia,training_auxiliary,233917008,av block,SNOMED-CT,74,0.7153905645784996,,
+georgia,training_auxiliary,253352002,left atrial abnormality,SNOMED-CT,72,0.6960556844547564,,
+georgia,training_auxiliary,266249003,ventricular hypertrophy,SNOMED-CT,71,0.6863882443928848,,
+georgia,training_auxiliary,195126007,atrial hypertrophy,SNOMED-CT,60,0.580046403712297,,
+georgia,training_auxiliary,251268003,atrial pacing pattern,SNOMED-CT,52,0.502706883217324,,
+georgia,training_auxiliary,251266004,ventricular pacing pattern,SNOMED-CT,46,0.44470224284609433,,
+georgia,training_auxiliary,164884008,ventricular ectopics,SNOMED-CT,41,0.39636504253673627,,
+georgia,training_auxiliary,429622005,st depression,SNOMED-CT,38,0.36736272235112144,,
+georgia,training_auxiliary,426761007,supraventricular tachycardia,SNOMED-CT,32,0.30935808197989173,,
+georgia,training_auxiliary,713422000,atrial tachycardia,SNOMED-CT,28,0.27068832173240526,,
+georgia,training_auxiliary,713427006,complete right bundle branch block,SNOMED-CT,28,0.27068832173240526,,
+georgia,training_auxiliary,445211001,left posterior fascicular block,SNOMED-CT,25,0.2416860015467904,,
+georgia,training_auxiliary,195042002,2nd degree av block,SNOMED-CT,23,0.22235112142304717,,
+georgia,training_auxiliary,426664006,accelerated junctional rhythm,SNOMED-CT,19,0.18368136117556072,,
+georgia,training_auxiliary,253339007,right atrial abnormality,SNOMED-CT,14,0.13534416086620263,,
+georgia,training_auxiliary,251139008,suspect arm ecg leads reversed,SNOMED-CT,12,0.11600928074245939,,
+georgia,training_auxiliary,164921003,r wave abnormal,SNOMED-CT,10,0.09667440061871617,,
+georgia,training_auxiliary,27885002,complete heart block,SNOMED-CT,8,0.07733952049497293,,
+georgia,training_auxiliary,195101003,wandering atrial pacemaker,SNOMED-CT,7,0.06767208043310131,,
+georgia,training_auxiliary,164865005,myocardial infarction,SNOMED-CT,7,0.06767208043310131,,
+georgia,training_auxiliary,426627000,bradycardia,SNOMED-CT,6,0.058004640371229696,,
+georgia,training_auxiliary,55930002,s t changes,SNOMED-CT,6,0.058004640371229696,,
+georgia,training_auxiliary,426995002,junctional escape,SNOMED-CT,5,0.048337200309358085,,
+georgia,training_auxiliary,426648003,junctional tachycardia,SNOMED-CT,4,0.038669760247486466,,
+georgia,training_auxiliary,164896001,ventricular fibrillation,SNOMED-CT,3,0.029002320185614848,,
+georgia,training_auxiliary,195080001,atrial fibrillation and flutter,SNOMED-CT,2,0.019334880123743233,,
+georgia,training_auxiliary,74390002,wolff parkinson white pattern,SNOMED-CT,2,0.019334880123743233,,
+georgia,training_auxiliary,11157007,ventricular bigeminy,SNOMED-CT,2,0.019334880123743233,,
+georgia,training_auxiliary,195060002,ventricular pre excitation,SNOMED-CT,2,0.019334880123743233,,
+georgia,training_auxiliary,49578007,shortened pr interval,SNOMED-CT,2,0.019334880123743233,,
+georgia,training_auxiliary,251180001,ventricular trigeminy,SNOMED-CT,1,0.009667440061871617,,
+georgia,training_auxiliary,81898007,ventricular escape rhythm,SNOMED-CT,1,0.009667440061871617,,
+georgia,training_auxiliary,413444003,acute myocardial ischemia,SNOMED-CT,1,0.009667440061871617,,
+georgia,training_auxiliary,63593006,supraventricular premature beats,SNOMED-CT,1,0.009667440061871617,,
+ptb,training_auxiliary,TEXT,Myocardial infarction,clinical free text,368,67.03096539162112,148,51.03448275862069
+ptb,training_auxiliary,TEXT,inferior,clinical free text,105,19.12568306010929,39,13.448275862068966
+ptb,training_auxiliary,TEXT,antero-septal,clinical free text,81,14.754098360655737,28,9.655172413793103
+ptb,training_auxiliary,TEXT,Healthy control,clinical free text,80,14.571948998178506,52,17.93103448275862
+ptb,training_auxiliary,TEXT,anterior,clinical free text,70,12.750455373406194,30,10.344827586206897
+ptb,training_auxiliary,TEXT,infero-lateral,clinical free text,57,10.382513661202186,24,8.275862068965518
+ptb,training_auxiliary,TEXT,antero-lateral,clinical free text,49,8.925318761384336,19,6.551724137931035
+ptb,training_auxiliary,TEXT,Arterial hypertension,clinical free text,31,5.646630236794171,14,4.827586206896552
+ptb,training_auxiliary,TEXT,unknown,clinical free text,29,5.2823315118397085,26,8.96551724137931
+ptb,training_auxiliary,TEXT,Hypercholesterinemia,clinical free text,18,3.278688524590164,5,1.7241379310344827
+ptb,training_auxiliary,TEXT,Bundle branch block,clinical free text,18,3.278688524590164,16,5.517241379310345
+ptb,training_auxiliary,TEXT,infero-postero-lateral,clinical free text,17,3.096539162112933,8,2.7586206896551726
+ptb,training_auxiliary,TEXT,Cardiomyopathy,clinical free text,17,3.096539162112933,15,5.172413793103448
+ptb,training_auxiliary,TEXT,Dysrhythmia,clinical free text,16,2.914389799635701,14,4.827586206896552
+ptb,training_auxiliary,TEXT,Hyperlipoproteinemia Type IV,clinical free text,13,2.3679417122040074,4,1.3793103448275863
+ptb,training_auxiliary,TEXT,postero-lateral,clinical free text,9,1.639344262295082,3,1.0344827586206897
+ptb,training_auxiliary,TEXT,Hyperlipoproteinemia Type IIa,clinical free text,8,1.4571948998178506,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hyperlipoproteinemia Type IIa",clinical free text,8,1.4571948998178506,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,Diabetes mellitus,clinical free text,7,1.2750455373406193,4,1.3793103448275863
+ptb,training_auxiliary,TEXT,"Diabetes mellitus, Renal insufficiency",clinical free text,7,1.2750455373406193,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hypercholesterinemia",clinical free text,7,1.2750455373406193,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,Peripheral atherosclerosis,clinical free text,7,1.2750455373406193,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Diabetes mellitus",clinical free text,7,1.2750455373406193,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,Hypertrophy,clinical free text,7,1.2750455373406193,7,2.413793103448276
+ptb,training_auxiliary,TEXT,infero-posterior,clinical free text,6,1.092896174863388,4,1.3793103448275863
+ptb,training_auxiliary,TEXT,Valvular heart disease,clinical free text,6,1.092896174863388,6,2.0689655172413794
+ptb,training_auxiliary,TEXT,Skoliosis,clinical free text,5,0.9107468123861566,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Hyperlipoproteinemia,clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hypercholesterinemia, peripheral atherosclerosis",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Gastritis, Rheumatoid arthritis",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Diabetes mellitus, Arterial hypertension",clinical free text,4,0.7285974499089253,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,Arterial Hypertension,clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Gastric ulcers, Hyperglykemia",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Postop. Thyroidectomy,clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Postop. Thyriodectomy, Ventricular fibrillation",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hypercholesterinemia, Ventricular fibrillation",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hyperlipemia, Ventricular fibrillation",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,M. Bechterew,clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hyperlipoproteinemia Type IIa, Diabetes mellitus, Renal insufficiency, Bladder cancer",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hyperlipoproteinemia Type IIb, Ventricular fibrillation",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hypercholesterinemia, Chronic hepatitis",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Diabetes mellitus, Hyperlipoproteinemia Type IV, Obesity",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,posterior,clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Gastric ulcers,clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Obesity, Arterial hypertension",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Diabetes mellitus, Hyperthyroidism",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Diabetes mellitus, Arterial hypertension, Obesity",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Diabetes mellitus, Arterial hypertension, Hypercholesterinemia",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Pulmonary fibrosis, Arterial hypertension, Hyperlipoproteinemia Type IIa",clinical free text,4,0.7285974499089253,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Myocarditis,clinical free text,4,0.7285974499089253,4,1.3793103448275863
+ptb,training_auxiliary,TEXT,infero-latera,clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Struma (euthyroid),clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,inferior ?,clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Rheumatoid arthritis,Hyperlipoproteinemia Type IV",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Diabetes mellitus, Hyperuricemia",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Obesity, Hyperlipoproteinemia Type IIa",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,infero-poster-lateral,clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hyperlipoproteinemia Typ IIa, Obesity",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hyperlipoproteinemia, Obesity, Colon cancer",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Megaloblastic anemia, Vit. B12 deficiency, ACVB (1x)",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hypercholesterinemia, Obesity",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hyperlipoproteinemia Type IIa, Arterial hypertension, Ventricular fibrillation",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,lateral,clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hyperlipemia, Peripheral atherosclerosis, Hyperuricemia, M. Basedow, Colon cancer",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Diabetes mellitus, Hyperlipoproteinemia Type IIa",clinical free text,3,0.546448087431694,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Recurrent ventricular tachycardias,clinical free text,3,0.546448087431694,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Obesity",clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Renal insufficiency,clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Congenital complete AV-block,clinical free text,2,0.36429872495446264,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"anterior (1), inferior (2)",clinical free text,2,0.36429872495446264,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"Atrial fibrillation, Coronary artery disease,COLD, Aortic stenosis(gradient 85 mmHg)/regurgitation (grade 1-2)",clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Coronary heart disease, Arterial hypertension",clinical free text,2,0.36429872495446264,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"Heart failure (NYHA 3), Hypertrophic obstructive cardiomyopathy (intraventricular gradient 100-160mmHg)",clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Stable angina,clinical free text,2,0.36429872495446264,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"Dilated Cardiomyopathy secondary to coronary artery disease. Mitral regurgitation (grade 2), Tricuspid regurgitation (grade 2), Atrial fibrillation",clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Coronary artery disease,clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,antero-septo-lateral,clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial fibrillation, Obesity",clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,inferior (1+2),clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial fibrillation, Hypertropic cardiomyopathy",clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Coronary artery disease, Arterial hypertension",clinical free text,2,0.36429872495446264,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,Stent,clinical free text,2,0.36429872495446264,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial fibrillation, Dilated cardiomyopathy",clinical free text,2,0.36429872495446264,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,Hypertrophic obstructive cardiomyopathy,clinical free text,2,0.36429872495446264,2,0.6896551724137931
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Adiposis hepatis, Gastritis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Nephrotic syndrome, Rheumatoid arthritis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Obesity, Ventricular fibrillation",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hyperlipoproteinemia Type IIb, Obesity, Arterial hypertension",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Gastric ulcers, Struma nodosa",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hyperlipoproteinemia Type IIb, Arterial hypertension, Obesity",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Kidney stones,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Gastritis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Kidney cysts",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hypercholesterinemia, Arterial hypertension, Hyperuricemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hyperlipoproteinemia Type IIb, Struma",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Hyperlipoproteinemia Type IIb,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hyperlipoproteinemia Type IV b, Diabetes mellitus, Peripheral atherosclerosis, Arterial hypertension, Cerebral stroke, Colon cancer",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"anterior (1), anterior (2)",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hyperlipoproteinemia Type IIa, Obesity",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Recurrent ventricular tachycardia, ACVB (RIVA)",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Prosthetic valve, Aortic stenosis (moderate, prostetic valve), Aortic regurgitation (grade 2-3)",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Mitral stenosis/regurgitation, Pulmonary fibrosis, Anemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Peripheral atherosclerosis, Cerebral stroke, COLD",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Mitral regurgitation, Arterial hypertension",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Post ventricular fibrillation, COLD, Hyperlipemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Palpitation, Arterial hypertension, Obesity",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Synkope, Stable angina, Aortic stenosis (gradient 90mmHg), Varicosis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arteriel hypertension, Diabetes mellitus, diabetic nephropathy, Basalioma",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Heart failure (NYHA 2),clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Heart failure (NYHA 3),clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Heart failure (NYHA 4),clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Prosthetic valve in mitral position, Mitral regurgitation (grade 2-3), Pulmonary hypertension, Diabetes mellitus",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Palpitation,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial Hypertension, Hyperlipidemia, Hyperuricemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Heart failure (NYHA 2-3), Alcohol abuse, Dilated cardiomyopathy",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Coronary heart disease, Arterial Hypertension, Diabetes mellitus, Hyperlipoproteinemia Type IIa, Aortic stenosis (mild), Obesity",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Palpitation, Obesity, EP-Lab: Inducible ectopic atrial tachycardia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Recurrent ventricular fibrillation, Arterial hypertension, Peripheral atherosclerosis, Cardioverter-Defibrillator (1993), postop. ACVB (1991), Mitral regurgitation grade II",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Recurrent pulmonary oedema, Hypertrophic obstructive cardiomyopathy (intraventricular gradient 70-90mmHg), Hyperlipoproteinemia, Diabetes mellitus, Obesity",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Coronary artery disease, Arterial Hypertension, Hyperuricemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Pericardial effusion, Diabetes mellitus, Renal insufficiency, Dialysis, Arterial hypertension, Hyperlipoproteinemia, Peripheral atherosclerosis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,antero-septal ?,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Recurrent sustained ventricular tachycardia, Arterial hypertension, Hyperlipoproteinemia Type IIa, Coronary artery disease, Cardioverter-Defibrillator",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Palpitation, Postop. Posthetic valve replacement in aortic position, WPW-Syndrome (left postero-lateral bypass tract confirmed by sucessful RF-ablation), Postop. ACVB (3x)",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Ventricular fibrillation, Arterial hypertension, Diabetes mellitus, Hyperlipoproteinemia Type IIb, Renal insufficiency",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Palpitation, Arterial hypertension",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hypercholesterinemia, Recurrent ventricular tachycardias",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial Fibrillation, Prosthetic valve in mitral position, Hyperlipoproteinemia Type IIa",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Atrial flutter,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial Fibrillation, Diabetes mellitus, Peripheral atherosclerosis, Chronic lymphatic leucemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Hyperlipoproteinemia, Obesity, Bladder cancer",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Dilated Cardiomyopathy secondary to coronary artery disease, Diabetes mellitus, Obesity",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,anterior ?,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Hypertropic obstructive cardiomyopathy (intraventricular gradient 70mmHg),clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Psoriasis,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Recurrent ventricular tachycardia, Dilated cardiomyopathy secondary to coronary artery disease, Hyperthyreosis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial fibrillation, Heart failure (NYHA 2-3), Venous thrombosis (eye)",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Post rheumatic fever, Aortic valve regurgitation (grade1-2), Mitral regurgitation (grade 2), poor LV function",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Ventricular fibrillation, Coronary artery disease, Arterial Hypertension, Mitral regurgitation (grade 2), Aortic valve regurgitation (grade 1)",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"COLD,Hyperlipoproteinemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"WPW, paroxysmal atrial fibrillation",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial Hypertension, Peripheral atherosclerosis, Hyperlipoproteinemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"infero-posterior (1), inferior (2)",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, Recurrent pulmonary oedema, Diabetes mellitus, Hyperlipoproteinemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Unstable angina,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Bundle branch block, Asthma bronchiale",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Tinnitus,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Bundle branch block, Coxarthrosis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Epipharyngeal cancer, Cholesteatoma",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Mesangio-proliferative Glomerulonephritis, Post Renal Tx, Arterial hypertension",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Periperal atherosclerosis,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Coronary artery disease, Post PTCA and Stent (RIVA), Arterial hypertension, Diabetes mellitus, Calcified aortic valve (mild stenosis), Hyperlipoproteinemia",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Postop. Rectum adenoma,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Coronary artery disease, Postop. ACVB (3x), Dilated cardiomyopathy, Bundle branch block",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Renal insufficiency, Arterial hypertension, Rheumatoid arthritis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Coronary artery disease (PTCA+Stent),clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial fibrillation, Coronary artery disease (ACVB 2x), Postop. Nephrectomy",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Arterial hypertension, minimal aortic regurgitation",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Hypertrophic (obstructive) cardiomyopathy, Asthma bronchiale",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"AV-reentry tachycardia, Prosthetic aortic valve replacement (post Endocarditis) actual gradient=64mmHg",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Dilated cardiomyopathy, Chronic glomerulonephritis, Arterial hypertension, Suspected Lupus",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Prosthetic aortic valve, Arterial hypertension, Mitral regurgitation (grade 2)",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Coronary artery disease, Diabetes mellitus, Arterial hypertension",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Bundle branch block, Dilated cardiomyopathy",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Dilated cardiomyopathy, Recurrent ventricular tachycardias",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial fibrillation, Dilated cardiomyopathy, Chronic myocarditis",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,WPW-syndrome,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Atrial fibrillation, Ventricular tachycardias",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,Atrial fibrillation,clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb,training_auxiliary,TEXT,"Dilated Cardiomyopathy, Recurrent ventricular tachycardias",clinical free text,1,0.18214936247723132,1,0.3448275862068966
+ptb-xl,training_auxiliary,SR,sinus rhythm,SCP-ECG,16748,76.82921234919033,15035,79.68095818538343
+ptb-xl,training_auxiliary,NORM,normal ECG,SCP-ECG,9514,43.644203862562506,8896,47.14611267157772
+ptb-xl,training_auxiliary,ABQRS,abnormal QRS,SCP-ECG,3327,15.26216798935731,2729,14.462875616089883
+ptb-xl,training_auxiliary,IMI,inferior myocardial infarction,SCP-ECG,2676,12.275792467544383,2355,12.480788595050083
+ptb-xl,training_auxiliary,ASMI,anteroseptal myocardial infarction,SCP-ECG,2357,10.812422588192119,2033,10.774285865705655
+ptb-xl,training_auxiliary,LVH,left ventricular hypertrophy,SCP-ECG,2132,9.780265149777513,1904,10.09062483438444
+ptb-xl,training_auxiliary,NDT,non-diagnostic T abnormalities,SCP-ECG,1825,8.371943667140695,1724,9.13667920928507
+ptb-xl,training_auxiliary,LAFB,left anterior fascicular block,SCP-ECG,1623,7.445295655764026,1465,7.764057448725422
+ptb-xl,training_auxiliary,AFIB,atrial fibrillation,SCP-ECG,1514,6.945272718932061,1245,6.598123906937305
+ptb-xl,training_auxiliary,ISC_,non-specific ischemic,SCP-ECG,1272,5.835130051837241,1116,5.91446287561609
+ptb-xl,training_auxiliary,PVC,ventricular premature complex,SCP-ECG,1143,5.2433597871462,1057,5.6017806985001855
+ptb-xl,training_auxiliary,IRBBB,incomplete right bundle branch block,SCP-ECG,1118,5.128675627322354,1049,5.5593831151624356
+ptb-xl,training_auxiliary,STD_,non-specific ST depression,SCP-ECG,1009,4.628652690490389,972,5.151306375536595
+ptb-xl,training_auxiliary,VCLVH,voltage criteria (QRS) for left ventricular hypertrophy,SCP-ECG,875,4.013945593834579,836,4.430547458794849
+ptb-xl,training_auxiliary,STACH,sinus tachycardia,SCP-ECG,826,3.789164640579843,782,4.144363771265038
+ptb-xl,training_auxiliary,1AVB,first degree AV block,SCP-ECG,793,3.6377815496123675,693,3.672690656632572
+ptb-xl,training_auxiliary,IVCD,non-specific intraventricular conduction disturbance (block),SCP-ECG,787,3.6102573512546448,749,3.96947373999682
+ptb-xl,training_auxiliary,SARRH,sinus arrhythmia,SCP-ECG,772,3.5414468553603378,757,4.01187132333457
+ptb-xl,training_auxiliary,NST_,non-specific ST changes,SCP-ECG,767,3.5185100233955686,726,3.8475806879007894
+ptb-xl,training_auxiliary,ISCAL,ischemic in anterolateral leads,SCP-ECG,659,3.023074452956558,610,3.232815729503418
+ptb-xl,training_auxiliary,SBRAD,sinus bradycardia,SCP-ECG,637,2.922152392311574,616,3.2646139170067308
+ptb-xl,training_auxiliary,QWAVE,Q waves present,SCP-ECG,548,2.5138767833386853,532,2.819439291960358
+ptb-xl,training_auxiliary,CRBBB,complete right bundle branch block,SCP-ECG,541,2.481765218588009,464,2.4590598335894853
+ptb-xl,training_auxiliary,CLBBB,complete left bundle branch block,SCP-ECG,536,2.4588283866232397,430,2.278870104404049
+ptb-xl,training_auxiliary,ILMI,inferolateral myocardial infarction,SCP-ECG,478,2.192761135831919,416,2.204674333562987
+ptb-xl,training_auxiliary,LOWT,low amplitude T-waves,SCP-ECG,438,2.0092664801137667,430,2.278870104404049
+ptb-xl,training_auxiliary,LAO/LAE,left atrial overload/enlargement,SCP-ECG,426,1.954218083398321,407,2.1569770523080183
+ptb-xl,training_auxiliary,NT_,non-specific T-wave changes,SCP-ECG,423,1.9404559842194595,415,2.199374635645768
+ptb-xl,training_auxiliary,PAC,atrial premature complex,SCP-ECG,398,1.8257718243956145,384,2.035084000211988
+ptb-xl,training_auxiliary,AMI,anterior myocardial infarction,SCP-ECG,353,1.6193403367126933,348,1.844294875192114
+ptb-xl,training_auxiliary,LPR,prolonged PR interval,SCP-ECG,340,1.5597045736042938,323,1.711802427261646
+ptb-xl,training_auxiliary,PACE,normal functioning artificial pacemaker,SCP-ECG,294,1.3486857195284188,237,1.2560284063808362
+ptb-xl,training_auxiliary,INVT,inverted T-waves,SCP-ECG,294,1.3486857195284188,288,1.5263130001589909
+ptb-xl,training_auxiliary,ALMI,anterolateral myocardial infarction,SCP-ECG,288,1.321161521170696,243,1.2878265938841487
+ptb-xl,training_auxiliary,ISCIN,ischemic in inferior leads,SCP-ECG,218,1.0000458736639295,203,1.0758386771953998
+ptb-xl,training_auxiliary,INJAS,subendocardial injury in anteroseptal leads,SCP-ECG,214,0.9816964080921143,196,1.0387407917748688
+ptb-xl,training_auxiliary,LMI,lateral myocardial infarction,SCP-ECG,201,0.9220606449837149,185,0.9804441146854629
+ptb-xl,training_auxiliary,LVOLT,low QRS voltages in the frontal and horizontal leads,SCP-ECG,182,0.8349006835175925,180,0.9539456250993693
+ptb-xl,training_auxiliary,DIG,digitalis-effect,SCP-ECG,181,0.8303133171246387,171,0.9062483438444009
+ptb-xl,training_auxiliary,ISCIL,ischemic in inferolateral leads,SCP-ECG,179,0.8211385843387311,165,0.8744501563410886
+ptb-xl,training_auxiliary,LPFB,left posterior fascicular block,SCP-ECG,177,0.8119638515528236,157,0.8320525730033388
+ptb-xl,training_auxiliary,ISCAS,ischemic in anteroseptal leads,SCP-ECG,169,0.775264920409193,160,0.847951666754995
+ptb-xl,training_auxiliary,SVARR,supraventricular arrhythmia,SCP-ECG,157,0.7202165236937474,148,0.7843552917483704
+ptb-xl,training_auxiliary,INJAL,subendocardial injury in anterolateral leads,SCP-ECG,145,0.6651681269783017,136,0.7207589167417457
+ptb-xl,training_auxiliary,ISCLA,ischemic in lateral leads,SCP-ECG,140,0.6422312950135327,138,0.7313583125761831
+ptb-xl,training_auxiliary,RVH,right ventricular hypertrophy,SCP-ECG,126,0.5780081655121795,120,0.6359637500662462
+ptb-xl,training_auxiliary,LNGQT,long QT-interval,SCP-ECG,117,0.5367218679755952,108,0.5723673750596217
+ptb-xl,training_auxiliary,ANEUR,ST-T changes compatible with ventricular aneurysm,SCP-ECG,104,0.47708610486719577,96,0.508771000052997
+ptb-xl,training_auxiliary,RAO/RAE,right atrial overload/enlargement,SCP-ECG,99,0.45414927290242674,90,0.47697281254968465
+ptb-xl,training_auxiliary,EL,electrolytic disturbance or drug (former EDIS),SCP-ECG,96,0.4403871737235653,94,0.49817160421855955
+ptb-xl,training_auxiliary,BIGU,"bigeminal pattern (unknown origin, SV or Ventricular)",SCP-ECG,82,0.376164044222212,79,0.41867613546027876
+ptb-xl,training_auxiliary,WPW,Wolf-Parkinson-White syndrome,SCP-ECG,79,0.3624019450433506,62,0.32858127086756056
+ptb-xl,training_auxiliary,ILBBB,incomplete left bundle branch block,SCP-ECG,77,0.353227212257443,74,0.3921776458741852
+ptb-xl,training_auxiliary,AFLT,atrial flutter,SCP-ECG,73,0.3348777466856278,56,0.29678308336424825
+ptb-xl,training_auxiliary,HVOLT,high QRS voltage,SCP-ECG,62,0.2844167163631359,62,0.32858127086756056
+ptb-xl,training_auxiliary,IPLMI,inferoposterolateral myocardial infarction,SCP-ECG,51,0.23395568604064407,50,0.26498489586093593
+ptb-xl,training_auxiliary,ISCAN,ischemic in anterior leads,SCP-ECG,44,0.20184412128996743,42,0.22258731252318617
+ptb-xl,training_auxiliary,TAB_,T-wave abnormality,SCP-ECG,35,0.16055782375338318,34,0.18018972918543644
+ptb-xl,training_auxiliary,IPMI,inferoposterior myocardial infarction,SCP-ECG,33,0.15138309096747557,28,0.14839154168212412
+ptb-xl,training_auxiliary,SEHYP,septal hypertrophy,SCP-ECG,29,0.13303362539566035,29,0.15369123959934283
+ptb-xl,training_auxiliary,STE_,non-specific ST elevation,SCP-ECG,28,0.12844625900270654,27,0.1430918437649054
+ptb-xl,training_auxiliary,SVTAC,supraventricular tachycardia,SCP-ECG,27,0.12385889260975275,27,0.1430918437649054
+ptb-xl,training_auxiliary,PSVT,paroxysmal supraventricular tachycardia,SCP-ECG,24,0.11009679343089132,24,0.12719275001324926
+ptb-xl,training_auxiliary,TRIGU,"trigeminal pattern (unknown origin, SV or Ventricular)",SCP-ECG,20,0.0917473278590761,20,0.10599395834437438
+ptb-xl,training_auxiliary,INJIN,subendocardial injury in inferior leads,SCP-ECG,18,0.0825725950731685,17,0.09009486459271822
+ptb-xl,training_auxiliary,INJLA,subendocardial injury in lateral leads,SCP-ECG,17,0.0779852286802147,17,0.09009486459271822
+ptb-xl,training_auxiliary,PMI,posterior myocardial infarction,SCP-ECG,17,0.0779852286802147,17,0.09009486459271822
+ptb-xl,training_auxiliary,3AVB,third degree AV block,SCP-ECG,16,0.07339786228726089,15,0.07949546875828077
+ptb-xl,training_auxiliary,INJIL,subendocardial injury in inferolateral leads,SCP-ECG,15,0.06881049589430707,14,0.07419577084106206
+ptb-xl,training_auxiliary,2AVB,second degree AV block,SCP-ECG,14,0.06422312950135327,11,0.058296677089405904
+ptb-xl,training_auxiliary,PRC(S),premature complex(es),SCP-ECG,10,0.04587366392953805,10,0.05299697917218719
+incart,training_auxiliary,TEXT,"Coronary artery disease, arterial hypertension, left ventricular hypertrophy",clinical diagnosis text,11,14.666666666666666,4,12.5
+incart,training_auxiliary,TEXT,Earlier MI,clinical diagnosis text,9,12.0,4,12.5
+incart,training_auxiliary,TEXT,Transient ischemic attack,clinical diagnosis text,7,9.333333333333334,4,12.5
+incart,training_auxiliary,TEXT,"Coronary artery disease, arterial hypertension",clinical diagnosis text,6,8.0,3,9.375
+incart,training_auxiliary,TEXT,Acute MI,clinical diagnosis text,6,8.0,2,6.25
+incart,training_auxiliary,TEXT,Sinus node dysfunction,clinical diagnosis text,2,2.6666666666666665,1,3.125
+chapman_ningbo,training_auxiliary,426177001,Sinus Bradycardia,SNOMED-CT,16559,36.674713738344664,16559,36.674713738344664
+chapman_ningbo,training_auxiliary,426783006,Sinus Rhythm,SNOMED-CT,8125,17.9951717569932,8125,17.9951717569932
+chapman_ningbo,training_auxiliary,164890007,Atrial Flutter,SNOMED-CT,8060,17.851210382937253,8060,17.851210382937253
+chapman_ningbo,training_auxiliary,427084000,Sinus Tachycardia,SNOMED-CT,7254,16.06608934464353,7254,16.06608934464353
+chapman_ningbo,training_auxiliary,164934002,T wave Change,SNOMED-CT,7043,15.59876857655423,7043,15.59876857655423
+chapman_ningbo,training_auxiliary,55827005,55827005,SNOMED-CT,5401,11.962082788864034,5401,11.962082788864034
+chapman_ningbo,training_auxiliary,55930002,s t changes,SNOMED-CT,4232,9.372992846227104,4232,9.372992846227104
+chapman_ningbo,training_auxiliary,59931005,T wave opposite,SNOMED-CT,2877,6.3719518947531615,2877,6.3719518947531615
+chapman_ningbo,training_auxiliary,427393009,Sinus Irregularity,SNOMED-CT,2550,5.647715443733251,2550,5.647715443733251
+chapman_ningbo,training_auxiliary,164889003,Atrial Fibrillation,SNOMED-CT,1780,3.942326858762818,1780,3.942326858762818
+chapman_ningbo,training_auxiliary,429622005,ST drop down,SNOMED-CT,1668,3.6942703373125734,1668,3.6942703373125734
+chapman_ningbo,training_auxiliary,39732003,Axis left shift,SNOMED-CT,1545,3.4218511217913226,1545,3.4218511217913226
+chapman_ningbo,training_auxiliary,284470004,atrial premature beats,SNOMED-CT,1312,2.9058049655600096,1312,2.9058049655600096
+chapman_ningbo,training_auxiliary,10370003,pacing rhythm,SNOMED-CT,1182,2.6178822174481184,1182,2.6178822174481184
+chapman_ningbo,training_auxiliary,428750005,ST-T Change,SNOMED-CT,1158,2.5647272485659234,1158,2.5647272485659234
+chapman_ningbo,training_auxiliary,270492004,1 degree atrioventricular block,SNOMED-CT,1140,2.5248610219042766,1140,2.5248610219042766
+chapman_ningbo,training_auxiliary,713427006,complete right bundle branch block,SNOMED-CT,1096,2.427410245620252,1096,2.427410245620252
+chapman_ningbo,training_auxiliary,427172004,premature ventricular contractions,SNOMED-CT,1091,2.4163362937697945,1091,2.4163362937697945
+chapman_ningbo,training_auxiliary,164917005,abnormal Q wave,SNOMED-CT,1063,2.3543221634072333,1063,2.3543221634072333
+chapman_ningbo,training_auxiliary,251146004,lower voltage QRS in all lead,SNOMED-CT,1043,2.310026356005404,1043,2.310026356005404
+chapman_ningbo,training_auxiliary,47665007,Axis right shift,SNOMED-CT,853,1.8892161856880245,853,1.8892161856880245
+chapman_ningbo,training_auxiliary,164930006,ST extension,SNOMED-CT,801,1.7740470864432683,801,1.7740470864432683
+chapman_ningbo,training_auxiliary,698252002,Intraventricular block,SNOMED-CT,771,1.707603375340524,771,1.707603375340524
+chapman_ningbo,training_auxiliary,426761007,Supraventricular Tachycardia,SNOMED-CT,724,1.603508227946225,724,1.603508227946225
+chapman_ningbo,training_auxiliary,61721007,61721007,SNOMED-CT,653,1.4462581116697304,653,1.4462581116697304
+chapman_ningbo,training_auxiliary,59118001,right bundle branch block,SNOMED-CT,649,1.4373989501893645,649,1.4373989501893645
+chapman_ningbo,training_auxiliary,164873001,left ventricle hypertrophy,SNOMED-CT,647,1.4329693694491816,647,1.4329693694491816
+chapman_ningbo,training_auxiliary,365413008,365413008,SNOMED-CT,638,1.4130362561183585,638,1.4130362561183585
+chapman_ningbo,training_auxiliary,111975006,QT interval extension,SNOMED-CT,394,0.8726274058160395,394,0.8726274058160395
+chapman_ningbo,training_auxiliary,6374002,bundle branch block,SNOMED-CT,385,0.8526942924852162,385,0.8526942924852162
+chapman_ningbo,training_auxiliary,445118002,left anterior fascicular block,SNOMED-CT,380,0.8416203406347589,380,0.8416203406347589
+chapman_ningbo,training_auxiliary,428417006,Early repolarization of the ventricles,SNOMED-CT,366,0.8106132754534783,366,0.8106132754534783
+chapman_ningbo,training_auxiliary,713422000,Atrial Tachycardia,SNOMED-CT,297,0.6577927399171668,297,0.6577927399171668
+chapman_ningbo,training_auxiliary,17338001,ventricular premature beat,SNOMED-CT,294,0.6511483688068924,294,0.6511483688068924
+chapman_ningbo,training_auxiliary,713426002,incomplete right bundle branch block,SNOMED-CT,246,0.5448384310425018,246,0.5448384310425018
+chapman_ningbo,training_auxiliary,233917008,atrioventricular block,SNOMED-CT,244,0.5404088503023189,244,0.5404088503023189
+chapman_ningbo,training_auxiliary,164909002,left front bundle branch block,SNOMED-CT,240,0.531549688821953,240,0.531549688821953
+chapman_ningbo,training_auxiliary,251223006,251223006,SNOMED-CT,215,0.4761799295696662,215,0.4761799295696662
+chapman_ningbo,training_auxiliary,106068003,106068003,SNOMED-CT,215,0.4761799295696662,215,0.4761799295696662
+chapman_ningbo,training_auxiliary,733534002,733534002,SNOMED-CT,213,0.4717503488294833,213,0.4717503488294833
+chapman_ningbo,training_auxiliary,164931005,ST tilt up,SNOMED-CT,176,0.3898031051360989,176,0.3898031051360989
+chapman_ningbo,training_auxiliary,251199005,countercolockwise rotation,SNOMED-CT,162,0.3587960399548183,162,0.3587960399548183
+chapman_ningbo,training_auxiliary,164912004,P wave Change,SNOMED-CT,142,0.31450023255298887,142,0.31450023255298887
+chapman_ningbo,training_auxiliary,29320008,atrioventricular junctional rhythm,SNOMED-CT,139,0.30785586144271443,139,0.30785586144271443
+chapman_ningbo,training_auxiliary,164937009,U wave,SNOMED-CT,136,0.30121149033244005,136,0.30121149033244005
+chapman_ningbo,training_auxiliary,164865005,Myocardial infraction in the side wall,SNOMED-CT,123,0.2724192155212509,123,0.2724192155212509
+chapman_ningbo,training_auxiliary,13640000,ventricular fusion wave,SNOMED-CT,116,0.2569156829306106,116,0.2569156829306106
+chapman_ningbo,training_auxiliary,89792004,right ventricle hypertrophy,SNOMED-CT,110,0.2436269407100618,110,0.2436269407100618
+chapman_ningbo,training_auxiliary,425856008,paroxysmal ventricular tachycardia,SNOMED-CT,109,0.24141215033997032,109,0.24141215033997032
+chapman_ningbo,training_auxiliary,251205003,251205003,SNOMED-CT,106,0.2347677792296959,106,0.2347677792296959
+chapman_ningbo,training_auxiliary,81898007,ventricular escape rhythm,SNOMED-CT,96,0.2126198755287812,96,0.2126198755287812
+chapman_ningbo,training_auxiliary,251198002,colockwise rotation,SNOMED-CT,76,0.16832406812695178,76,0.16832406812695178
+chapman_ningbo,training_auxiliary,27885002,3 degree atrioventricular block,SNOMED-CT,76,0.16832406812695178,76,0.16832406812695178
+chapman_ningbo,training_auxiliary,426995002,junctional escape beat,SNOMED-CT,75,0.16610927775686032,75,0.16610927775686032
+chapman_ningbo,training_auxiliary,74390002,WPW,SNOMED-CT,72,0.1594649066465859,72,0.1594649066465859
+chapman_ningbo,training_auxiliary,195042002,2 degree atrioventricular block,SNOMED-CT,66,0.14617616442603706,66,0.14617616442603706
+chapman_ningbo,training_auxiliary,251170000,blocked premature atrial contraction,SNOMED-CT,62,0.1373170029456712,62,0.1373170029456712
+chapman_ningbo,training_auxiliary,50799005,50799005,SNOMED-CT,59,0.1306726318353968,59,0.1306726318353968
+chapman_ningbo,training_auxiliary,164896001,ventricular fibrillation,SNOMED-CT,59,0.1306726318353968,59,0.1306726318353968
+chapman_ningbo,training_auxiliary,54329005,anterior myocardial infarction,SNOMED-CT,57,0.12624305109521383,57,0.12624305109521383
+chapman_ningbo,training_auxiliary,75532003,ventricular escape beat,SNOMED-CT,56,0.12402826072512237,56,0.12402826072512237
+chapman_ningbo,training_auxiliary,164947007,PR interval extension,SNOMED-CT,52,0.11516909924475649,52,0.11516909924475649
+chapman_ningbo,training_auxiliary,57054005,acute myocardial infarction,SNOMED-CT,49,0.10852472813448207,49,0.10852472813448207
+chapman_ningbo,training_auxiliary,446358003,right atrial hypertrophy,SNOMED-CT,36,0.07973245332329296,36,0.07973245332329296
+chapman_ningbo,training_auxiliary,67751000119106,67751000119106,SNOMED-CT,36,0.07973245332329296,36,0.07973245332329296
+chapman_ningbo,training_auxiliary,5609005,5609005,SNOMED-CT,33,0.07308808221301853,33,0.07308808221301853
+chapman_ningbo,training_auxiliary,54016002,2 degree atrioventricular block(Type one),SNOMED-CT,31,0.0686585014728356,31,0.0686585014728356
+chapman_ningbo,training_auxiliary,233897008,Atrioventricular Reentrant Tachycardia,SNOMED-CT,26,0.057584549622378245,26,0.057584549622378245
+chapman_ningbo,training_auxiliary,426648003,junctional tachycardia,SNOMED-CT,24,0.0531549688821953,24,0.0531549688821953
+chapman_ningbo,training_auxiliary,49578007,shortened pr interval,SNOMED-CT,23,0.05094017851210383,23,0.05094017851210383
+chapman_ningbo,training_auxiliary,251187003,251187003,SNOMED-CT,17,0.037651436291555006,17,0.037651436291555006
+chapman_ningbo,training_auxiliary,251166008,251166008,SNOMED-CT,16,0.03543664592146353,16,0.03543664592146353
+chapman_ningbo,training_auxiliary,233892002,233892002,SNOMED-CT,16,0.03543664592146353,16,0.03543664592146353
+chapman_ningbo,training_auxiliary,61277005,61277005,SNOMED-CT,14,0.03100706518128059,14,0.03100706518128059
+chapman_ningbo,training_auxiliary,195060002,ventricular preexcitation,SNOMED-CT,12,0.02657748444109765,12,0.02657748444109765
+chapman_ningbo,training_auxiliary,426664006,accelerated junctional rhythm,SNOMED-CT,12,0.02657748444109765,12,0.02657748444109765
+chapman_ningbo,training_auxiliary,251164006,junctional premature beat,SNOMED-CT,11,0.02436269407100618,11,0.02436269407100618
+chapman_ningbo,training_auxiliary,63593006,supraventricular premature beats,SNOMED-CT,9,0.01993311333082324,9,0.01993311333082324
+chapman_ningbo,training_auxiliary,251180001,ventricular escape trigeminy,SNOMED-CT,8,0.017718322960731767,8,0.017718322960731767
+chapman_ningbo,training_auxiliary,446813000,left atrial hypertrophy,SNOMED-CT,8,0.017718322960731767,8,0.017718322960731767
+chapman_ningbo,training_auxiliary,17366009,17366009,SNOMED-CT,7,0.015503532590640296,7,0.015503532590640296
+chapman_ningbo,training_auxiliary,426627000,bradycardia,SNOMED-CT,7,0.015503532590640296,7,0.015503532590640296
+chapman_ningbo,training_auxiliary,111288001,ventricular flutter,SNOMED-CT,7,0.015503532590640296,7,0.015503532590640296
+chapman_ningbo,training_auxiliary,426183003,426183003,SNOMED-CT,7,0.015503532590640296,7,0.015503532590640296
+chapman_ningbo,training_auxiliary,251120003,incomplete left bundle branch block,SNOMED-CT,6,0.013288742220548825,6,0.013288742220548825
+chapman_ningbo,training_auxiliary,65778007,sinoatrial block,SNOMED-CT,5,0.011073951850457354,5,0.011073951850457354
+chapman_ningbo,training_auxiliary,445211001,left posterior fascicular block,SNOMED-CT,5,0.011073951850457354,5,0.011073951850457354
+chapman_ningbo,training_auxiliary,418818005,418818005,SNOMED-CT,5,0.011073951850457354,5,0.011073951850457354
+chapman_ningbo,training_auxiliary,251173003,atrial bigeminy,SNOMED-CT,3,0.0066443711102744125,3,0.0066443711102744125
+chapman_ningbo,training_auxiliary,164942001,fQRS Wave,SNOMED-CT,3,0.0066443711102744125,3,0.0066443711102744125
+chapman_ningbo,training_auxiliary,11157007,ventricular bigeminy,SNOMED-CT,3,0.0066443711102744125,3,0.0066443711102744125
+chapman_ningbo,training_auxiliary,195101003,Sinus Atrium to Atrial Wandering Rhythm,SNOMED-CT,2,0.004429580740182942,2,0.004429580740182942
+chapman_ningbo,training_auxiliary,77867006,decreased qt interval,SNOMED-CT,2,0.004429580740182942,2,0.004429580740182942
+chapman_ningbo,training_auxiliary,67741000119109,left atrial enlargement,SNOMED-CT,1,0.002214790370091471,1,0.002214790370091471
+ludb,external_validation,Sinus rhythm,Sinus rhythm,human-readable category,143,71.5,143,71.5
+ludb,external_validation,Left ventricular hypertrophy,Left ventricular hypertrophy,human-readable category,108,54.0,108,54.0
+ludb,external_validation,Left atrial hypertrophy,Left atrial hypertrophy,human-readable category,102,51.0,102,51.0
+ludb,external_validation,Electric axis of the heart: normal,Electric axis of the heart: normal,human-readable category,75,37.5,75,37.5
+ludb,external_validation,Electric axis of the heart: left axis deviation,Electric axis of the heart: left axis deviation,human-readable category,66,33.0,66,33.0
+ludb,external_validation,Incomplete right bundle branch block,Incomplete right bundle branch block,human-readable category,29,14.5,29,14.5
+ludb,external_validation,Electric axis of the heart: vertical,Electric axis of the heart: vertical,human-readable category,26,13.0,26,13.0
+ludb,external_validation,Sinus bradycardia,Sinus bradycardia,human-readable category,25,12.5,25,12.5
+ludb,external_validation,Electric axis of the heart: horizontal,Electric axis of the heart: horizontal,human-readable category,20,10.0,20,10.0
+ludb,external_validation,Non-specific repolarization abnormalities: inferior wall,Non-specific repolarization abnormalities: inferior wall,human-readable category,19,9.5,19,9.5
+ludb,external_validation,Non-specific repolarization abnormalities: anterior wall,Non-specific repolarization abnormalities: anterior wall,human-readable category,18,9.0,18,9.0
+ludb,external_validation,Right atrial overload,Right atrial overload,human-readable category,17,8.5,17,8.5
+ludb,external_validation,Undefined ischemia/scar/supp.nstemi: lateral wall,Undefined ischemia/scar/supp.nstemi: lateral wall,human-readable category,16,8.0,16,8.0
+ludb,external_validation,Left anterior hemiblock,Left anterior hemiblock,human-readable category,16,8.0,16,8.0
+ludb,external_validation,Atrial fibrillation,Atrial fibrillation,human-readable category,15,7.5,15,7.5
+ludb,external_validation,Non-specific repolarization abnormalities: septal,Non-specific repolarization abnormalities: septal,human-readable category,15,7.5,15,7.5
+ludb,external_validation,Non-specific repolarization abnormalities: lateral wall,Non-specific repolarization abnormalities: lateral wall,human-readable category,13,6.5,13,6.5
+ludb,external_validation,Undefined ischemia/scar/supp.nstemi: anterior wall,Undefined ischemia/scar/supp.nstemi: anterior wall,human-readable category,12,6.0,12,6.0
+ludb,external_validation,Left ventricular overload,Left ventricular overload,human-readable category,11,5.5,11,5.5
+ludb,external_validation,Undefined ischemia/scar/supp.nstemi: apical,Undefined ischemia/scar/supp.nstemi: apical,human-readable category,11,5.5,11,5.5
+ludb,external_validation,Non-specific repolarization abnormalities: apical,Non-specific repolarization abnormalities: apical,human-readable category,11,5.5,11,5.5
+ludb,external_validation,Left atrial overload,Left atrial overload,human-readable category,11,5.5,11,5.5
+ludb,external_validation,Ischemia: inferior wall,Ischemia: inferior wall,human-readable category,10,5.0,10,5.0
+ludb,external_validation,I degree av block,I degree av block,human-readable category,10,5.0,10,5.0
+ludb,external_validation,Non-specific repolarization abnormalities: posterior wall,Non-specific repolarization abnormalities: posterior wall,human-readable category,9,4.5,9,4.5
+ludb,external_validation,"Pacemaker presence, undefined","Pacemaker presence, undefined",human-readable category,9,4.5,9,4.5
+ludb,external_validation,Scar formation: septal,Scar formation: septal,human-readable category,9,4.5,9,4.5
+ludb,external_validation,Early repolarization syndrome,Early repolarization syndrome,human-readable category,9,4.5,9,4.5
+ludb,external_validation,Ischemia: lateral wall,Ischemia: lateral wall,human-readable category,8,4.0,8,4.0
+ludb,external_validation,Stemi: anterior wall,Stemi: anterior wall,human-readable category,8,4.0,8,4.0
+ludb,external_validation,Stemi: septal,Stemi: septal,human-readable category,8,4.0,8,4.0
+ludb,external_validation,Sinus arrhythmia,Sinus arrhythmia,human-readable category,8,4.0,8,4.0
+ludb,external_validation,Scar formation: anterior wall,Scar formation: anterior wall,human-readable category,8,4.0,8,4.0
+ludb,external_validation,Stemi: lateral wall,Stemi: lateral wall,human-readable category,7,3.5,7,3.5
+ludb,external_validation,Ischemia: apical,Ischemia: apical,human-readable category,6,3.0,6,3.0
+ludb,external_validation,Unipolar ventricular pacing,Unipolar ventricular pacing,human-readable category,6,3.0,6,3.0
+ludb,external_validation,Incomplete left bundle branch block,Incomplete left bundle branch block,human-readable category,6,3.0,6,3.0
+ludb,external_validation,"Ventricular extrasystole, type: single pvc","Ventricular extrasystole, type: single pvc",human-readable category,6,3.0,6,3.0
+ludb,external_validation,Scar formation: posterior wall,Scar formation: posterior wall,human-readable category,6,3.0,6,3.0
+ludb,external_validation,Ischemia: anterior wall,Ischemia: anterior wall,human-readable category,5,2.5,5,2.5
+ludb,external_validation,Stemi: apical,Stemi: apical,human-readable category,5,2.5,5,2.5
+ludb,external_validation,Undefined ischemia/scar/supp.nstemi: septal,Undefined ischemia/scar/supp.nstemi: septal,human-readable category,5,2.5,5,2.5
+ludb,external_validation,Scar formation: apical,Scar formation: apical,human-readable category,5,2.5,5,2.5
+ludb,external_validation,Iii degree av-block,Iii degree av-block,human-readable category,5,2.5,5,2.5
+ludb,external_validation,Ischemia: septal,Ischemia: septal,human-readable category,4,2.0,4,2.0
+ludb,external_validation,"Atrial extrasystole, type: single pac","Atrial extrasystole, type: single pac",human-readable category,4,2.0,4,2.0
+ludb,external_validation,Complete right bundle branch block,Complete right bundle branch block,human-readable category,4,2.0,4,2.0
+ludb,external_validation,Complete left bundle branch block,Complete left bundle branch block,human-readable category,4,2.0,4,2.0
+ludb,external_validation,Undefined ischemia/scar/supp.nstemi: posterior wall,Undefined ischemia/scar/supp.nstemi: posterior wall,human-readable category,4,2.0,4,2.0
+ludb,external_validation,Non-specific intravintricular conduction delay,Non-specific intravintricular conduction delay,human-readable category,4,2.0,4,2.0
+ludb,external_validation,Sinus tachycardia,Sinus tachycardia,human-readable category,4,2.0,4,2.0
+ludb,external_validation,Scar formation: inferior wall,Scar formation: inferior wall,human-readable category,3,1.5,3,1.5
+ludb,external_validation,Undefined ischemia/scar/supp.nstemi: inferior wall,Undefined ischemia/scar/supp.nstemi: inferior wall,human-readable category,3,1.5,3,1.5
+ludb,external_validation,Atrial extrasystole: sa-nodal extrasystole,Atrial extrasystole: sa-nodal extrasystole,human-readable category,3,1.5,3,1.5
+ludb,external_validation,Right ventricular hypertrophy,Right ventricular hypertrophy,human-readable category,3,1.5,3,1.5
+ludb,external_validation,Scar formation: lateral wall,Scar formation: lateral wall,human-readable category,3,1.5,3,1.5
+ludb,external_validation,"Atrial flutter, typical","Atrial flutter, typical",human-readable category,3,1.5,3,1.5
+ludb,external_validation,"Ventricular extrasystole, localisation: rvot, anterior wall","Ventricular extrasystole, localisation: rvot, anterior wall",human-readable category,3,1.5,3,1.5
+ludb,external_validation,Electric axis of the heart: right axis deviation,Electric axis of the heart: right axis deviation,human-readable category,3,1.5,3,1.5
+ludb,external_validation,Wandering atrial pacemaker,Wandering atrial pacemaker,human-readable category,3,1.5,3,1.5
+ludb,external_validation,Atrial extrasystole: undefined,Atrial extrasystole: undefined,human-readable category,2,1.0,2,1.0
+ludb,external_validation,Ischemia: posterior wall,Ischemia: posterior wall,human-readable category,2,1.0,2,1.0
+ludb,external_validation,"Ventricular extrasystole, type: intercalary pvc","Ventricular extrasystole, type: intercalary pvc",human-readable category,2,1.0,2,1.0
+ludb,external_validation,Atrial extrasystole: left atrial,Atrial extrasystole: left atrial,human-readable category,2,1.0,2,1.0
+ludb,external_validation,P-synchrony,P-synchrony,human-readable category,2,1.0,2,1.0
+ludb,external_validation,"Ventricular extrasystole, localisation: lvot, lvs","Ventricular extrasystole, localisation: lvot, lvs",human-readable category,2,1.0,2,1.0
+ludb,external_validation,"Ventricular extrasystole, morphology: polymorphic","Ventricular extrasystole, morphology: polymorphic",human-readable category,2,1.0,2,1.0
+ludb,external_validation,"Ventricular extrasystole, type: couplet","Ventricular extrasystole, type: couplet",human-readable category,2,1.0,2,1.0
+ludb,external_validation,Bipolar ventricular pacing,Bipolar ventricular pacing,human-readable category,2,1.0,2,1.0
+ludb,external_validation,Irregular sinus rhythm,Irregular sinus rhythm,human-readable category,2,1.0,2,1.0
+ludb,external_validation,Unipolar atrial pacing,Unipolar atrial pacing,human-readable category,1,0.5,1,0.5
+ludb,external_validation,Stemi: inferior wall,Stemi: inferior wall,human-readable category,1,0.5,1,0.5
+ludb,external_validation,Atrial extrasystole: low atrial,Atrial extrasystole: low atrial,human-readable category,1,0.5,1,0.5
+ludb,external_validation,Biventricular pacing,Biventricular pacing,human-readable category,1,0.5,1,0.5
+ludb,external_validation,"Ventricular extrasystole, localisation: ivs, middle part","Ventricular extrasystole, localisation: ivs, middle part",human-readable category,1,0.5,1,0.5
+ludb,external_validation,"Ventricular extrasystole, localisation: rvot, antero-septal part","Ventricular extrasystole, localisation: rvot, antero-septal part",human-readable category,1,0.5,1,0.5
+ludb,external_validation,"Atrial extrasystole, type: quadrigemini","Atrial extrasystole, type: quadrigemini",human-readable category,1,0.5,1,0.5
+ludb,external_validation,Aberrant conduction,Aberrant conduction,human-readable category,1,0.5,1,0.5
+ludb,external_validation,Right atrial hypertrophy,Right atrial hypertrophy,human-readable category,1,0.5,1,0.5
+ludb,external_validation,"Ventricular extrasystole, localisation: lv, undefined","Ventricular extrasystole, localisation: lv, undefined",human-readable category,1,0.5,1,0.5
+ludb,external_validation,"Atrial extrasystole, type: allorhythmic pattern","Atrial extrasystole, type: allorhythmic pattern",human-readable category,1,0.5,1,0.5
+ludb,external_validation,"Atrial extrasystole, type: bigemini","Atrial extrasystole, type: bigemini",human-readable category,1,0.5,1,0.5
+ludb,external_validation,"Sinoatrial blockade, undefined","Sinoatrial blockade, undefined",human-readable category,1,0.5,1,0.5
+brugada_huca,external_validation,brugada,brugada,Brugada category,162,44.62809917355372,162,44.62809917355372
+brugada_huca,external_validation,any_basal_pattern,any_basal_pattern,Brugada category,46,12.672176308539944,46,12.672176308539944
+brugada_huca,external_validation,basal_pattern_1,basal_pattern_1,Brugada category,27,7.43801652892562,27,7.43801652892562
+brugada_huca,external_validation,sudden_death,sudden_death,Brugada category,11,3.0303030303030303,11,3.0303030303030303
+brugada_huca,external_validation,basal_pattern_2,basal_pattern_2,Brugada category,7,1.9283746556473829,7,1.9283746556473829

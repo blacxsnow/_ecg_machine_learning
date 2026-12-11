@@ -1,0 +1,4 @@
+dataset,records,leads,fs_hz,duration_s,labels,pipeline_fit,challenge_mapping,recommended_role
+LUDB,200,12,500,10,Human cardiologist diagnostic categories and manual delineation,Direct 500 Hz/10 s fit; 12-lead,Partial manual mapping; many diagnoses outside the 27 scored classes,External validation or secondary fine-tuning
+Brugada-HUCA,363,12,100,12,"Brugada syndrome, basal pattern, sudden death",Requires resampling 100→500 Hz; 12 s crop/pad,No 27-class mapping,Specialized Brugada validation only
+Chapman-Shaoxing/Ningbo,45151,12,500,10,"Physician-labeled rhythm/conditions, SNOMED-CT mapping",Direct 500 Hz/10 s fit; 12-lead,Partial SNOMED mapping; many labels outside 27 classes,Large external training/validation candidate

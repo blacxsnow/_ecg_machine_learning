@@ -1,0 +1,13 @@
+file,dataset,shape,dtype,chunks,compression
+exams_part_1.hdf5,exam_id,"(48264,)",int32,None,None
+exams_part_1.hdf5,hashes,"(48264,)",object,None,None
+exams_part_1.hdf5,real_lengths,"(48264,)",int16,None,None
+exams_part_1.hdf5,tracings,"(48264, 4096, 8)",int16,None,None
+exams_part_2.hdf5,exam_id,"(48683,)",int32,None,None
+exams_part_2.hdf5,hashes,"(48683,)",object,None,None
+exams_part_2.hdf5,real_lengths,"(48683,)",int16,None,None
+exams_part_2.hdf5,tracings,"(48683, 4096, 8)",int16,None,None
+exams_part_3.hdf5,exam_id,"(1183,)",int32,None,None
+exams_part_3.hdf5,hashes,"(1183,)",object,None,None
+exams_part_3.hdf5,real_lengths,"(1183,)",int16,None,None
+exams_part_3.hdf5,tracings,"(1183, 4096, 8)",int16,None,None

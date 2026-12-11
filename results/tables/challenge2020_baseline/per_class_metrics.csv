@@ -1,0 +1,28 @@
+class_index,code,name,acronym,positives,negatives,auroc,auprc,sensitivity,specificity,precision,f1
+0,270492004,1st degree av block,IAVB,2,22,0.2727272727272727,0.08514492753623187,0.0,0.9545454545454546,0.0,0.0
+1,164889003,atrial fibrillation,AF,5,19,0.43157894736842106,0.23257575757575757,0.0,1.0,,0.0
+2,164890007,atrial flutter,AFL,0,24,,,,1.0,,
+3,426627000,bradycardia,Brady,2,22,0.29545454545454547,0.08596491228070174,0.0,0.9545454545454546,0.0,0.0
+4,713427006,complete right bundle branch block,CRBBB,0,24,,,,1.0,,
+5,713426002,incomplete right bundle branch block,IRBBB,0,24,,,,1.0,,
+6,445118002,left anterior fascicular block,LAnFB,0,24,,,,0.7083333333333334,0.0,0.0
+7,39732003,left axis deviation,LAD,2,22,0.8409090909090908,0.29166666666666663,0.0,1.0,,0.0
+8,164909002,left bundle branch block,LBBB,0,24,,,,1.0,,
+9,251146004,low qrs voltages,LQRSV,1,23,0.9130434782608695,0.3333333333333333,0.0,1.0,,0.0
+10,698252002,nonspecific intraventricular conduction disorder,NSIVCB,0,24,,,,1.0,,
+11,10370003,pacing rhythm,PR,0,24,,,,1.0,,
+12,284470004,premature atrial contraction,PAC,1,23,0.8260869565217391,0.2,0.0,0.8695652173913043,0.0,0.0
+13,427172004,premature ventricular contractions,PVC,0,24,,,,0.9583333333333334,0.0,0.0
+14,164947007,prolonged pr interval,LPR,0,24,,,,1.0,,
+15,111975006,prolonged qt interval,LQT,0,24,,,,1.0,,
+16,164917005,qwave abnormal,QAb,0,24,,,,1.0,,
+17,47665007,right axis deviation,RAD,0,24,,,,1.0,,
+18,59118001,right bundle branch block,RBBB,1,23,0.8260869565217391,0.2,0.0,1.0,,0.0
+19,427393009,sinus arrhythmia,SA,0,24,,,,1.0,,
+20,426177001,sinus bradycardia,SB,0,24,,,,0.9583333333333334,0.0,0.0
+21,426783006,sinus rhythm,NSR,10,14,0.5714285714285714,0.5794687083306009,0.5,0.5,0.4166666666666667,0.45454545454545453
+22,427084000,sinus tachycardia,STach,4,20,0.7124999999999999,0.48382352941176476,0.25,1.0,1.0,0.4
+23,63593006,supraventricular premature beats,SVPB,0,24,,,,1.0,,
+24,164934002,t wave abnormal,TAb,1,23,0.8695652173913043,0.25,0.0,1.0,,0.0
+25,59931005,t wave inversion,TInv,0,24,,,,1.0,,
+26,17338001,ventricular premature beats,VPB,1,23,0.9565217391304348,0.5,0.0,1.0,,0.0

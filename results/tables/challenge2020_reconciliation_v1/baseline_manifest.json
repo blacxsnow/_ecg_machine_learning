@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-12-09T19:11:45.873535+00:00",
+  "inputs": [
+    {
+      "bytes": 1644,
+      "exists": true,
+      "path": "results/tables/challenge2020_dedup/dedup_summary.json",
+      "sha256": "2015337b8979e5e7a88af51d8f6e90d9aa060303b7d7c1d445549ad0fd5b12d0"
+    },
+    {
+      "bytes": 3753239,
+      "exists": true,
+      "path": "results/tables/challenge2020_dedup/canonical_inventory.parquet",
+      "sha256": "884a568f4087ffdeb5e70e4a609f8111485a1f18720d4dbcd7d7acfa2afd9f28"
+    },
+    {
+      "bytes": 281387,
+      "exists": true,
+      "path": "results/tables/challenge2020_dedup/duplicate_groups.csv",
+      "sha256": "b39120525f7c7ca842bcd76784aad94647b28a50131b38a4637238e133cd5c28"
+    },
+    {
+      "bytes": 167503,
+      "exists": true,
+      "path": "results/tables/challenge2020_dedup/annotation_conflicts.csv",
+      "sha256": "5edc157a49fc131fcd5bd5733615e9b47990fca42fcf64ce59914dd0bb00ad08"
+    },
+    {
+      "bytes": 2172144,
+      "exists": true,
+      "path": "results/tables/challenge2020_dedup/record_mapping.parquet",
+      "sha256": "610a19bceb9baa07c56a6806ff34ead4db62e353611d14e3b3629a59a4cbabd8"
+    },
+    {
+      "bytes": 72599,
+      "exists": true,
+      "path": "results/tables/challenge2020_conflict_reconciliation/conflict_audit.parquet",
+      "sha256": "1989284396eb3c825bfcb8938244c531d2242916d8fab45cf1e95db233a912a7"
+    },
+    {
+      "bytes": 1101,
+      "exists": true,
+      "path": "results/tables/challenge2020_conflict_reconciliation/reconciliation_summary.json",
+      "sha256": "dd815fe101a3946257dd3f5f053741c71ce85b475824ae9ee667c4b45295d644"
+    },
+    {
+      "bytes": 9269410,
+      "exists": true,
+      "path": "results/tables/challenge_2020_audit/record_inventory.csv",
+      "sha256": "d1e62b1c88c15868371756aa9605c9311a908baf4621ff6ef8924128e557d457"
+    }
+  ],
+  "policy": "Original signals, original annotations, dedup artifacts, and the 41,947-record modelling inventory are immutable. This layer is additive."
+}

@@ -1,0 +1,20 @@
+{
+  "buckets": {
+    "alternative": 1,
+    "compatible": 184,
+    "contradictory": 0,
+    "hierarchical": 158,
+    "ptbxl_official": 14,
+    "unknown": 0
+  },
+  "files": {
+    "alternative": "review_workbook_alternative.csv",
+    "compatible": "review_workbook_compatible.csv",
+    "contradictory": "review_workbook_contradictory.csv",
+    "hierarchical": "review_workbook_hierarchical.csv",
+    "ptbxl_official": "review_workbook_ptbxl_official.csv",
+    "unknown": "review_workbook_unknown.csv"
+  },
+  "instruction": "The user performs manual adjudication. This script does not approve any union. Every group remains excluded until review_decision is recorded and reviewed.",
+  "total_groups": 357
+}

@@ -1,0 +1,12 @@
+metric,value
+current_records,475
+current_train_records,403
+current_test_records,72
+superseded_records,499
+P_annotations,5105
+QRS_annotations,5948
+T_annotations,5653
+records_with_zero_annotations,0
+ordering_violations,187
+invalid_interval_out_of_range,3
+invalid_start_ge_end,1

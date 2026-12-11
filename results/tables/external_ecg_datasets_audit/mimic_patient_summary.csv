@@ -1,0 +1,8 @@
+metric,value
+subjects,161352
+subjects_with_multiple_records,104008
+max_records_per_subject,260
+median_records_per_subject,2
+unique_study_ids,800035
+earliest_ecg_time,2097-08-27 10:07:00
+latest_ecg_time,2211-03-27 10:41:00

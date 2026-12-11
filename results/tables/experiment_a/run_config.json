@@ -1,0 +1,55 @@
+{
+  "batch_size": 8,
+  "best_epoch": 1,
+  "center_mean": true,
+  "completed_utc": "2026-12-10T00:01:32.881508+00:00",
+  "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "device": "cuda",
+  "elapsed_seconds": 3009.0064757429936,
+  "epochs": 30,
+  "experiment": "A",
+  "learning_rate": 0.001,
+  "loss": "BCEWithLogitsLoss",
+  "manifest": "results/tables/experiment_a/cohort_manifest.parquet",
+  "model": {
+    "conv_channels": [
+      32,
+      64,
+      128
+    ],
+    "flatten_dim": 160000,
+    "input_length": 5000,
+    "kernels": [
+      7,
+      7,
+      5
+    ],
+    "n_classes": 27,
+    "n_leads": 12,
+    "name": "BaselineCNN1D",
+    "output": "logits (no sigmoid in model)",
+    "padding": [
+      3,
+      3,
+      2
+    ],
+    "parameter_count": 4378683,
+    "pooling": [
+      "max2",
+      "max2",
+      null
+    ]
+  },
+  "optimizer": "Adam",
+  "parameter_count": 4378683,
+  "peak_gpu_mb": 146.07616,
+  "seed": 20261210,
+  "started_utc": "2026-12-09T23:10:57.146580+00:00",
+  "target_fs": 500,
+  "target_length": 5000,
+  "test_records": 12057,
+  "threshold": 0.5,
+  "torch_version": "2.12.0+cu130",
+  "train_records": 56584,
+  "val_records": 12050
+}

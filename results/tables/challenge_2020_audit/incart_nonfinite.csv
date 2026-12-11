@@ -1,0 +1,3 @@
+record_id,lead,n_samples,nonfinite_samples,first_bad_sample,error
+I0002,V6,462600,172079,0,
+I0069,V4,462600,295384,150101,

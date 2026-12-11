@@ -1,0 +1,86 @@
+{
+  "coefficient_domain": "SVD of each centred record; per-lead means restored",
+  "comparison_validation": {
+    "comparison_available": true,
+    "joined_rows": 261576,
+    "max_abs_diff_relative_frobenius": 0.0,
+    "max_abs_diff_rmse_uV": 0.0,
+    "original_unfiltered_excluding_10565_rows": 261576,
+    "revised_rows": 261576
+  },
+  "dataset": "PTB-XL 1.0.3",
+  "dataset_path": "/home/raptor/workspace/sandbox/main-projects/portfolio-projects/_ecg_machine_learning/datasets/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3",
+  "environment": {
+    "git": {
+      "branch": "main",
+      "dirty": true,
+      "head": "e5425c56af3565f107658f3bf4107f087346043a49f7f56a8b3d2c6940c6f882",
+      "status_porcelain": "?? experiments/08_full_cohort_pca_unfiltered_revised.py\n?? results/tables/full_cohort_pca_unfiltered_revised/",
+      "toplevel": "/home/raptor/workspace/sandbox/main-projects/portfolio-projects/_ecg_machine_learning"
+    },
+    "machine": "x86_64",
+    "packages": {
+      "matplotlib": "3.10.9",
+      "numpy": "2.4.6",
+      "polars": "2.2.0",
+      "pytest": "9.0.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "wfdb": "4.3.1"
+    },
+    "platform": "Linux-7.3.6-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "processor": "",
+    "python_executable": "/home/raptor/.miniconda/envs/medresearch/bin/python",
+    "python_implementation": "CPython",
+    "python_version": "3.11.15"
+  },
+  "excluded_ecg_ids": [
+    10565
+  ],
+  "exclusion_reasons": {
+    "10565": "Confirmed corruption in the 500 Hz digital lead-I recording: samples 2048-4095 (4.096-8.192 s) contain a 2048-sample, near-full-scale, high-entropy block that is absent from the paired 100 Hz record and from the other 11 leads. Excluded from both 100 Hz and 500 Hz analyses to avoid conditioning the revised comparison on a corrupted record. Raw files preserved unchanged."
+  },
+  "experiment": "full_cohort_pca_unfiltered_revised",
+  "filtering": "none",
+  "filtering_note": "The Butterworth 0.5-40 Hz condition from experiment 3 is discontinued because of edge transients. No replacement filter is introduced in this revision.",
+  "k_values": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    12
+  ],
+  "patient_overlap_after_exclusion": {
+    "train_test": 0,
+    "train_validation": 0,
+    "validation_test": 0
+  },
+  "patients_included": 18869,
+  "patients_total": 18869,
+  "rates_hz": [
+    100,
+    500
+  ],
+  "raw_files_modified": false,
+  "records_excluded": 1,
+  "records_included": 21798,
+  "records_total": 21799,
+  "revision_of": "full_cohort_pca_sampling_filter",
+  "splits": {
+    "test_fold": 10,
+    "train_folds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation_fold": 9
+  },
+  "structural_basis": "I, II, V1..V6 with exact limb transform",
+  "structural_rank": 8
+}

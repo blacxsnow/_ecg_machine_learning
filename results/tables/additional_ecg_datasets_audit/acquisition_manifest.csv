@@ -1,0 +1,4 @@
+dataset,version,source_url,local_path,records,storage_mb,download_status,records_nominal,corrupted_headers
+LUDB,1.0.1,https://physionet.org/content/ludb/1.0.1/,datasets/lobachevsky-university-electrocardiography-database-1.0.1,200,23.6,already present; checksum verified,,
+Brugada-HUCA,2.0.0,https://physionet.org/content/brugada-huca/2.0.0/,datasets/brugada-huca-12-lead-ecg-recordings-for-the-study-of-brugada-syndrome-2.0.0,363,10.3,already present; checksum verified,,
+Chapman-Shaoxing/Ningbo,1.0.0,https://physionet.org/content/ecg-arrhythmia/1.0.0/,datasets/ecg-arrhythmia-1.0.0/a-large-scale-12-lead-electrocardiogram-database-for-arrhythmia-study-1.0.0,45151,5206.1,downloaded; SHA256SUMS verified,45152,1

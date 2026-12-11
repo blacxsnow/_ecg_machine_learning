@@ -1,0 +1,2 @@
+ecg_id,patient_id,strat_fold,split,filename_lr,filename_hr,analysis_status,exclusion_reason
+10565,17505.0,4,train,records100/10000/10565_lr,records500/10000/10565_hr,excluded,"Confirmed corruption in the 500 Hz digital lead-I recording: samples 2048-4095 (4.096-8.192 s) contain a 2048-sample, near-full-scale, high-entropy block that is absent from the paired 100 Hz record and from the other 11 leads. Excluded from both 100 Hz and 500 Hz analyses to avoid conditioning the revised comparison on a corrupted record. Raw files preserved unchanged."

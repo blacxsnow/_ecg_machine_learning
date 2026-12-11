@@ -1,0 +1,6 @@
+category,records,pct_records,patients,pct_patients,policy
+brugada,162,44.62809917355372,162,44.62809917355372,Brugada-specific category; not mapped to Challenge ontology
+any_basal_pattern,46,12.672176308539944,46,12.672176308539944,Brugada-specific category; not mapped to Challenge ontology
+basal_pattern_1,27,7.43801652892562,27,7.43801652892562,Brugada-specific category; not mapped to Challenge ontology
+basal_pattern_2,7,1.9283746556473829,7,1.9283746556473829,Brugada-specific category; not mapped to Challenge ontology
+sudden_death,11,3.0303030303030303,11,3.0303030303030303,Brugada-specific category; not mapped to Challenge ontology

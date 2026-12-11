@@ -1,0 +1,10 @@
+column,dtype,null_count,unique_count,min,max,sentinel_neg1
+exam_id,Int64,0,98130,1.0,102237.0,
+acquisition_date,String,0,1219,,,
+patient_id,String,0,30290,,,
+age,Int64,0,99,-1.0,118.0,8816
+is_male,Int64,0,3,-1.0,1.0,376
+weight,Int64,0,112,-1.0,184.0,87916
+height,Int64,0,70,-1.0,202.0,87674
+ventricular_rate,Int64,0,200,-1.0,281.0,6
+atrial_rate,Int64,0,317,-1.0,833.0,410

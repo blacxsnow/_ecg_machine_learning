@@ -1,0 +1,13 @@
+# Reproducible environment for the Challenge 2020 dedup + baseline 1D CNN.
+# The medresearch environment already contains these packages.
+# torch was installed as 2.12.0+cu130; install the matching CPU/CUDA wheel
+# for the target platform.
+torch==2.12.0
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+wfdb==4.3.1
+matplotlib==3.10.9
+scikit-learn==1.8.0
+tqdm==4.67.3
+polars==2.2.0

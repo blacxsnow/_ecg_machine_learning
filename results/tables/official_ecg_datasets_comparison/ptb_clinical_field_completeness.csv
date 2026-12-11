@@ -1,0 +1,10 @@
+field,nonempty_records,total_records,fraction
+Reason for admission,549,549,1.0
+Acute infarction (localization),549,549,1.0
+Former infarction (localization),549,549,1.0
+Additional diagnoses,549,549,1.0
+Catheterization date,549,549,1.0
+Ventriculography,549,549,1.0
+Echocardiography,549,549,1.0
+Coronary artery pathology,0,549,0.0
+Hemodynamics,0,549,0.0

@@ -1,0 +1,43 @@
+code_a,code_b,abbreviation_a,abbreviation_b,relation,rationale,source
+59118001,713427006,RBBB,CRBBB,equivalent,Official Challenge equivalent classes,Challenge scoring code
+427172004,17338001,PVC,VPB,equivalent,Official Challenge equivalent classes,Challenge scoring code
+284470004,63593006,PAC,SVPB,equivalent,Official Challenge equivalent classes,Challenge scoring code
+713426002,59118001,IRBBB,RBBB,related,Incomplete vs complete RBBB severity,Clinical coding
+713426002,713427006,IRBBB,CRBBB,related,Incomplete vs complete RBBB severity,Clinical coding
+251120003,164909002,ILBBB,LBBB,related,Incomplete vs complete LBBB severity,Clinical coding
+270492004,164947007,IAVB,LPR,related,First-degree AV block and prolonged PR overlap,Clinical coding
+426627000,426177001,Brady,SB,related,Sinus bradycardia is a subtype of bradycardia,Clinical coding
+164934002,59931005,TAb,TInv,related,T-wave inversion is a T-wave abnormality,Clinical coding
+445118002,39732003,LAFB,LAD,related,LAFB can produce left axis deviation,Clinical coding
+426783006,427393009,NSR,SA,related,Sinus arrhythmia is a sinus rhythm variant,Clinical coding
+426783006,426177001,NSR,SB,related,Sinus bradycardia is a rate-specific sinus rhythm,Clinical coding
+426783006,427084000,NSR,STach,related,Sinus tachycardia is a rate-specific sinus rhythm,Clinical coding
+164889003,195080001,AF,AFAFL,related,AFAFL is a combined AF/AFL label,Clinical coding
+164890007,195080001,AFL,AFAFL,related,AFAFL is a combined AF/AFL label,Clinical coding
+164884008,427172004,VEB,PVC,related,Ventricular ectopics vs PVC family,Clinical coding
+164884008,17338001,VEB,VPB,related,Ventricular ectopics vs VPB family,Clinical coding
+164865005,164867002,MI,OldMI,related,Myocardial infarction family,Clinical coding
+164865005,164861001,MI,MIs,related,Myocardial infarction family,Clinical coding
+164865005,54329005,MI,AnMI,related,Myocardial infarction family,Clinical coding
+164865005,413844008,MI,CMI,related,Myocardial infarction family,Clinical coding
+164867002,164861001,OldMI,MIs,related,Myocardial infarction family,Clinical coding
+164867002,54329005,OldMI,AnMI,related,Myocardial infarction family,Clinical coding
+164867002,413844008,OldMI,CMI,related,Myocardial infarction family,Clinical coding
+164861001,54329005,MIs,AnMI,related,Myocardial infarction family,Clinical coding
+164861001,413844008,MIs,CMI,related,Myocardial infarction family,Clinical coding
+54329005,413844008,AnMI,CMI,related,Myocardial infarction family,Clinical coding
+428750005,164930006,NSSTTA,STIAb,related,ST/T abnormality family,Clinical coding
+428750005,164931005,NSSTTA,STE,related,ST/T abnormality family,Clinical coding
+428750005,429622005,NSSTTA,STD,related,ST/T abnormality family,Clinical coding
+164930006,164931005,STIAb,STE,related,ST/T abnormality family,Clinical coding
+164930006,429622005,STIAb,STD,related,ST/T abnormality family,Clinical coding
+164931005,429622005,STE,STD,related,ST/T abnormality family,Clinical coding
+164889003,164890007,AF,AFL,alternative,Alternative atrial rhythm interpretation,Clinical coding
+164909002,713426002,LBBB,IRBBB,alternative,Alternative bundle-branch interpretation,Clinical coding
+426783006,164889003,NSR,AF,mutually_exclusive,Cannot both describe the same recording,Clinical coding
+426783006,164890007,NSR,AFL,mutually_exclusive,Cannot both describe the same recording,Clinical coding
+426783006,195080001,NSR,AFAFL,mutually_exclusive,Cannot both describe the same recording,Clinical coding
+164909002,59118001,LBBB,RBBB,mutually_exclusive,Cannot both describe the same recording,Clinical coding
+164909002,713427006,LBBB,CRBBB,mutually_exclusive,Cannot both describe the same recording,Clinical coding
+39732003,47665007,LAD,RAD,mutually_exclusive,Cannot both describe the same recording,Clinical coding
+426627000,427084000,Brady,STach,mutually_exclusive,Cannot both describe the same recording,Clinical coding

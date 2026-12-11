@@ -1,0 +1,7 @@
+source,original_records,canonical_records,duplicate_extra_records,modelling_included
+cpsc_2018,6877,6622,255,6304
+cpsc_2018_extra,3453,3049,404,3024
+georgia,10344,10250,94,10244
+ptb,516,516,0,516
+ptb-xl,21837,21801,36,21787
+st_petersburg_incart,74,74,0,72

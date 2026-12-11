@@ -82,3 +82,7 @@ results/figures/ecg_feature_benchmark/overlays/*.png
 /database/
 /memory/
 /AGENTS.md
+results/tables/qrs_rpeak_position
+results/tables/ventricular_localisation
+results/figures/qrs_rpeak_position
+results/figures/ventricular_localisation/overlays

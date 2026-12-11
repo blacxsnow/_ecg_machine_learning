@@ -476,6 +476,36 @@ python experiments/29_feature_benchmark.py \
 python experiments/29_feature_benchmark.py --report-only
 ```
 
+## QRS apex position and ventricular localisation
+
+Two read-only analyses extend the benchmark without training or fine-tuning.
+
+- `experiments/39_qrs_rpeak_position.py` measures where the reference QRS apex
+  sits inside annotated QRS intervals. Only LUDB pairs QRS boundaries with a
+  reference peak; ISP has QRS intervals but no reference peak (the viewer `N`
+  marker is a synthetic midpoint), and MIT-BIH/INCART annotate beats but not
+  boundaries. Median alpha is **0.432** and lead-specific medians range from
+  **0.250** (V1) to **0.477** (V6). Held-out per-beat MAE is **13.1 ms** for the
+  midpoint, **11.3 ms** for the pooled median and **9.7 ms** for the
+  lead-specific median. Report: `results/reports/qrs_rpeak_position.md`.
+- `experiments/40_ventricular_localisation.py` harmonises R-peak detections and
+  delineator QRS intervals into ventricular events, compares union, consensus
+  and per-model strategies, and derives RR/heart-rate estimates. Consensus ≥2
+  gives the best F1 on MIT-BIH (**0.986**) and INCART (**0.988**); model
+  agreement predicts precision (**0.24–0.39** at one model, **0.998** at three).
+  Report: `results/reports/ventricular_localisation.md`.
+- Implementation details and a quantitative failure-mode analysis are in
+  `results/reports/ventricular_localisation_implementation.md` and
+  `results/reports/ventricular_localisation_failure_modes.md`.
+
+```bash
+python experiments/39_qrs_rpeak_position.py
+python experiments/40_ventricular_localisation.py --ikem-pilot 200 --overlays
+```
+
+Row-level tables and waveform overlays are local-only. Delineator timestamps
+are labelled `qrs_estimate`, never R-peak annotations.
+
 ## External ECG datasets
 
 Three external datasets have undergone structural, metadata and signal-quality

@@ -36,8 +36,30 @@ Outputs go to `results/tables/` and `results/figures/`.
 - `38_apply_signal_actions.py` — writes backed-up, zero-filled WFDB copies for
   explicit split/cut actions. Source datasets are never modified; outputs are
   local-only.
+- `39_qrs_rpeak_position.py` — read-only measurement of where the reference QRS
+  apex sits inside annotated QRS intervals. LUDB is the only dataset with both
+  annotation types. Outputs: `results/tables/qrs_rpeak_position/`,
+  `results/figures/qrs_rpeak_position/` and
+  `results/reports/qrs_rpeak_position.md`. Row-level tables and figures are
+  local-only.
+
+- `40_ventricular_localisation.py` — evaluation-only reconciliation of R-peak
+  detections and delineator QRS intervals, with RR/heart-rate comparison and
+  manual-review overlays. Reuses the completed benchmark predictions. Outputs:
+  `results/tables/ventricular_localisation/`,
+  `results/figures/ventricular_localisation/` and
+  `results/reports/ventricular_localisation.md`. Row-level outputs and overlays
+  are local-only.
+
 - A 100 Hz versus 500 Hz comparison is not implemented yet. It is recorded as
   an open question, not as a completed experiment.
 - Paced versus non-paced analysis is not implemented yet. The archived notebook
   contains a single paced observation (ECG 21522) that is hypothesis-generating,
   not a finding.
+
+- `41_failure_mode_analysis.py` — read-only sensitivity and failure-mode
+  analysis: matching-tolerance sweep, alpha-transfer sensitivity, RR edge
+  policy, patient-cluster F1 bootstrap, zone coverage and duration outliers.
+  Outputs: `results/tables/ventricular_localisation/failure_*.csv`,
+  `results/figures/ventricular_localisation/failure_*.png` and
+  `results/reports/ventricular_localisation_failure_modes.md`.

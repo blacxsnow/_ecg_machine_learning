@@ -18,6 +18,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import urllib.error
+import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
@@ -31,6 +33,17 @@ DEFAULT_REPORT = PROJECT_ROOT / "results/reports/lead_decisions.md"
 
 def _truthy(value: str | None) -> bool:
     return (value or "").strip().lower() in {"1", "true", "yes", "y"}
+
+
+def fetch_decisions(api_base: str, destination: Path) -> None:
+    """Download the Workbench decision export to *destination*."""
+    url = api_base.rstrip("/") + "/api/review/leads/export"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with urllib.request.urlopen(url, timeout=60) as response:
+            destination.write_bytes(response.read())
+    except (urllib.error.URLError, OSError) as exc:
+        raise SystemExit(f"could not fetch {url}: {exc}") from exc
 
 
 def load_decisions(path: Path) -> dict[str, dict[str, list[str]]]:
@@ -173,6 +186,8 @@ def write_report(summary: dict[str, int], report: Path) -> None:
         "  record in training.",
         "- Unconfirmed/proposed exclusions are not applied. They are listed",
         "  separately so erroneously flagged records are not lost.",
+        "- The existing Experiment A/B scripts are not modified; this manifest",
+        "  is the explicit drop list for the next training run.",
         "",
         "## Counts",
         "",
@@ -208,6 +223,11 @@ def main() -> int:
         help="CSV exported from /api/review/leads/export.",
     )
     parser.add_argument(
+        "--api",
+        default="",
+        help="Fetch the decision CSV from a running Workbench, e.g. http://127.0.0.1:5001.",
+    )
+    parser.add_argument(
         "--manifest",
         default=str(DEFAULT_MANIFEST),
         help="Frozen cohort manifest Parquet.",
@@ -229,6 +249,10 @@ def main() -> int:
     out_dir = Path(args.out)
     if not manifest_path.exists():
         raise SystemExit(f"manifest not found: {manifest_path}")
+
+    if args.api:
+        fetch_decisions(args.api, decisions_path)
+        print(f"fetched decisions to {decisions_path}")
 
     decisions = load_decisions(decisions_path)
     manifest = pl.read_parquet(manifest_path)

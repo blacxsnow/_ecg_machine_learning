@@ -167,8 +167,12 @@ the frozen cohort manifest and writes local-only manifests:
 
 ```bash
 conda run -n medresearch python experiments/34_lead_decision_manifests.py \
-  --decisions results/tables/lead_decisions/workbench_lead_decisions.csv
+  --api http://127.0.0.1:5001
 ```
+
+`--api` fetches the CSV from the running Workbench and saves it under
+`results/tables/lead_decisions/`. Use `--decisions <file>` for an existing
+export.
 
 Confirmed non-augmented exclusions make a record ineligible for training but
 keep it in `evaluation_only_records.csv` for validation/testing. Augmented

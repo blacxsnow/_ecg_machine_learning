@@ -103,3 +103,13 @@ def test_write_report_smoke(tmp_path, monkeypatch):
     assert (tmp_path / "out" / "manifest.parquet").exists()
     assert (tmp_path / "report.md").exists()
 
+def test_subject_batch_partition_is_stable_and_complete():
+    subjects = [f"subject-{index}" for index in range(200)]
+    first = {s for s in subjects if module.in_batch(s, 1, 2)}
+    second = {s for s in subjects if module.in_batch(s, 2, 2)}
+    assert first
+    assert second
+    assert first.isdisjoint(second)
+    assert first | second == set(subjects)
+    assert module.in_batch("subject-0", 1, 1) is True
+

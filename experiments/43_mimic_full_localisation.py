@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import os
@@ -53,6 +54,14 @@ RR_MAX_S = 2.00
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def in_batch(subject_id: str, batch_index: int, batch_count: int) -> bool:
+    """Stable subject-level partition (1-based batch index)."""
+    if batch_count <= 1:
+        return True
+    digest = hashlib.sha1(str(subject_id).encode()).hexdigest()[:8]
+    return int(digest, 16) % batch_count == (batch_index - 1)
 
 
 def load_m40():
@@ -107,7 +116,8 @@ CREATE TABLE IF NOT EXISTS meta (
 """
 
 
-def init_db(limit: int = 0, reset: bool = False, sample_every: int = 0) -> None:
+def init_db(limit: int = 0, reset: bool = False, sample_every: int = 0,
+            batch_index: int = 1, batch_count: int = 1) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB)
     conn.executescript(SCHEMA)
@@ -134,6 +144,14 @@ def init_db(limit: int = 0, reset: bool = False, sample_every: int = 0) -> None:
         "INSERT OR REPLACE INTO meta (key, value) VALUES ('sample_every', ?)",
         (str(sample_every),),
     )
+    conn.execute(
+        "INSERT OR REPLACE INTO meta (key, value) VALUES ('batch_index', ?)",
+        (str(batch_index),),
+    )
+    conn.execute(
+        "INSERT OR REPLACE INTO meta (key, value) VALUES ('batch_count', ?)",
+        (str(batch_count),),
+    )
     inserted = 0
     position = 0
     with (MIMIC / "record_list.csv").open(newline="", encoding="utf-8") as handle:
@@ -146,6 +164,8 @@ def init_db(limit: int = 0, reset: bool = False, sample_every: int = 0) -> None:
             position += 1
             study = row["study_id"]
             if study in existing:
+                continue
+            if not in_batch(row.get("subject_id", ""), batch_index, batch_count):
                 continue
             rr = measurements.get(study)
             conn.execute(
@@ -442,6 +462,8 @@ def write_report() -> None:
     conn = sqlite3.connect(DB)
     meta = dict(conn.execute("SELECT key, value FROM meta").fetchall())
     sample_every = int(meta.get("sample_every", 0) or 0)
+    batch_index = int(meta.get("batch_index", 1) or 1)
+    batch_count = int(meta.get("batch_count", 1) or 1)
     frame = pl.read_database(
         "SELECT study_id, subject_id, path, status, error, ref_hr, consensus_hr, "
         "consensus_events, event_times, strategy_times, nan_count, p2p, max_abs, "
@@ -637,6 +659,9 @@ def write_report() -> None:
         (f"Stratified sample: every {sample_every}th record of the 800,035-record "
          f"accessible cohort; counts below refer to the checkpoint."
          if sample_every else
+         f"Batch {batch_index} of {batch_count} (subject-hash partition of the "
+         "800,035-record accessible cohort); counts below refer to this batch."
+         if batch_count > 1 else
          "Full accessible cohort (800,035 records)."),
         "",
         "| Stage | Records |",
@@ -798,7 +823,7 @@ def run(workers: int, chunk_size: int, limit: int, max_temp: float,
 
 
 def main() -> int:
-    global DB
+    global DB, OUT, REPORT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--chunk-size", type=int, default=50)
@@ -810,11 +835,19 @@ def main() -> int:
     parser.add_argument("--reset", action="store_true")
     parser.add_argument("--sample-every", type=int, default=0,
                         help="Insert every Nth record for a stratified sample (0 = full cohort).")
+    parser.add_argument("--batch-index", type=int, default=1,
+                        help="1-based subject-hash batch to process.")
+    parser.add_argument("--batch-count", type=int, default=1,
+                        help="Split the cohort into this many subject-hash batches.")
     parser.add_argument("--max-temp", type=float, default=88.0)
     parser.add_argument("--db", default=str(DB))
+    parser.add_argument("--out", default=str(OUT))
+    parser.add_argument("--report", default=str(REPORT))
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu",
                         help="CPU is faster for this pipeline; GPU per-record overhead dominates.")
     args = parser.parse_args()
+    OUT = Path(args.out)
+    REPORT = Path(args.report)
     if args.device == "cpu":
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
     DB = Path(args.db)
@@ -823,7 +856,8 @@ def main() -> int:
         write_report()
         return 0
     if args.init or not DB.exists():
-        init_db(limit=args.limit, reset=args.reset, sample_every=args.sample_every)
+        init_db(limit=args.limit, reset=args.reset, sample_every=args.sample_every,
+                batch_index=args.batch_index, batch_count=args.batch_count)
         if args.init_only:
             return 0
     run(args.workers, args.chunk_size, args.limit, args.max_temp, args.retry_failed)

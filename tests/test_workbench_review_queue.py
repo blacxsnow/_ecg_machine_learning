@@ -97,3 +97,53 @@ def test_lead_decision_and_augmented_flag(tmp_path, monkeypatch):
     ]
     assert entry["augmented"] is False
     assert "source lead I is excluded" in entry["augment_reason"]
+
+def test_queue_directory_registry_and_notes(tmp_path, monkeypatch):
+    queue_dir = tmp_path / "queues"
+    queue_dir.mkdir()
+    queue_a = queue_dir / "task_a.queue"
+    queue_b = queue_dir / "task_b.queue"
+    for path, record in ((queue_a, "1"), (queue_b, "2")):
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(
+                handle,
+                fieldnames=["db", "record", "lead", "lead_index", "note", "priority"],
+            )
+            writer.writeheader()
+            writer.writerow({
+                "db": "mimic", "record": record, "lead": "II", "lead_index": "1",
+                "note": f"default note {record}", "priority": "1",
+            })
+    (queue_dir / "index.json").write_text(
+        '{"default":"task_a","queues":['
+        '{"id":"task_a","label":"Task A","file":"task_a.queue"},'
+        '{"id":"task_b","label":"Task B","file":"task_b.queue"}]}',
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("ECG_REVIEW_QUEUE_DIR", str(queue_dir))
+    monkeypatch.delenv("ECG_REVIEW_QUEUE", raising=False)
+    monkeypatch.setenv("ECG_QUEUE_NOTES", str(tmp_path / "queue_notes.json"))
+    monkeypatch.setattr(review, "_ACTIVE_QUEUE", None)
+    review._QUEUE_CACHE.clear()
+
+    entries = review.queue_registry()
+    assert [(entry["id"], entry["label"]) for entry in entries] == [
+        ("task_a", "Task A"), ("task_b", "Task B")
+    ]
+    meta = review.active_queue_meta()
+    assert meta["id"] == "task_a"
+    path, rows = review.load_queue()
+    assert path == queue_a
+    assert rows[0]["queue_id"] == "task_a"
+    assert rows[0]["note"] == "default note 1"
+
+    review.set_queue_note("task_a", "mimic", "1", "II", "review context")
+    review._QUEUE_CACHE.clear()
+    _, rows = review.load_queue()
+    assert rows[0]["note"] == "review context"
+
+    review.set_active_queue("task_b")
+    path, rows = review.load_queue()
+    assert path == queue_b
+    assert rows[0]["note"] == "default note 2"
+

@@ -75,3 +75,8 @@ Outputs go to `results/tables/` and `results/figures/`.
   identifiers: `results/tables/mimic_full_localisation/`,
   `results/figures/mimic_full_localisation/` and
   `results/reports/mimic_full_localisation.md`.
+
+- `45_build_task2_review_queue.py` — builds the `.queue` file and `index.json`
+  for the 101 Task 2 review candidates, maps benchmark windows to Workbench
+  record ids, and seeds the queue note with the candidate reason. Output is
+  local-only under `results/tables/manual_review/queues/`.

@@ -40,10 +40,15 @@ def test_queue_api_selector_and_note(tmp_path, monkeypatch):
     queue_dir.mkdir()
     _write_queue(queue_dir / "task_a.queue", ["1"])
     _write_queue(queue_dir / "task_b.queue", ["2"])
+    events_path = queue_dir / "task_a.events.json"
+    events_path.write_text(json.dumps({
+        "mimic::1::0": {"consensus2": [1000.0, 2000.0], "xqrs": [1005.0]}
+    }), encoding="utf-8")
     (queue_dir / "index.json").write_text(json.dumps({
         "default": "task_a",
         "queues": [
-            {"id": "task_a", "label": "Task A", "file": "task_a.queue"},
+            {"id": "task_a", "label": "Task A", "file": "task_a.queue",
+             "events": "task_a.events.json"},
             {"id": "task_b", "label": "Task B", "file": "task_b.queue"},
         ],
     }), encoding="utf-8")
@@ -77,3 +82,9 @@ def test_queue_api_selector_and_note(tmp_path, monkeypatch):
     payload = client.get("/api/review", query_string={"limit": 1}).get_json()
     assert payload["queue_id"] == "task_b"
     assert payload["rows"][0]["note"] == "default 2"
+
+    review.set_active_queue("task_a")
+    wb._queue_event_cache.clear()
+    events = wb._queue_events("mimic", "1", 0)
+    assert events["consensus2"] == [1000.0, 2000.0]
+    assert events["xqrs"] == [1005.0]

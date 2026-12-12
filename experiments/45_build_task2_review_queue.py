@@ -16,6 +16,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CANDIDATES = PROJECT_ROOT / "results/tables/ventricular_localisation/manual_review_candidates.csv"
+EVENTS = PROJECT_ROOT / "results/tables/ventricular_localisation/events_reconciled.csv"
 PRIVATE = PROJECT_ROOT / "results/tables/ecg_feature_benchmark/local_only/mimic_cohort_private.csv"
 MEASUREMENTS = PROJECT_ROOT / "datasets/mimic-iv-ecg-1.0/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0/machine_measurements.csv"
 BATCH_DBS = [
@@ -123,6 +124,41 @@ def main() -> int:
             "overlay_full": item.get("full_plot", ""),
             "overlay_focus": item.get("focus_plot", ""),
         })
+    # Event sidecar for native Workbench markers (no overlay PNGs needed).
+    events = {}
+    wanted = {f"{row['db']}::{row['record']}::{row['review_segment']}": row for row in queue_rows}
+    if EVENTS.exists():
+        with EVENTS.open(newline="", encoding="utf-8") as handle:
+            for event in csv.DictReader(handle):
+                dataset = event["dataset"]
+                record = event["record"]
+                if dataset == "mimic":
+                    record = cohort.get(record, record)
+                    segment = 0
+                elif dataset == "mitdb":
+                    base, _, win = record.partition("@")
+                    record, segment = base, int(win.rstrip("s")) // 10 if win else 0
+                elif dataset == "incart":
+                    base, _, win = record.partition("@")
+                    record, segment = f"files/{base}", int(win.rstrip("s")) // 10 if win else 0
+                elif dataset == "ludb":
+                    record, segment = f"data/{record}", 0
+                elif dataset == "isp":
+                    split, _, name = record.partition(":")
+                    record, segment = f"{split}_data/{name}", 0
+                else:
+                    continue
+                key = f"{dataset}::{record}::{segment}"
+                if key not in wanted:
+                    continue
+                strategy = event["strategy"]
+                if strategy not in {"consensus2", "xqrs", "neurokit2", "openecg_rpeak",
+                                    "openecg_est", "yolo_est", "semiseg_est"}:
+                    continue
+                events.setdefault(key, {}).setdefault(strategy, []).append(round(float(event["time_ms"]), 1))
+    events_path = OUT / f"{QUEUE_ID}.events.json"
+    events_path.write_text(json.dumps(events, indent=1), encoding="utf-8")
+
     queue_path = OUT / f"{QUEUE_ID}.queue"
     with queue_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(queue_rows[0]))
@@ -135,7 +171,7 @@ def main() -> int:
         "count": len(queue_rows),
         "created": date.today().isoformat(),
         "overlays": "results/figures/ventricular_localisation/overlays",
-        "events": "",
+        "events": events_path.name,
         "description": "38 high / 63 medium Task 2 review candidates; priority and reason in the queue.",
     }]
     old_queue = PROJECT_ROOT / "results/tables/full_signal_audit/workbench_review_queue.csv"

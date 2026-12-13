@@ -67,6 +67,8 @@ ALPHA_FIT = PROJECT_ROOT / "results/tables/qrs_rpeak_position/alpha_fit_excludin
 MIT = PROJECT_ROOT / "datasets/mit-bih-arrhythmia-database-1.0.0"
 INC = PROJECT_ROOT / "datasets/incartdb-1.0.0/files"
 MIMIC = PROJECT_ROOT / "datasets/mimic-iv-ecg-1.0/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0"
+PTBXL = PROJECT_ROOT / "datasets/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3"
+PTBXL_FEATURES = PROJECT_ROOT / "datasets/ptb-xl-a-comprehensive-electrocardiographic-feature-dataset-1.0.1/features/12sl_features.csv"
 
 SEED = 20261213
 N_MIMIC = 5_000
@@ -76,7 +78,8 @@ MATCH_MS = 100.0
 MODELS = ("wfdb_xqrs", "neurokit2", "openecg", "yolo1d", "semiseg",
           "wfdb_gqrs", "heartpy", "biosppy")
 RPEAK_MODELS = {"wfdb_xqrs", "neurokit2", "wfdb_gqrs", "heartpy", "biosppy"}
-CHUNK = {"ludb": 10, "mitdb": 10, "incart": 5, "isp": 25, "mimic": 25}
+CHUNK = {"ludb": 10, "mitdb": 10, "incart": 5, "isp": 25, "mimic": 25,
+         "mimic_eval": 25, "ptbxl": 25}
 LUDB_SPLIT = YOLO_ROOT / "weights/ecg/splits/fold_0/test.txt"
 
 
@@ -308,6 +311,85 @@ def mimic_manifest() -> list[dict]:
     return rows
 
 
+def mimic_eval_manifest() -> list[dict]:
+    """Fresh 1,000 MIMIC records outside the existing 5,000 sample."""
+    path = LOCAL / "mimic_eval_1k_manifest.csv"
+    if path.exists():
+        return list(csv.DictReader(path.open()))
+    existing = {int(row["subject_id"]) for row in mimic_manifest()}
+    records = pl.read_csv(MIMIC / "record_list.csv", infer_schema_length=10000,
+                          columns=["subject_id", "study_id", "file_name", "ecg_time", "path"])
+    mm = pl.read_csv(MIMIC / "machine_measurements.csv", infer_schema_length=10000)
+    mm = mm.select([pl.col("study_id"), pl.col("rr_interval").cast(pl.Float64, strict=False)])
+    mm = mm.filter(pl.col("rr_interval").is_between(200.0, 3000.0))
+    frame = records.join(mm, on="study_id", how="inner")
+    frame = frame.filter(~pl.col("subject_id").is_in(list(existing)))
+    frame = frame.sort(["subject_id", "ecg_time", "study_id"]).unique(
+        subset=["subject_id"], keep="first")
+    frame = frame.sort(["subject_id", "study_id"]).sample(
+        n=min(1000, frame.height), seed=SEED + 7).sort(["subject_id", "study_id"])
+    rows = []
+    for index, row in enumerate(frame.iter_rows(named=True), 1):
+        rows.append({"cohort_id": f"mimic_eval_{index:04d}", "subject_id": row["subject_id"],
+                     "study_id": row["study_id"], "path": row["path"],
+                     "file_name": row["file_name"], "ecg_time": str(row["ecg_time"]),
+                     "rr_ms": float(row["rr_interval"]),
+                     "ref_hr": 60000.0 / float(row["rr_interval"])})
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
+
+
+def ptbxl_manifest() -> list[dict]:
+    """1,000 PTB-XL records, one per patient, stratified by 12SL HR band."""
+    path = LOCAL / "ptbxl_eval_1k_manifest.csv"
+    if path.exists():
+        return list(csv.DictReader(path.open()))
+    meta = pl.read_csv(PTBXL / "ptbxl_database.csv", infer_schema_length=10000,
+                       columns=["ecg_id", "patient_id", "filename_hr", "scp_codes", "strat_fold"])
+    feats = pl.read_csv(PTBXL_FEATURES, infer_schema_length=1000,
+                        columns=["ecg_id", "HR__Global", "HR_Ventr_Global", "HR_Atrial_Global"])
+    frame = meta.join(feats, on="ecg_id", how="inner")
+    frame = frame.filter(pl.col("HR__Global").is_between(27.0, 214.0))
+    frame = frame.with_columns(
+        pl.when(pl.col("HR__Global") < 60).then(pl.lit("lt60"))
+        .when(pl.col("HR__Global") < 100).then(pl.lit("60_100"))
+        .when(pl.col("HR__Global") < 140).then(pl.lit("100_140"))
+        .otherwise(pl.lit("ge140")).alias("hr_band"))
+    frame = frame.sort(["patient_id", "ecg_id"]).unique(subset=["patient_id"], keep="first")
+    bands = frame.group_by("hr_band").len().sort("hr_band")
+    total = frame.height
+    quotas = {row["hr_band"]: int(round(1000 * row["len"] / total))
+              for row in bands.iter_rows(named=True)}
+    chosen = []
+    for band, quota in quotas.items():
+        pool = frame.filter(pl.col("hr_band") == band).sort("ecg_id")
+        take = min(quota, pool.height)
+        chosen.append(pool.sample(n=take, seed=SEED + 11).sort("ecg_id"))
+    selected = pl.concat(chosen)
+    if selected.height < 1000:
+        remaining = frame.join(selected, on="ecg_id", how="anti").sort("ecg_id")
+        selected = pl.concat([selected, remaining.sample(
+            n=min(1000 - selected.height, remaining.height), seed=SEED + 13)])
+    selected = selected.head(1000).sort("ecg_id")
+    rows = []
+    for index, row in enumerate(selected.iter_rows(named=True), 1):
+        rows.append({"cohort_id": f"ptbxl_{index:04d}", "ecg_id": row["ecg_id"],
+                     "patient_id": row["patient_id"], "filename_hr": row["filename_hr"],
+                     "scp_codes": row["scp_codes"], "strat_fold": row["strat_fold"],
+                     "hr_global": float(row["HR__Global"]),
+                     "hr_ventr": float(row["HR_Ventr_Global"]) if row["HR_Ventr_Global"] is not None else "",
+                     "hr_atrial": float(row["HR_Atrial_Global"]) if row["HR_Atrial_Global"] is not None else "",
+                     "ref_hr": float(row["HR__Global"]), "hr_band": row["hr_band"]})
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    return rows
+
+
 def lead_items(names, max_leads: int | None = None):
     items = list(enumerate(names))
     return items[:max_leads] if max_leads else items
@@ -389,6 +471,30 @@ def iter_record_units(dataset: str, max_leads: int | None = None):
                     [], None, float(row["ref_hr"]), \
                     {"lead_units": units[index] if index < len(units) else "",
                      "unit_scale": 1.0, "source_split": "cohort", "repair": "truncate_10s"}
+    elif dataset == "mimic_eval":
+        for row in mimic_eval_manifest():
+            handle = wfdb.rdrecord(str(MIMIC / row["path"]))
+            fs = float(handle.fs)
+            b = min(handle.p_signal.shape[0], int(round(10.0 * fs)))
+            names = [str(n).strip() for n in handle.sig_name]
+            units = [str(u).strip() for u in (handle.units or [])]
+            for index, lead in lead_items(names, max_leads):
+                yield row["cohort_id"], 0, lead, handle.p_signal[:b, index].astype(np.float64), fs, \
+                    [], None, float(row["ref_hr"]), \
+                    {"lead_units": units[index] if index < len(units) else "",
+                     "unit_scale": 1.0, "source_split": "cohort", "repair": "truncate_10s"}
+    elif dataset == "ptbxl":
+        for row in ptbxl_manifest():
+            handle = wfdb.rdrecord(str(PTBXL / row["filename_hr"]))
+            fs = float(handle.fs)
+            b = min(handle.p_signal.shape[0], int(round(10.0 * fs)))
+            names = [str(n).strip() for n in handle.sig_name]
+            units = [str(u).strip() for u in (handle.units or [])]
+            for index, lead in lead_items(names, max_leads):
+                yield row["ecg_id"], 0, lead, handle.p_signal[:b, index].astype(np.float64), fs, \
+                    [], None, float(row["ref_hr"]), \
+                    {"lead_units": units[index] if index < len(units) else "",
+                     "unit_scale": 1.0, "source_split": str(row["strat_fold"]), "repair": "none"}
     else:
         raise ValueError(dataset)
 
@@ -647,6 +753,20 @@ def reference_lookup(dataset: str):
 
         def lookup(record, offset, lead):
             return np.array([]), None, manifest.get(record)
+        return lookup
+
+    if dataset == "mimic_eval":
+        manifest = {row["cohort_id"]: float(row["ref_hr"]) for row in mimic_eval_manifest()}
+
+        def lookup(record, offset, lead):
+            return np.array([]), None, manifest.get(record)
+        return lookup
+
+    if dataset == "ptbxl":
+        manifest = {str(row["ecg_id"]): float(row["ref_hr"]) for row in ptbxl_manifest()}
+
+        def lookup(record, offset, lead):
+            return np.array([]), None, manifest.get(str(record))
         return lookup
 
     raise ValueError(dataset)

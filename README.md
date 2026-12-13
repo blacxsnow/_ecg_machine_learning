@@ -534,19 +534,24 @@ A series of read-only analyses extend the benchmark without training or fine-tun
   `results/reports/weighted_consensus.md`.
 - `experiments/56_all_model_all_lead.py` is the data-generation benchmark for
   the five core models plus GQRS, HeartPy and BioSPPy on every lead of LUDB,
-  ISP, MIT-BIH, INCART and 5,000 MIMIC records. The tooling is complete and
-  validated; the full inference run is pending.
-- Implementation consistency fixes (shared optimal matching, cluster-span
-  auditing, ISP per-lead units, fail-closed lead decisions and run provenance)
-  are documented in `results/reports/implementation_consistency.md`. They do
-  not change the reported scientific conclusions or the production consensus.
+  ISP, MIT-BIH, INCART and 5,000 MIMIC records. The full inference run completed
+  (72,156 lead-windows, 577,248 calls; zero core-model failures); per-lead and
+  per-model tables are in `results/tables/all_model_all_lead/`.
+- `experiments/58_build_event_level_evaluation.py` builds the reusable
+  per-record × per-lead × per-model event dataset for ensemble-weight research:
+  reference, predicted and matched events plus unit detection, timing, HR,
+  lead-availability and signal-quality tables. It adds fresh 1,000-record MIMIC
+  and 1,000-patient PTB-XL cohorts and uses the shared optimal 100 ms matcher;
+  no consensus or weighting is applied. Report:
+  `results/reports/per_unit_event_evaluation.md`; tables:
+  `results/tables/per_unit_evaluation/` (ISP/MIMIC row-level local-only).
 
 ```bash
 python experiments/39_qrs_rpeak_position.py
 python experiments/40_ventricular_localisation.py --ikem-pilot 200 --overlays
 ```
 
-Row-level tables and waveform overlays are local-only. Delineator timestamps
+ISP/MIMIC row-level tables and waveform overlays are local-only. Delineator timestamps
 are labelled `qrs_estimate`, never R-peak annotations.
 
 ## External ECG datasets

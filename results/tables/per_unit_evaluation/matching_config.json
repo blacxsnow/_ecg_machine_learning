@@ -1,0 +1,7 @@
+{
+  "algorithm": "optimal_assignment",
+  "implementation": "ecg_ml.feature_bench.metrics.match_pairs",
+  "version": "optimal_assignment_v1",
+  "tolerance_ms": 100.0,
+  "one_to_one": true
+}

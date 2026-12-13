@@ -122,6 +122,18 @@ Outputs go to `results/tables/` and `results/figures/`.
   consensus >=2/>=3. Resumable inference cache, then analysis. Outputs:
   `results/tables/alllead_fusion/`.
 
+- `58_build_event_level_evaluation.py` — builds the per-record × per-lead ×
+  per-model evaluation dataset from the inference cache: one row per reference
+  event, predicted event and match, with unit-level detection, timing and HR
+  metrics, lead availability and signal quality. Predictions outside the
+  annotated window are labelled, not counted as false positives. Uses the shared
+  optimal matcher (100 ms, `optimal_assignment_v1`); no consensus or weighting.
+  Adds fresh 1,000-record MIMIC and 1,000-patient PTB-XL cohorts. `validate`
+  checks event invariants; `tools/reconcile_per_unit_evaluation.py` checks
+  pooled TP/FP/FN against the 56 tables. Outputs:
+  `results/tables/per_unit_evaluation/` (ISP/MIMIC row-level local-only).
+  Report: `results/reports/per_unit_event_evaluation.md`.
+
 - `56_all_model_all_lead.py` — all-model/all-lead data-generation benchmark:
   five core models plus GQRS/HeartPy/BioSPPy on every lead of LUDB (40 test
   records, 12 leads), ISP (475, 12 leads), MIT-BIH (48 × 6 windows, both

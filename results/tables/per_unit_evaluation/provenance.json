@@ -1,0 +1,35 @@
+{
+  "matching": {
+    "algorithm": "optimal_assignment",
+    "implementation": "ecg_ml.feature_bench.metrics.match_pairs",
+    "version": "optimal_assignment_v1",
+    "tolerance_ms": 100.0,
+    "one_to_one": true
+  },
+  "datasets": {
+    "ludb": {
+      "cache": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/all_model_all_lead/cache",
+      "config_id": "33a4e9c97261cc6d"
+    },
+    "mitdb": {
+      "cache": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/all_model_all_lead/cache",
+      "config_id": "33a4e9c97261cc6d"
+    },
+    "incart": {
+      "cache": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/all_model_all_lead/cache",
+      "config_id": "33a4e9c97261cc6d"
+    },
+    "isp": {
+      "cache": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/all_model_all_lead/cache",
+      "config_id": "33a4e9c97261cc6d"
+    },
+    "mimic_eval": {
+      "cache": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/all_model_all_lead/cache/per_unit",
+      "config_id": "b2e5205225d42cf5"
+    },
+    "ptbxl": {
+      "cache": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/all_model_all_lead/cache/per_unit",
+      "config_id": "b2e5205225d42cf5"
+    }
+  }
+}

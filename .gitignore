@@ -51,6 +51,11 @@ results/tables/experiment_a/cache/
 results/tables/experiment_a/cohort_manifest.csv
 results/tables/full_cohort_pca_unfiltered_revised/*.parquet
 results/tables/external_ecg_datasets_audit/local_only/
+results/tables/ecg_feature_benchmark/local_only/
+results/tables/all_model_all_lead/local_only/
+# Inference caches contain row-level ISP/MIMIC predictions; keep them local.
+results/tables/all_model_all_lead/cache/
+results/tables/per_unit_evaluation/local_only/
 # Full-signal audit tables and Workbench queues contain row-level ISP/MIMIC
 # identifiers; keep them local.
 results/tables/full_signal_audit
@@ -59,22 +64,6 @@ results/tables/manual_review
 datasets/ecg-workbench-processed
 # Generated per-run manifest report; the curated review report is tracked.
 results/reports/lead_decisions.md
-
-# ECG feature benchmark: row-level ISP/MIMIC-derived outputs stay local.
-results/tables/ecg_feature_benchmark/local_only/
-results/tables/ecg_feature_benchmark/predictions.csv
-results/tables/ecg_feature_benchmark/references.csv
-results/tables/ecg_feature_benchmark/inference_runs.csv
-results/tables/ecg_feature_benchmark/delineation_metrics_by_lead.csv
-results/tables/ecg_feature_benchmark/delineation_metrics_150ms_by_lead.csv
-results/tables/ecg_feature_benchmark/mimic_qc.csv
-results/tables/ecg_feature_benchmark/mimic_cohort.csv
-results/tables/ecg_feature_benchmark/overlay_index*.csv
-results/tables/ecg_feature_benchmark/manual_review_template.csv
-results/figures/ecg_feature_benchmark/overlays/*.png
-
-# Workbench label mappings are code data, not user datasets
-!tools/ecg-workbench/workbench/adapters/data/*.csv
 
 # Retired local SQLite/recorder implementation (archived, not tracked)
 /archive/
@@ -91,6 +80,5 @@ results/tables/mimic_full_localisation
 results/figures/mimic_full_localisation
 results/reports/mimic_full_localisation*.md
 
-# No waveform plots or overlay images in the public tree
+# No waveform plots or overlay images in tracked output
 results/figures/
-results/tables/all_model_all_lead/local_only/

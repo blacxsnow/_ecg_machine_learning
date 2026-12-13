@@ -1,0 +1,86 @@
+=== ludb ===
+=== mitdb ===
+  mitdb: 100/288 records
+  mitdb: 200/288 records
+=== incart ===
+  incart: 100/450 records
+  incart: 200/450 records
+  incart: 300/450 records
+  incart: 400/450 records
+=== isp ===
+  isp: 100/475 records
+  isp: 200/475 records
+  isp: 300/475 records
+  isp: 400/475 records
+=== mimic_eval ===
+  mimic_eval: 100/1000 records
+  mimic_eval: 200/1000 records
+  mimic_eval: 300/1000 records
+  mimic_eval: 400/1000 records
+  mimic_eval: 500/1000 records
+  mimic_eval: 600/1000 records
+  mimic_eval: 700/1000 records
+  mimic_eval: 800/1000 records
+  mimic_eval: 900/1000 records
+  mimic_eval: 1000/1000 records
+=== ptbxl ===
+  ptbxl: 100/1000 records
+  ptbxl: 200/1000 records
+  ptbxl: 300/1000 records
+  ptbxl: 400/1000 records
+  ptbxl: 500/1000 records
+  ptbxl: 600/1000 records
+  ptbxl: 700/1000 records
+  ptbxl: 800/1000 records
+  ptbxl: 900/1000 records
+  ptbxl: 1000/1000 records
+[
+  {
+    "dataset": "ludb",
+    "records": 40,
+    "units": 2880,
+    "reference_events": 25110,
+    "predicted_events": 29785,
+    "matches": 24612
+  },
+  {
+    "dataset": "mitdb",
+    "records": 288,
+    "units": 3456,
+    "reference_events": 44016,
+    "predicted_events": 42359,
+    "matches": 41626
+  },
+  {
+    "dataset": "incart",
+    "records": 450,
+    "units": 32400,
+    "reference_events": 419976,
+    "predicted_events": 406073,
+    "matches": 399596
+  },
+  {
+    "dataset": "isp",
+    "records": 475,
+    "units": 34200,
+    "reference_events": 428256,
+    "predicted_events": 411935,
+    "matches": 405638
+  },
+  {
+    "dataset": "mimic_eval",
+    "records": 1000,
+    "units": 72000,
+    "reference_events": 0,
+    "predicted_events": 908776,
+    "matches": 0
+  },
+  {
+    "dataset": "ptbxl",
+    "records": 1000,
+    "units": 72000,
+    "reference_events": 0,
+    "predicted_events": 847227,
+    "matches": 0
+  }
+]

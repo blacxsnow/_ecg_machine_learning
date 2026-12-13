@@ -14,6 +14,31 @@ def _finite(values) -> np.ndarray:
     return np.sort(array[np.isfinite(array)])
 
 
+def match_pairs(predicted_ms, reference_ms, tolerance_ms: float):
+    """Return optimal one-to-one index pairs and signed errors.
+
+    Pairs are ``(reference_index, predicted_index, predicted-reference)`` in
+    reference-time order.  The assignment maximises the number of pairs, then
+    minimises the total absolute timing error.
+    """
+    predicted = _finite(predicted_ms)
+    reference = _finite(reference_ms)
+    n, m = reference.size, predicted.size
+    if n == 0 or m == 0:
+        return []
+    distances = np.abs(reference[:, None] - predicted[None, :])
+    big = 1.0e9
+    cost = np.where(distances <= tolerance_ms, distances, big)
+    size = max(n, m)
+    padded = np.full((size, size), big, dtype=float)
+    padded[:n, :m] = cost
+    rows, cols = linear_sum_assignment(padded)
+    pairs = [(int(r), int(c)) for r, c in zip(rows, cols)
+             if r < n and c < m and distances[r, c] <= tolerance_ms]
+    pairs.sort(key=lambda pair: pair[0])
+    return [(r, c, float(predicted[c] - reference[r])) for r, c in pairs]
+
+
 def match_times(predicted_ms, reference_ms, tolerance_ms: float):
     """Optimal one-to-one matching of predicted to reference event times.
 
@@ -25,28 +50,10 @@ def match_times(predicted_ms, reference_ms, tolerance_ms: float):
     predicted = _finite(predicted_ms)
     reference = _finite(reference_ms)
     n, m = reference.size, predicted.size
-    if n == 0 or m == 0:
-        return {
-            "tp": 0,
-            "fp": int(m),
-            "fn": int(n),
-            "predicted": int(m),
-            "reference": int(n),
-            "matches": [],
-        }
-    distances = np.abs(reference[:, None] - predicted[None, :])
-    big = 1.0e9
-    cost = np.where(distances <= tolerance_ms, distances, big)
-    size = max(n, m)
-    padded = np.full((size, size), big, dtype=float)
-    padded[:n, :m] = cost
-    rows, cols = linear_sum_assignment(padded)
-    pairs = [(int(r), int(c)) for r, c in zip(rows, cols)
-             if r < n and c < m and distances[r, c] <= tolerance_ms]
-    pairs.sort(key=lambda pair: pair[0])
+    pairs = match_pairs(predicted, reference, tolerance_ms)
     matches = [
-        (float(reference[r]), float(predicted[c]), float(predicted[c] - reference[r]))
-        for r, c in pairs
+        (float(reference[r]), float(predicted[c]), float(error))
+        for r, c, error in pairs
     ]
     tp = len(matches)
     return {

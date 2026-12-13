@@ -137,3 +137,10 @@ def test_isp_lead_scale_rejects_unknown_or_missing_units() -> None:
         ds.isp_lead_scale([], 0)
     with pytest.raises(ValueError):
         ds.isp_lead_scale(["unknown"], 0)
+
+def test_match_pairs_exposes_indices() -> None:
+    pairs = fm.match_pairs([-9.0, 1.0], [0.0, 10.0], 10.0)
+    assert len(pairs) == 2
+    assert {r for r, _, _ in pairs} == {0, 1}
+    assert {c for _, c, _ in pairs} == {0, 1}
+    assert all(abs(error) == 9.0 for _, _, error in pairs)

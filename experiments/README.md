@@ -134,6 +134,16 @@ Outputs go to `results/tables/` and `results/figures/`.
   `results/tables/per_unit_evaluation/` (ISP/MIMIC row-level local-only).
   Report: `results/reports/per_unit_event_evaluation.md`.
 
+- `59_complementarity_analysis.py` — record-level error complementarity across
+  the six streams and twelve leads on LUDB, MIT-BIH, INCART and ISP. Pairwise
+  missed-event overlap uses the existing 100 ms matching; false-positive overlap
+  uses a separate documented 100 ms matcher. Leave-one-stream and
+  leave-one-lead ablations use an analysis-only, unweighted union (no weights,
+  no policy change). Native-record bootstrap (2,000 replicates, seed 20261214)
+  gives 95% CIs. Outputs: `results/tables/complementarity_analysis/` (ISP
+  row-level tables local-only); report:
+  `results/reports/complementarity_analysis.md`.
+
 - `56_all_model_all_lead.py` — all-model/all-lead data-generation benchmark:
   five core models plus GQRS/HeartPy/BioSPPy on every lead of LUDB (40 test
   records, 12 leads), ISP (475, 12 leads), MIT-BIH (48 × 6 windows, both

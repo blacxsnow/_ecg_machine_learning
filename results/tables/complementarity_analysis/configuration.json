@@ -1,0 +1,76 @@
+{
+  "generated_utc": "2026-12-13T20:34:29.566114+00:00",
+  "code": "experiments/59_complementarity_analysis.py",
+  "git_commit": "fd474264a0049b75346940aa2b9ac4918273a46c30e6a4d58983985142395a39",
+  "inputs": {
+    "ludb": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/per_unit_evaluation/ludb",
+    "mitdb": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/per_unit_evaluation/mitdb",
+    "incart": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/per_unit_evaluation/incart",
+    "isp": "/home/raptor/workspace/sandbox/projects/portfolio-projects/_ecg_machine_learning/results/tables/per_unit_evaluation/local_only/isp"
+  },
+  "datasets": [
+    "ludb",
+    "mitdb",
+    "incart",
+    "isp"
+  ],
+  "excluded_datasets": {
+    "mimic_eval": "no human beat annotations",
+    "ptbxl": "no human beat annotations"
+  },
+  "streams": [
+    {
+      "model": "wfdb_xqrs",
+      "stream": "rpeak",
+      "label": "XQRS/R"
+    },
+    {
+      "model": "neurokit2",
+      "stream": "rpeak",
+      "label": "NeuroKit2/R"
+    },
+    {
+      "model": "openecg",
+      "stream": "rpeak",
+      "label": "OpenECG/R"
+    },
+    {
+      "model": "openecg",
+      "stream": "qrs_estimate",
+      "label": "OpenECG/Q"
+    },
+    {
+      "model": "yolo1d",
+      "stream": "qrs_estimate",
+      "label": "YOLO/Q"
+    },
+    {
+      "model": "semiseg",
+      "stream": "qrs_estimate",
+      "label": "SemiSeg/Q"
+    }
+  ],
+  "matching": {
+    "reference_event_matching": "inherited from 58; optimal one-to-one",
+    "reference_tolerance_ms": 100.0,
+    "matcher_version": "optimal_assignment_v1",
+    "false_positive_matching": "optimal one-to-one on FP times only",
+    "false_positive_tolerance_ms": 100.0,
+    "union_rule": "analysis-only: concatenate selected streams, single-link cluster at tolerance, use cluster median, match to reference with the shared matcher",
+    "union_cluster_tolerance_ms": 100.0,
+    "weights": null
+  },
+  "bootstrap": {
+    "resampling_unit": "native_record",
+    "preserves": "all windows, leads and streams of a sampled record",
+    "replicates": 2000,
+    "seed": 20261214,
+    "ci": "percentile 2.5-97.5"
+  },
+  "notes": [
+    "No inference was rerun and no model or consensus policy was changed.",
+    "MIMIC and PTB-XL are excluded from detection complementarity.",
+    "MIT-BIH and INCART windows belong to the same native record and are resampled together.",
+    "The union rule is an analysis ablation, not a proposed detector."
+  ]
+}

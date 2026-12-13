@@ -56,6 +56,12 @@ results/tables/all_model_all_lead/local_only/
 # Inference caches contain row-level ISP/MIMIC predictions; keep them local.
 results/tables/all_model_all_lead/cache/
 results/tables/per_unit_evaluation/local_only/
+# Complementarity row-level tables that include ISP records; keep them local.
+results/tables/complementarity_analysis/*_isp.parquet
+results/tables/complementarity_analysis/record_level_performance.parquet
+results/tables/complementarity_analysis/missed_overlap_by_record.parquet
+results/tables/complementarity_analysis/fp_overlap_by_record.parquet
+results/tables/complementarity_analysis/leave_one_out_by_record.parquet
 # Full-signal audit tables and Workbench queues contain row-level ISP/MIMIC
 # identifiers; keep them local.
 results/tables/full_signal_audit

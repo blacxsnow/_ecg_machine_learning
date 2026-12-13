@@ -545,6 +545,14 @@ A series of read-only analyses extend the benchmark without training or fine-tun
   no consensus or weighting is applied. Report:
   `results/reports/per_unit_event_evaluation.md`; tables:
   `results/tables/per_unit_evaluation/` (ISP/MIMIC row-level local-only).
+- `experiments/59_complementarity_analysis.py` quantifies record-level error
+  complementarity across the six streams and twelve leads on LUDB, MIT-BIH,
+  INCART and ISP. The streams share almost all true detections; NeuroKit2 and
+  OpenECG/R add mostly independent false positives, YOLO-1D and SemiSeg
+  duplicate theirs, and a uniform union trades 2–4 pp PPV for at most 1.2 pp
+  sensitivity. Native-record bootstrap CIs use 2,000 replicates (seed 20261214).
+  Report: `results/reports/complementarity_analysis.md`; tables:
+  `results/tables/complementarity_analysis/` (ISP row-level local-only).
 
 ```bash
 python experiments/39_qrs_rpeak_position.py

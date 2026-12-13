@@ -510,12 +510,13 @@ def rr_hr(times: list[float], window_ms: float, policy: str) -> dict:
         values = values[1:-1]
     elif policy == "trim_0_5s" and len(values) > 2:
         values = [value for value in values if 500.0 <= value <= window_ms - 500.0]
+    trace_hr = 60.0 * len(values) / (window_ms / 1000.0) if window_ms > 0 else None
     if len(values) < 2:
-        return {"n_events": len(values), "n_rr": 0}
+        return {"n_events": len(values), "n_rr": 0, "trace_time_average_hr": trace_hr}
     rr = np.diff(values) / 1000.0
     rr = rr[rr > 0]
     if rr.size == 0:
-        return {"n_events": len(values), "n_rr": 0}
+        return {"n_events": len(values), "n_rr": 0, "trace_time_average_hr": trace_hr}
     flags = []
     if (rr < 0.30).mean() > 0.20:
         flags.append("frequent_rr_below_0.30s")
@@ -532,6 +533,7 @@ def rr_hr(times: list[float], window_ms: float, policy: str) -> dict:
         "rr_min_s": float(rr.min()),
         "rr_max_s": float(rr.max()),
         "rr_cv": float(rr.std(ddof=1) / rr.mean()) if rr.size > 1 else None,
+        "trace_time_average_hr": trace_hr,
         "hr_from_median_rr": hr_from_median,
         "hr_mean_instantaneous": hr_mean,
         "hr_min": float(60.0 / rr.max()),

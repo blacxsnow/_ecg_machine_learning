@@ -6,6 +6,7 @@ import math
 from collections import Counter
 
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 
 
 def _finite(values) -> np.ndarray:
@@ -14,32 +15,46 @@ def _finite(values) -> np.ndarray:
 
 
 def match_times(predicted_ms, reference_ms, tolerance_ms: float):
-    """One-to-one greedy matching of predicted to reference event times."""
+    """Optimal one-to-one matching of predicted to reference event times.
+
+    Maximises the number of matched pairs first, then minimises the total
+    absolute timing error among maximum-cardinality assignments.  The returned
+    ``matches`` are ordered by reference time.
+    """
 
     predicted = _finite(predicted_ms)
     reference = _finite(reference_ms)
-    used = np.zeros(predicted.size, dtype=bool)
-    matches = []
-    for ref in reference:
-        if predicted.size == 0:
-            break
-        candidates = np.where(~used)[0]
-        if candidates.size == 0:
-            break
-        distances = np.abs(predicted[candidates] - ref)
-        best = int(candidates[int(np.argmin(distances))])
-        if distances.min() <= tolerance_ms:
-            used[best] = True
-            matches.append((float(ref), float(predicted[best]), float(predicted[best] - ref)))
+    n, m = reference.size, predicted.size
+    if n == 0 or m == 0:
+        return {
+            "tp": 0,
+            "fp": int(m),
+            "fn": int(n),
+            "predicted": int(m),
+            "reference": int(n),
+            "matches": [],
+        }
+    distances = np.abs(reference[:, None] - predicted[None, :])
+    big = 1.0e9
+    cost = np.where(distances <= tolerance_ms, distances, big)
+    size = max(n, m)
+    padded = np.full((size, size), big, dtype=float)
+    padded[:n, :m] = cost
+    rows, cols = linear_sum_assignment(padded)
+    pairs = [(int(r), int(c)) for r, c in zip(rows, cols)
+             if r < n and c < m and distances[r, c] <= tolerance_ms]
+    pairs.sort(key=lambda pair: pair[0])
+    matches = [
+        (float(reference[r]), float(predicted[c]), float(predicted[c] - reference[r]))
+        for r, c in pairs
+    ]
     tp = len(matches)
-    fn = reference.size - tp
-    fp = predicted.size - tp
     return {
         "tp": int(tp),
-        "fp": int(fp),
-        "fn": int(fn),
-        "predicted": int(predicted.size),
-        "reference": int(reference.size),
+        "fp": int(m - tp),
+        "fn": int(n - tp),
+        "predicted": int(m),
+        "reference": int(n),
         "matches": matches,
     }
 

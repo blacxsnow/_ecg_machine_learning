@@ -118,7 +118,7 @@ def test_iter_chunks_respects_record_limit(monkeypatch):
     for record in ("a", "b", "c"):
         for offset in (0, 300):
             for lead in ("i", "ii"):
-                units.append((record, offset, lead, np.zeros(4), 1.0, [], None, None))
+                units.append((record, offset, lead, np.zeros(4), 1.0, [], None, None, {}))
 
     def fake_units(dataset, max_leads=None):
         yield from units
@@ -131,3 +131,47 @@ def test_iter_chunks_respects_record_limit(monkeypatch):
 
     chunks = list(MODULE.iter_chunks("ludb", size=1))
     assert [len({unit[0] for unit in chunk}) for chunk in chunks] == [1, 1, 1]
+
+def test_classify_call_task_statuses():
+    base = MODULE.classify_call("wfdb_xqrs", 5, 5, 0, {}, {}, False)
+    assert base == {"inference_status": "complete", "detection_status": "events",
+                    "delineation_status": "not_applicable"}
+    zero = MODULE.classify_call("wfdb_xqrs", 0, 0, 0, {}, {}, False)
+    assert zero["detection_status"] == "zero_detection"
+    partial = MODULE.classify_call("yolo1d", 4, 0, 4,
+                                   {"n_pairs": 4, "skipped_onsets": 1, "unused_offsets": 0},
+                                   {}, False)
+    assert partial["detection_status"] == "events"
+    assert partial["delineation_status"] == "partial"
+    failed = MODULE.classify_call("openecg", 2, 0, 2, {"n_pairs": 1},
+                                  {"rpeak_error": "RuntimeError"}, False)
+    assert failed["detection_status"] == "failed"
+    crashed = MODULE.classify_call("openecg", 0, 0, 0, {}, {}, True)
+    assert crashed == {"inference_status": "failed", "detection_status": "failed",
+                       "delineation_status": "failed"}
+
+
+def test_build_provenance_is_deterministic_and_complete():
+    first = MODULE.build_provenance(["ludb"])
+    second = MODULE.build_provenance(["ludb"])
+    assert first["config_id"] == second["config_id"]
+    assert len(first["config_id"]) == 16
+    assert set(first["models"]) == set(MODULE.MODELS)
+    assert first["window_ms"] == MODULE.WINDOW_MS
+    assert first["device"] in {"cpu", "cuda"}
+
+def test_flatline_run_fraction():
+    assert MODULE.flatline_run_fraction(np.zeros(500), 500.0) == pytest.approx(1.0)
+    t = np.linspace(0, 1, 500)
+    assert MODULE.flatline_run_fraction(np.sin(2 * np.pi * 2 * t), 500.0) < 0.1
+    values = np.r_[np.zeros(100), np.arange(1, 401)]
+    assert MODULE.flatline_run_fraction(values, 500.0) == pytest.approx(100 / 500)
+
+
+def test_mimic_hr_uses_single_machine_reference():
+    metrics, reference = MODULE.hr_metric_pairs("mimic")
+    assert metrics == [("median", "machine_hr")]
+    assert reference == "machine_hr"
+    metrics, reference = MODULE.hr_metric_pairs("incart")
+    assert reference == "reference_beats"
+    assert {name for name, _ in metrics} == {"median", "trace", "low", "high"}

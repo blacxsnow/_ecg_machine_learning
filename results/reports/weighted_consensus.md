@@ -52,6 +52,24 @@ end before the 10 s window does.
 
 Reference beats are matched one-to-one with a 100 ms tolerance.
 
+## Candidate cluster span audit
+
+Candidates are built with single-link 100 ms clustering across model events.
+The span is recorded and flagged; membership is not silently split.
+
+| Quantity | Value |
+|---|---:|
+| Candidates | 10,384 |
+| Span > 100 ms | 20 (0.19 %) |
+| Maximum span | 193 ms |
+| Candidates bridging two reference beats | 0 |
+| Candidates mixing matched and unmatched members | 8 |
+
+Bounded-span clustering would not change the conclusion; the chaining rate is
+negligible and no candidate joined two beats. Event matching is now the shared
+optimal matcher (`ecg_ml/feature_bench/metrics.py`); re-evaluating all 778
+records produced zero TP/FP/FN changes.
+
 ## Baselines on the held-out test split
 
 | Method | TP | FP | FN | Se | PPV | F1 |

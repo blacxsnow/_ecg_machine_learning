@@ -43,6 +43,7 @@ def test_cluster_events_chains_and_preserves_provenance():
     assert fused[0]["leads"] == "I|II|V1"
     assert fused[0]["n_events"] == 3
     assert fused[0]["spread_ms"] == pytest.approx(160.0)
+    assert fused[0]["span_flagged"] is True
     assert fused[1]["n_leads"] == 1
 
 
@@ -107,3 +108,15 @@ def test_hr_from_median_rr():
     times = [0.0, 800.0, 1600.0, 2400.0]
     assert MODULE.hr_from_median_rr(times) == pytest.approx(75.0)
     assert MODULE.hr_from_median_rr([0.0, 800.0]) is None
+
+def test_cluster_events_flags_span_beyond_tolerance():
+    # 0/90/180: consecutive gaps are within tolerance, total span is not.
+    events = [
+        {"time_ms": 0.0, "lead": "I", "base_model": "xqrs", "kind": "rpeak"},
+        {"time_ms": 90.0, "lead": "II", "base_model": "xqrs", "kind": "rpeak"},
+        {"time_ms": 180.0, "lead": "V1", "base_model": "xqrs", "kind": "rpeak"},
+    ]
+    fused = MODULE.cluster_events(events, tolerance=100.0)
+    assert len(fused) == 1
+    assert fused[0]["spread_ms"] == pytest.approx(180.0)
+    assert fused[0]["span_flagged"] is True

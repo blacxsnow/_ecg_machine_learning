@@ -47,6 +47,46 @@ def fetch_decisions(api_base: str, destination: Path) -> None:
         raise SystemExit(f"could not fetch {url}: {exc}") from exc
 
 
+def validate_decisions(path: Path, manifest_uids: set[str],
+                       queue_uids: set[str] | None = None) -> list[str]:
+    """Fail-closed validation of the Workbench decision export.
+
+    Returns a list of human-readable errors.  An empty list means the file is
+    internally consistent and every decision refers to a frozen cohort record.
+    """
+    if not path.exists():
+        return []
+    errors: list[str] = []
+    seen: dict[tuple[str, str], str] = {}
+    with path.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        required = {"record_uid", "lead", "decision"}
+        missing = required - set(reader.fieldnames or [])
+        if missing:
+            return [f"decision file missing columns: {', '.join(sorted(missing))}"]
+        for line_number, row in enumerate(reader, start=2):
+            uid = (row.get("record_uid") or "").strip()
+            lead = (row.get("lead") or "").strip()
+            decision = (row.get("decision") or "").strip().lower()
+            if not uid or not lead:
+                errors.append(f"line {line_number}: empty record_uid or lead")
+                continue
+            if decision not in {"include", "exclude"}:
+                errors.append(f"line {line_number}: unsupported decision {decision!r}")
+                continue
+            if uid not in manifest_uids:
+                errors.append(f"line {line_number}: {uid} is not in the frozen cohort")
+            key = (uid, lead)
+            if key in seen:
+                errors.append(f"line {line_number}: duplicate decision for {uid}/{lead} "
+                              f"({seen[key]} vs {decision})")
+            else:
+                seen[key] = decision
+    for uid in sorted((queue_uids or set()) - manifest_uids):
+        errors.append(f"review queue UID not in frozen cohort: {uid}")
+    return errors
+
+
 def load_decisions(path: Path) -> dict[str, dict[str, list[str]]]:
     """Return confirmed and proposed lead decisions grouped by record_uid."""
     grouped: dict[str, dict[str, list[str]]] = defaultdict(
@@ -402,10 +442,14 @@ def main() -> int:
         fetch_decisions(args.api, decisions_path)
         print(f"fetched decisions to {decisions_path}")
 
+    manifest = pl.read_parquet(manifest_path)
+    manifest_uids = {str(value) for value in manifest["record_uid"].to_list()}
+    queue_uids = load_queue_uids(Path(args.review_queue))
+    errors = validate_decisions(decisions_path, manifest_uids, queue_uids)
+    if errors:
+        raise SystemExit("decision validation failed:\n- " + "\n- ".join(errors))
     decisions = load_decisions(decisions_path)
     complete_drop, partial = load_auto_screen(out_dir)
-    queue_uids = load_queue_uids(Path(args.review_queue))
-    manifest = pl.read_parquet(manifest_path)
     frame = build_manifests(manifest, decisions, complete_drop, partial, queue_uids)
     summary = write_outputs(frame, out_dir)
     write_report(summary, Path(args.report))

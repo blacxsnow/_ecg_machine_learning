@@ -39,6 +39,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from ecg_ml.feature_bench import datasets as ds  # noqa: E402
+from ecg_ml.feature_bench.metrics import match_times  # noqa: E402
 
 LOC = PROJECT_ROOT / "results/tables/ventricular_localisation"
 BENCH = PROJECT_ROOT / "results/tables/ecg_feature_benchmark"
@@ -87,6 +88,7 @@ def cluster_candidates(rows: list[dict]) -> list[dict]:
             "n_models": len(models),
             "n_leads": max(r["n_leads"] for r in cluster),
             "spread_ms": float(max(times) - min(times)),
+            "span_flagged": bool(max(times) - min(times) > CLUSTER_MS),
             "n_events": len(cluster),
             "has_rpeak": any(r["kind"] == "rpeak" for r in cluster),
             "has_qrs": any(r["kind"] == "qrs_estimate" for r in cluster),
@@ -249,6 +251,23 @@ def run() -> int:
         n_ref[key] = total
         records.append(key)
 
+    span_rows = []
+    for dataset in ("ludb", "mitdb", "incart"):
+        spans = [c["spread_ms"] for key, items in candidates.items() if key[0] == dataset
+                 for c in items]
+        if spans:
+            flagged = sum(1 for value in spans if value > CLUSTER_MS)
+            span_rows.append({"dataset": dataset, "candidates": len(spans),
+                              "span_flagged": flagged,
+                              "fraction_flagged": flagged / len(spans),
+                              "max_span_ms": max(spans),
+                              "p99_span_ms": float(np.percentile(spans, 99))})
+    if span_rows:
+        with (OUT / "cluster_span_audit.csv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(span_rows[0]))
+            writer.writeheader()
+            writer.writerows(span_rows)
+
     splits = assign_splits(records)
     with (OUT / "splits.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=["dataset", "record", "split", "n_ref", "n_candidates"])
@@ -287,19 +306,8 @@ def run() -> int:
 
     def prf_selected(sel, key):
         ref = refs[key]
-        predicted = sorted(c["time_ms"] for c in sel)
-        used = set()
-        tp = 0
-        for value in sorted(ref):
-            best = None
-            for index, pred in enumerate(predicted):
-                if index in used or abs(pred - value) > MATCH_MS:
-                    continue
-                if best is None or abs(pred - value) < abs(best[1]):
-                    best = (index, pred - value)
-            if best is not None:
-                used.add(best[0]); tp += 1
-        return {"tp": tp, "fp": len(sel) - tp, "fn": ref.size - tp}
+        counts = match_times([c["time_ms"] for c in sel], ref, MATCH_MS)
+        return {"tp": counts["tp"], "fp": counts["fp"], "fn": counts["fn"]}
 
     def ratio(tp, fp, fn):
         se = tp / (tp + fn) if tp + fn else None

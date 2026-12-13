@@ -52,13 +52,13 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 import wfdb
-from scipy.optimize import linear_sum_assignment
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from ecg_ml.feature_bench import datasets as ds  # noqa: E402
-from ecg_ml.feature_bench.models import build_model, YOLO_ROOT  # noqa: E402
+from ecg_ml.feature_bench.models import build_model, YOLO_ROOT, SEMISEG_ROOT  # noqa: E402
+from ecg_ml.feature_bench.metrics import match_times  # noqa: E402
 
 OUT = PROJECT_ROOT / "results/tables/all_model_all_lead"
 CACHE = OUT / "cache"
@@ -84,6 +84,107 @@ LUDB_SPLIT = YOLO_ROOT / "weights/ecg/splits/fold_0/test.txt"
 
 def load_alpha() -> dict:
     return json.loads(ALPHA_FIT.read_text())
+
+
+def _package_version(name: str) -> str:
+    try:
+        from importlib.metadata import version
+        return version(name)
+    except Exception:
+        return ""
+
+
+def build_provenance(datasets: list[str]) -> dict:
+    """Structured model, preprocessing and environment provenance."""
+    import torch
+
+    import numpy
+    import polars
+
+    try:
+        import heartpy
+    except Exception:
+        heartpy = None
+    try:
+        import biosppy
+    except Exception:
+        biosppy = None
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    yolo_dir = YOLO_ROOT / "weights/ecg"
+    provenance = {
+        "window_ms": WINDOW_MS,
+        "match_ms": MATCH_MS,
+        "datasets": datasets,
+        "device": device,
+        "python": sys.version.split()[0],
+        "packages": {
+            "numpy": numpy.__version__,
+            "polars": polars.__version__,
+            "torch": torch.__version__,
+            "wfdb": _package_version("wfdb"),
+            "neurokit2": _package_version("neurokit2"),
+            "openecg": _package_version("openecg"),
+            "heartpy": _package_version("heartpy"),
+            "biosppy": _package_version("biosppy"),
+            "scipy": _package_version("scipy"),
+        },
+        "models": {
+            "wfdb_xqrs": {"checkpoint": "wfdb builtin", "preprocessing": "raw signal, native fs"},
+            "wfdb_gqrs": {"checkpoint": "wfdb builtin", "preprocessing": "raw signal, native fs"},
+            "neurokit2": {"checkpoint": "neurokit2 builtin", "preprocessing": "ecg_clean(neurokit)"},
+            "heartpy": {"checkpoint": "heartpy builtin", "preprocessing": "raw signal, native fs"},
+            "biosppy": {"checkpoint": "biosppy builtin", "preprocessing": "biosppy ecg internal"},
+            "openecg": {"checkpoint": "bundled ONNX codec", "preprocessing": "resample 500 Hz"},
+            "yolo1d": {"checkpoint": str(yolo_dir / "best.pt"),
+                       "thresholds": str(yolo_dir / "thresholds.json"),
+                       "preprocessing": "resample 500 Hz, fixed 5000 samples, z-score"},
+            "semiseg": {"checkpoint": str(SEMISEG_ROOT / "checkpoints/resnet18_supervised.pth"),
+                        "preprocessing": "resample 250 Hz, 0.67-40 Hz, fixed 2500 samples, z-score"},
+        },
+    }
+    digest = hashlib.sha256(json.dumps(provenance, sort_keys=True).encode()).hexdigest()
+    provenance["config_id"] = digest[:16]
+    return provenance
+
+
+def hr_metric_pairs(dataset: str):
+    """Reference pairs for HR validation.
+
+    MIMIC has one machine scalar, compared only with the central median-RR
+    estimate. Labelled datasets compare each estimator with its own reference.
+    """
+    if dataset == "mimic":
+        return [("median", "machine_hr")], "machine_hr"
+    return ([("median", "ref_median"), ("trace", "ref_trace"),
+             ("low", "ref_low"), ("high", "ref_high")], "reference_beats")
+
+
+def classify_call(model_name: str, n_events: int, rpeak_n: int, qrs_n: int,
+                  audit: dict, diagnostics: dict, failed: bool) -> dict:
+    """Task-level status for one model call."""
+    if failed:
+        return {"inference_status": "failed", "detection_status": "failed",
+                "delineation_status": "failed"}
+    if model_name in RPEAK_MODELS:
+        detection = "events" if n_events > 0 else "zero_detection"
+        return {"inference_status": "complete", "detection_status": detection,
+                "delineation_status": "not_applicable"}
+    if model_name == "openecg":
+        detection = "failed" if diagnostics.get("rpeak_error") else (
+            "events" if rpeak_n > 0 else "zero_detection")
+    else:
+        detection = "events" if qrs_n > 0 else "zero_detection"
+    pairs = audit.get("n_pairs") or 0
+    unpaired = (audit.get("skipped_onsets") or 0) + (audit.get("unused_offsets") or 0)
+    if pairs == 0:
+        delineation = "zero_detection"
+    elif unpaired:
+        delineation = "partial"
+    else:
+        delineation = "complete"
+    return {"inference_status": "complete", "detection_status": detection,
+            "delineation_status": delineation}
 
 
 def alpha_for(lead: str, fit: dict) -> float:
@@ -121,6 +222,19 @@ def pair_qrs_audit(onsets, offsets, min_ms: float = 30.0, max_ms: float = 300.0)
     return pairs, audit
 
 
+def flatline_run_fraction(values, fs: float, min_ms: float = 50.0) -> float:
+    """Fraction of samples inside constant runs of at least ``min_ms``."""
+    data = np.asarray(values, dtype=float)
+    data = data[np.isfinite(data)]
+    if data.size < 2:
+        return 1.0
+    changes = np.flatnonzero(np.diff(data) != 0)
+    edges = np.concatenate(([-1], changes, [data.size - 1]))
+    runs = np.diff(edges)
+    minimum = max(2, int(round(min_ms * fs / 1000.0)))
+    return float(runs[runs >= minimum].sum() / data.size)
+
+
 def hr_values(times_ms) -> dict:
     values = np.sort(np.asarray(times_ms, dtype=float))
     out = {"n": int(values.size)}
@@ -136,23 +250,9 @@ def hr_values(times_ms) -> dict:
 
 
 def match_events(predicted, reference, tolerance: float = MATCH_MS) -> dict:
-    """Optimal one-to-one matching: maximise matches, then minimise total |error|."""
-    predicted = np.sort(np.asarray(predicted, dtype=float))
-    reference = np.sort(np.asarray(reference, dtype=float))
-    n, m = reference.size, predicted.size
-    if n == 0 or m == 0:
-        return {"tp": 0, "fp": m, "fn": n, "mae": None, "bias": None}
-    distances = np.abs(reference[:, None] - predicted[None, :])
-    big = 1e9
-    cost = np.where(distances <= tolerance, distances, big)
-    size = max(n, m)
-    padded = np.full((size, size), big, dtype=float)
-    padded[:n, :m] = cost
-    rows, cols = linear_sum_assignment(padded)
-    pairs = [(r, c) for r, c in zip(rows, cols) if r < n and c < m and distances[r, c] <= tolerance]
-    errors = np.array([predicted[c] - reference[r] for r, c in pairs], dtype=float)
-    tp = len(pairs)
-    return {"tp": tp, "fp": m - tp, "fn": n - tp,
+    counts = match_times(predicted, reference, tolerance)
+    errors = np.asarray([item[2] for item in counts["matches"]], dtype=float)
+    return {"tp": counts["tp"], "fp": counts["fp"], "fn": counts["fn"],
             "mae": float(np.abs(errors).mean()) if errors.size else None,
             "bias": float(errors.mean()) if errors.size else None}
 
@@ -221,19 +321,20 @@ def iter_record_units(dataset: str, max_leads: int | None = None):
                 str(PROJECT_ROOT / "datasets/lobachevsky-university-electrocardiography-database-1.0.1/data"
                     / record))
             names = [str(n).strip().lower() for n in handle.sig_name]
+            units = [str(u).strip() for u in (handle.units or [])]
             for index, lead in lead_items(names, max_leads):
                 reference = ds.ludb_reference(record, lead)
+                unit = units[index] if index < len(units) else ""
                 yield record, 0, lead, handle.p_signal[:, index].astype(np.float64), float(handle.fs), \
-                    list(reference.rpeaks_ms), reference.zone_ms, None
+                    list(reference.rpeaks_ms), reference.zone_ms, None, \
+                    {"lead_units": unit, "unit_scale": 1.0, "source_split": "test",
+                     "repair": "none"}
     elif dataset == "isp":
         for row in ds.isp_rows():
             path = (ds.ISP_ROOT / ("train_data" if row["split"] == "train" else "test_data")
                     / str(row["file_name"]))
             handle = wfdb.rdrecord(str(path))
-            units = [str(u).strip().lower() for u in (handle.units or [])]
-            if len(set(units)) > 1:
-                raise ValueError(f"ISP {row['file_name']}: mixed lead units {units}")
-            scale = 0.001 if units and units[0] == "mkv" else 1.0
+            units = [str(u).strip() for u in (handle.units or [])]
             reference = ds.isp_reference(row, "ii")
             onsets = reference.waves.get("QRS_onset", [])
             offsets = reference.waves.get("QRS_offset", [])
@@ -245,9 +346,13 @@ def iter_record_units(dataset: str, max_leads: int | None = None):
             key = f"{row['split']}:{row['file_name']}"
             names = [str(n).strip().lower() for n in handle.sig_name]
             for index, lead in lead_items(names, max_leads):
+                scale = ds.isp_lead_scale(units, index)
                 signal = handle.p_signal[:, index].astype(np.float64) * scale
                 yield key, 0, lead, signal, float(handle.fs), peaks, \
-                    (0.0, float(signal.size * 1000.0 / handle.fs)), None
+                    (0.0, float(signal.size * 1000.0 / handle.fs)), None, \
+                    {"lead_units": units[index] if index < len(units) else "",
+                     "unit_scale": scale, "source_split": row["split"],
+                     "repair": "unit_scale" if scale != 1.0 else "none"}
     elif dataset in {"mitdb", "incart"}:
         ids = ds.mit_records() if dataset == "mitdb" else ds.incart_records()
         for record in ids:
@@ -266,18 +371,24 @@ def iter_record_units(dataset: str, max_leads: int | None = None):
                 a = int(round(start * fs / 1000.0))
                 b = a + int(round(WINDOW_MS * fs / 1000.0))
                 names = [str(n).strip() for n in handle.sig_name]
+                units = [str(u).strip() for u in (handle.units or [])]
                 for index, lead in lead_items(names, max_leads):
                     yield record, offset, lead, handle.p_signal[a:b, index].astype(np.float64), fs, \
-                        list(refs), (0.0, WINDOW_MS), None
+                        list(refs), (0.0, WINDOW_MS), None, \
+                        {"lead_units": units[index] if index < len(units) else "",
+                         "unit_scale": 1.0, "source_split": dataset, "repair": "none"}
     elif dataset == "mimic":
         for row in mimic_manifest():
             handle = wfdb.rdrecord(str(MIMIC / row["path"]))
             fs = float(handle.fs)
             b = min(handle.p_signal.shape[0], int(round(10.0 * fs)))
             names = [str(n).strip() for n in handle.sig_name]
+            units = [str(u).strip() for u in (handle.units or [])]
             for index, lead in lead_items(names, max_leads):
                 yield row["cohort_id"], 0, lead, handle.p_signal[:b, index].astype(np.float64), fs, \
-                    [], None, float(row["ref_hr"])
+                    [], None, float(row["ref_hr"]), \
+                    {"lead_units": units[index] if index < len(units) else "",
+                     "unit_scale": 1.0, "source_split": "cohort", "repair": "truncate_10s"}
     else:
         raise ValueError(dataset)
 
@@ -363,19 +474,38 @@ def run(datasets: list[str], max_records: int | None = None, max_leads: int | No
             model._get_codec()
         models[name] = model
 
+    provenance = build_provenance(datasets)
+    config_id = provenance["config_id"]
+    (cache_root(tag) / "provenance.json").write_text(
+        json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+
     for dataset in datasets:
         print(f"=== {dataset} ===", flush=True)
         for chunk_index, chunk in enumerate(iter_chunks(dataset, CHUNK[dataset], max_records, max_leads)):
             event_path, call_path = chunk_files(dataset, chunk_index, tag)
-            if event_path.exists() and call_path.exists():
+            signal_path = cache_root(tag) / f"signals_{dataset}_{chunk_index:04d}.parquet"
+            if event_path.exists() and call_path.exists() and signal_path.exists():
                 print(f"  chunk {chunk_index + 1} cached", flush=True)
                 continue
             event_rows = []
             call_rows = []
+            signal_rows = []
             started_chunk = time.perf_counter()
             seen_records = set()
-            for record, offset, lead, signal, fs, reference_ms, zone, _ref_hr in chunk:
+            for record, offset, lead, signal, fs, reference_ms, zone, _ref_hr, meta in chunk:
                 seen_records.add(record)
+                values = np.asarray(signal, dtype=float)
+                finite = values[np.isfinite(values)]
+                signal_rows.append({
+                    "dataset": dataset, "record": record, "offset_s": offset, "lead": lead,
+                    "fs": float(fs), "n_samples": int(values.size),
+                    "lead_units": meta.get("lead_units", ""),
+                    "unit_scale": float(meta.get("unit_scale", 1.0)),
+                    "source_split": meta.get("source_split", ""),
+                    "repair": meta.get("repair", "none"),
+                    "nonfinite_samples": int(values.size - finite.size),
+                    "flatline_fraction": flatline_run_fraction(values, fs),
+                })
                 alpha = alpha_for(lead, fit)
                 for model_name in models_to_run:
                     started = time.perf_counter()
@@ -386,14 +516,20 @@ def run(datasets: list[str], max_records: int | None = None, max_leads: int | No
                         diagnostics = getattr(models[model_name], "last_diagnostics", {}) or {}
                     except Exception as exc:
                         events = []
-                        audit = {"skipped_onsets": None, "unused_offsets": None}
+                        audit = {"skipped_onsets": None, "unused_offsets": None,
+                                 "n_pairs": 0}
                         status = f"error:{type(exc).__name__}"
                     runtime_ms = (time.perf_counter() - started) * 1000.0
+                    rpeak_n = sum(1 for kind, _ in events if kind == "rpeak")
+                    qrs_n = len(events) - rpeak_n
+                    states = classify_call(model_name, len(events), rpeak_n, qrs_n,
+                                           audit, diagnostics, status != "ok")
                     call_rows.append({
                         "dataset": dataset, "record": record, "offset_s": offset, "lead": lead,
-                        "model": model_name, "status": status,
+                        "model": model_name, "config_id": config_id,
+                        "status": status, **states,
                         "error": diagnostics.get("error", ""),
-                        "n_events": len(events),
+                        "n_events": len(events), "n_rpeaks": rpeak_n, "n_qrs_events": qrs_n,
                         "unpaired_onsets": audit.get("skipped_onsets"),
                         "unpaired_offsets": audit.get("unused_offsets"),
                         "rpeak_error": diagnostics.get("rpeak_error", ""),
@@ -408,13 +544,22 @@ def run(datasets: list[str], max_records: int | None = None, max_leads: int | No
                             "lead": pl.Utf8, "model": pl.Utf8, "kind": pl.Utf8,
                             "event_index": pl.Int64, "time_ms": pl.Float64}
             call_schema = {"dataset": pl.Utf8, "record": pl.Utf8, "offset_s": pl.Int64,
-                           "lead": pl.Utf8, "model": pl.Utf8, "status": pl.Utf8,
-                           "error": pl.Utf8, "n_events": pl.Int64,
+                           "lead": pl.Utf8, "model": pl.Utf8, "config_id": pl.Utf8,
+                           "status": pl.Utf8, "inference_status": pl.Utf8,
+                           "detection_status": pl.Utf8, "delineation_status": pl.Utf8,
+                           "error": pl.Utf8, "n_events": pl.Int64, "n_rpeaks": pl.Int64,
+                           "n_qrs_events": pl.Int64,
                            "unpaired_onsets": pl.Int64, "unpaired_offsets": pl.Int64,
                            "rpeak_error": pl.Utf8, "delineation_error": pl.Utf8,
                            "runtime_ms": pl.Float64}
+            signal_schema = {"dataset": pl.Utf8, "record": pl.Utf8, "offset_s": pl.Int64,
+                             "lead": pl.Utf8, "fs": pl.Float64, "n_samples": pl.Int64,
+                             "lead_units": pl.Utf8, "unit_scale": pl.Float64,
+                             "source_split": pl.Utf8, "repair": pl.Utf8,
+                             "nonfinite_samples": pl.Int64, "flatline_fraction": pl.Float64}
             pl.DataFrame(event_rows, schema=event_schema).write_parquet(event_path)
             pl.DataFrame(call_rows, schema=call_schema).write_parquet(call_path)
+            pl.DataFrame(signal_rows, schema=signal_schema).write_parquet(signal_path)
             elapsed = time.perf_counter() - started_chunk
             print(f"  chunk {chunk_index + 1} done in {elapsed:.1f}s "
                   f"({len(event_rows)} events, {len(call_rows)} calls, "
@@ -494,6 +639,7 @@ def analyze(datasets: list[str], tag: str = "") -> int:
     beat_frames = []
     hr_metric_frames = []
     coverage_frames = []
+    signal_qc_frames = []
 
     for dataset in datasets:
         event_files = sorted(root.glob(f"events_{dataset}_*.parquet"))
@@ -586,12 +732,7 @@ def analyze(datasets: list[str], tag: str = "") -> int:
         if hr_parts:
             hr_frame = pl.concat([pl.read_parquet(path) for path in hr_parts])
             hr_frame.write_csv(target_dir / f"hr_units_{dataset}.csv")
-            metrics = [("median", "ref_median"), ("trace", "ref_trace"),
-                       ("low", "ref_low"), ("high", "ref_high")]
-            reference_type = "reference_beats"
-            if dataset == "mimic":
-                metrics = [(m, "machine_hr") for m in ("median", "trace", "low", "high")]
-                reference_type = "machine_hr"
+            metrics, reference_type = hr_metric_pairs(dataset)
             for metric, reference_col in metrics:
                 if reference_col not in hr_frame.columns:
                     continue
@@ -624,13 +765,32 @@ def analyze(datasets: list[str], tag: str = "") -> int:
 
         coverage = calls.group_by(["dataset", "model"]).agg([
             pl.len().alias("calls"),
-            (pl.col("status") == "ok").sum().alias("ok"),
+            (pl.col("inference_status") == "complete").sum().alias("inference_complete"),
+            (pl.col("inference_status") == "failed").sum().alias("inference_failed"),
+            (pl.col("detection_status") == "events").sum().alias("detection_events"),
+            (pl.col("detection_status") == "zero_detection").sum().alias("detection_zero"),
+            (pl.col("detection_status") == "failed").sum().alias("detection_failed"),
+            (pl.col("delineation_status") == "complete").sum().alias("delineation_complete"),
+            (pl.col("delineation_status") == "partial").sum().alias("delineation_partial"),
+            (pl.col("delineation_status") == "zero_detection").sum().alias("delineation_zero"),
+            (pl.col("delineation_status") == "failed").sum().alias("delineation_failed"),
+            (pl.col("delineation_status") == "not_applicable").sum().alias("delineation_na"),
             (pl.col("n_events") == 0).sum().alias("zero_event_calls"),
-            (pl.col("status") != "ok").sum().alias("failed_calls"),
             pl.col("runtime_ms").median().alias("median_ms"),
             pl.col("runtime_ms").sum().alias("total_ms"),
         ])
         coverage_frames.append(coverage)
+
+        signal_files = sorted(root.glob(f"signals_{dataset}_*.parquet"))
+        if signal_files:
+            signals = pl.concat([pl.read_parquet(path) for path in signal_files])
+            signal_qc_frames.append(signals.group_by("dataset").agg([
+                pl.len().alias("lead_windows"),
+                (pl.col("unit_scale") != 1.0).sum().alias("unit_scaled_windows"),
+                (pl.col("nonfinite_samples") > 0).sum().alias("windows_with_nonfinite"),
+                (pl.col("flatline_fraction") > 0.5).sum().alias("flatline_windows"),
+                pl.col("nonfinite_samples").sum().alias("nonfinite_samples"),
+            ]))
 
     if beat_frames:
         beat = pl.concat(beat_frames, how="diagonal_relaxed")
@@ -657,6 +817,8 @@ def analyze(datasets: list[str], tag: str = "") -> int:
         coverage = pl.concat(coverage_frames, how="diagonal_relaxed")
         coverage.write_csv(OUT / "coverage.csv")
         coverage.select(["dataset", "model", "calls", "median_ms", "total_ms"]).write_csv(OUT / "runtime.csv")
+    if signal_qc_frames:
+        pl.concat(signal_qc_frames, how="diagonal_relaxed").write_csv(OUT / "signal_qc.csv")
     print("wrote analysis tables to", OUT)
     return 0
 

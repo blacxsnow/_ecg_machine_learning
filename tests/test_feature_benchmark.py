@@ -108,3 +108,32 @@ def test_resample_and_fixed_length() -> None:
     assert fixed.size == 2000
     cropped = ds.fixed_length(signal, 500)
     assert cropped.size == 500
+
+def test_match_times_is_maximum_cardinality() -> None:
+    # Nearest-greedy would match ref 0 to pred 1 and leave ref 10 unmatched.
+    result = fm.match_times([-9.0, 1.0], [0.0, 10.0], 10.0)
+    assert result["tp"] == 2
+    assert result["fp"] == 0
+    assert result["fn"] == 0
+
+
+def test_match_times_minimises_error_among_maximum_matches() -> None:
+    result = fm.match_times([2.0, 98.0], [0.0, 100.0], 10.0)
+    assert result["tp"] == 2
+    assert [round(abs(m[2]), 1) for m in result["matches"]] == [2.0, 2.0]
+
+def test_isp_lead_scale_uses_selected_lead() -> None:
+    units = ["mkv", "mv", "mkv"]
+    assert ds.isp_lead_scale(units, 0) == 0.001
+    assert ds.isp_lead_scale(units, 1) == 1.0
+    assert ds.isp_lead_scale(units, 2) == 0.001
+    assert ds.isp_lead_scale(units, 0, units="native") == 1.0
+
+
+def test_isp_lead_scale_rejects_unknown_or_missing_units() -> None:
+    with pytest.raises(ValueError):
+        ds.isp_lead_scale(["mkv"], 3)
+    with pytest.raises(ValueError):
+        ds.isp_lead_scale([], 0)
+    with pytest.raises(ValueError):
+        ds.isp_lead_scale(["unknown"], 0)

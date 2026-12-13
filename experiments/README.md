@@ -76,6 +76,11 @@ Outputs go to `results/tables/` and `results/figures/`.
   `results/figures/mimic_full_localisation/` and
   `results/reports/mimic_full_localisation.md`.
 
+- `34_lead_decision_manifests.py` — builds training/evaluation manifests from
+  Workbench lead decisions. The builder now fails closed on unknown record
+  UIDs, duplicate or conflicting decisions, unsupported decision strings,
+  empty fields and review-queue UIDs outside the frozen cohort.
+
 - `45_build_task2_review_queue.py` — builds the `.queue` file and `index.json`
   for the 101 Task 2 review candidates, maps benchmark windows to Workbench
   record ids, and seeds the queue note with the candidate reason. Output is
@@ -126,8 +131,11 @@ Outputs go to `results/tables/` and `results/figures/`.
   reference-zone-clipped primary metrics plus full-window sensitivity, and a
   call-level audit table that keeps zero-detection and failed calls. Matching
   is optimal (maximum cardinality, minimum timing error); MIMIC uses one
-  deterministic, hashed manifest and a single machine-HR comparison. Resumable
-  chunked parquet cache; ISP/MIMIC row-level outputs stay local-only.
+  deterministic, hashed manifest and a single machine-HR comparison. Call rows
+  carry task-level statuses plus a `config_id`; `provenance.json` records
+  model/checkpoint/preprocessing identity, and a per-lead signal table records
+  units, scaling, repair and QC. Resumable chunked parquet cache; ISP/MIMIC
+  row-level outputs stay local-only.
 
 - `55_integration_comparison.py` — Part C comparison of core single-lead
   consensus2, all-lead consensus2, the Part B weighted rule on the scored lead,
@@ -144,6 +152,7 @@ Outputs go to `results/tables/` and `results/figures/`.
   the existing fused event tables (LUDB, MIT-BIH, INCART). Candidate clusters
   carry model support, cross-lead support, spread and edge distance; record-level
   fit/validation/test splits; constrained objective (max Se s.t. PPV >= 0.97,
-  HR MAE <= 1.5 bpm) with Pareto frontier and ablations. Outputs:
-  `results/tables/weighted_consensus/` and
+  HR MAE <= 1.5 bpm) with Pareto frontier and ablations. Candidate clusters
+  carry a span flag and `cluster_span_audit.csv`; matching uses the shared
+  optimal matcher. Outputs: `results/tables/weighted_consensus/` and
   `results/reports/weighted_consensus.md`.

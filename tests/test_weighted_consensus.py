@@ -43,6 +43,7 @@ def test_cluster_candidates_features():
     assert first["n_leads"] == 3
     assert first["has_rpeak"] and first["has_qrs"]
     assert first["spread_ms"] == pytest.approx(60.0)
+    assert first["span_flagged"] is False
 
 
 def test_best_threshold_respects_ppv_constraint():
@@ -92,3 +93,14 @@ def test_reference_events_ludb_clusters_near_duplicates(tmp_path, monkeypatch):
             clustered.append([value])
     medians = [np.median(c) for c in clustered]
     assert medians == pytest.approx([110.0, 500.0])
+
+def test_cluster_candidates_flags_chained_span():
+    rows = [
+        {"base_model": "xqrs", "kind": "rpeak", "time_ms": 0.0, "n_leads": 1, "spread_ms": 0.0},
+        {"base_model": "openecg", "kind": "rpeak", "time_ms": 90.0, "n_leads": 1, "spread_ms": 0.0},
+        {"base_model": "yolo1d", "kind": "qrs_estimate", "time_ms": 180.0, "n_leads": 1, "spread_ms": 0.0},
+    ]
+    candidates = MODULE.cluster_candidates(rows)
+    assert len(candidates) == 1
+    assert candidates[0]["spread_ms"] == pytest.approx(180.0)
+    assert candidates[0]["span_flagged"] is True

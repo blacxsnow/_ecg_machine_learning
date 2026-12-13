@@ -536,6 +536,10 @@ A series of read-only analyses extend the benchmark without training or fine-tun
   the five core models plus GQRS, HeartPy and BioSPPy on every lead of LUDB,
   ISP, MIT-BIH, INCART and 5,000 MIMIC records. The tooling is complete and
   validated; the full inference run is pending.
+- Implementation consistency fixes (shared optimal matching, cluster-span
+  auditing, ISP per-lead units, fail-closed lead decisions and run provenance)
+  are documented in `results/reports/implementation_consistency.md`. They do
+  not change the reported scientific conclusions or the production consensus.
 
 ```bash
 python experiments/39_qrs_rpeak_position.py

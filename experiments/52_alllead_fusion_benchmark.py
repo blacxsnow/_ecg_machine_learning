@@ -39,6 +39,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from ecg_ml.feature_bench import datasets as ds  # noqa: E402
+from ecg_ml.feature_bench.metrics import match_times  # noqa: E402
 from ecg_ml.feature_bench.models import build_model  # noqa: E402
 
 OUT = PROJECT_ROOT / "results/tables/alllead_fusion"
@@ -107,6 +108,7 @@ def cluster_events(events: list[dict], tolerance: float = FUSE_MS) -> list[dict]
             "models": "|".join(models),
             "n_events": len(cluster),
             "spread_ms": float(max(times) - min(times)),
+            "span_flagged": bool(max(times) - min(times) > tolerance),
             "kinds": "|".join(sorted({e["kind"] for e in cluster})),
             "weight": float(sum(e.get("quality", 1.0) for e in cluster)),
         })
@@ -114,26 +116,10 @@ def cluster_events(events: list[dict], tolerance: float = FUSE_MS) -> list[dict]
 
 
 def match_events(predicted, reference, tolerance: float = MATCH_MS) -> dict:
-    predicted = sorted(float(v) for v in predicted)
-    reference = sorted(float(v) for v in reference)
-    used = set()
-    tp = 0
-    errors = []
-    for ref in reference:
-        best = None
-        for index, pred in enumerate(predicted):
-            if index in used or abs(pred - ref) > tolerance:
-                continue
-            if best is None or abs(pred - ref) < abs(best[1]):
-                best = (index, pred - ref)
-        if best is not None:
-            used.add(best[0])
-            tp += 1
-            errors.append(best[1])
-    fp = len(predicted) - tp
-    fn = len(reference) - tp
-    errors = np.asarray(errors, dtype=float)
-    return {"tp": tp, "fp": fp, "fn": fn, "n_pred": len(predicted), "n_ref": len(reference),
+    counts = match_times(predicted, reference, tolerance)
+    errors = np.asarray([item[2] for item in counts["matches"]], dtype=float)
+    return {"tp": counts["tp"], "fp": counts["fp"], "fn": counts["fn"],
+            "n_pred": counts["predicted"], "n_ref": counts["reference"],
             "mae": float(np.abs(errors).mean()) if errors.size else None,
             "bias": float(errors.mean()) if errors.size else None}
 
@@ -589,6 +575,31 @@ def analyze() -> int:
         writer = csv.DictWriter(handle, fieldnames=list(strategy_rows[0]))
         writer.writeheader()
         writer.writerows(strategy_rows)
+
+    # cross-lead cluster span audit (single-link semantics retained)
+    audit_rows = []
+    for dataset in ("incart", "mitdb"):
+        stream_keys = {(key[0], row["model"], row["kind"])
+                       for key, rows in events.items() for row in rows}
+        for model in MODELS:
+            for kind in sorted({k for (d, m, k) in stream_keys if d == dataset and m == model}):
+                spans = []
+                for key, streams in fused.items():
+                    if key[0] != dataset:
+                        continue
+                    spans.extend(c["spread_ms"] for c in streams.get((model, kind), []))
+                if spans:
+                    flagged = sum(1 for value in spans if value > FUSE_MS)
+                    audit_rows.append({"dataset": dataset, "model": model, "kind": kind,
+                                       "clusters": len(spans), "span_flagged": flagged,
+                                       "fraction_flagged": flagged / len(spans),
+                                       "max_span_ms": max(spans),
+                                       "p99_span_ms": float(np.percentile(spans, 99))})
+    if audit_rows:
+        with (OUT / "cluster_span_audit.csv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(audit_rows[0]))
+            writer.writeheader()
+            writer.writerows(audit_rows)
 
     # ---------- consensus + HR
     def all_clusters_for(key):

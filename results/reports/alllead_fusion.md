@@ -138,6 +138,40 @@ All eight are recovered by all-lead fusion (consensus2 and consensus3):
 
 (1 = fused or consensus event within 100 ms of the beat, using all leads.)
 
+## Clustering span audit and matching
+
+Cross-lead fusion retains single-link clustering with a 100 ms timestamp
+tolerance. That is a de-duplication mechanism, not a claim that all members
+belong to one physiological event, so every cluster now records its span and a
+`span_flagged` bit.
+
+Measured on this benchmark (19,445 clusters):
+
+| Quantity | Value |
+|---|---:|
+| Clusters with span > 100 ms | 322 (1.66 %) |
+| Maximum span | 626.5 ms |
+| Clusters bridging two reference beats | 0 |
+| Clusters mixing matched and unmatched members | 128 |
+
+A bounded-span alternative (split when max-min > 100 ms) adds 333 clusters and
+lowers INCART precision/F1 because it stops absorbing duplicate lead detections:
+
+| Model | Single-link F1 | Bounded F1 | Extra FP |
+|---|---:|---:|---:|
+| XQRS | 0.8890 | 0.8543 | +138 |
+| NeuroKit2 | 0.9433 | 0.9184 | +85 |
+| SemiSeg | 0.9642 | 0.9569 | +25 |
+| YOLO-1D | 0.9396 | 0.9314 | +28 |
+
+Single-link is therefore retained, with the span audit written to
+`cluster_span_audit.csv`. No cluster bridged two annotated beats in this sample.
+
+Event matching now uses the shared optimal matcher from
+`ecg_ml/feature_bench/metrics.py` (maximum cardinality, then minimum total
+timing error). Re-evaluation of these 1,440 streams produced zero TP/FP/FN
+changes, so the published metrics are unchanged.
+
 ## Findings
 
 1. **Precordial leads are the best single leads**; lead I is the worst and

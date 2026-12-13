@@ -176,6 +176,27 @@ def isp_rows() -> list[dict]:
     return rows
 
 
+def isp_lead_scale(header_units, index: int, units: str = "mV") -> float:
+    """Return the scale factor for one ISP lead.
+
+    ISP headers label microvolts as the non-standard ``mkv``.  The scale must
+    come from the selected lead, not from the first lead in the record.
+    """
+    if units == "native":
+        return 1.0
+    values = [str(unit).strip().lower() for unit in (header_units or [])]
+    if not values:
+        raise ValueError("ISP header has no units; cannot convert amplitudes")
+    if index < 0 or index >= len(values):
+        raise ValueError(f"ISP unit index {index} outside header units {len(values)}")
+    unit = values[index]
+    if unit in {"mv", "millivolt", "millivolts"}:
+        return 1.0
+    if unit == "mkv":
+        return 0.001
+    raise ValueError(f"unsupported ISP lead unit {unit!r}")
+
+
 def isp_signal(
     row: dict,
     lead: str = "ii",
@@ -198,13 +219,7 @@ def isp_signal(
     index = names.index(key)
     signal = np.asarray(record.p_signal[:, index], dtype=np.float64)
     header_units = list(getattr(record, "units", []) or [])
-    if (
-        units == "mV"
-        and header_units
-        and str(header_units[0]).strip().lower() == "mkv"
-    ):
-        # ISP uses the non-standard label "mkv" for microvolts.
-        signal = signal / 1000.0
+    signal = signal * isp_lead_scale(header_units, index, units)
     return signal, float(record.fs), key
 
 

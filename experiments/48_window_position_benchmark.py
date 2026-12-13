@@ -526,6 +526,13 @@ def run_variable() -> int:
                 with torch.inference_mode():
                     features = model.predict(window, fs, lead)
             except Exception:
+                rows.append({
+                    "model": "openecg", "arm": target["arm"], "dataset": target["dataset"],
+                    "target_id": target["target_id"], "context_s": context_s,
+                    "target_hit": 0, "strict_hit": 0,
+                    "center_error_ms": "", "onset_error_ms": "", "offset_error_ms": "",
+                    "status": "error",
+                })
                 continue
             peaks = []
             qrs = []
@@ -562,6 +569,7 @@ def run_variable() -> int:
                 "center_error_ms": center_error if center_error is not None else "",
                 "onset_error_ms": onset_error if onset_error is not None else "",
                 "offset_error_ms": offset_error if offset_error is not None else "",
+                "status": "ok",
             })
         if index % 20 == 0:
             print(f"openecg-variable: {index}/{len(targets)} targets", flush=True)

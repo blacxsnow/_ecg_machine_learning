@@ -83,16 +83,19 @@ def run() -> int:
             alpha = module.alpha_for(lead, fit)
             x = signal[a:b, index]
             for model_name in MODELS:
+                status = "ok"
                 try:
                     events = module.predict_events(model_name, models[model_name], x, fs, lead, alpha)
-                except Exception:
+                except Exception as exc:
                     events = []
+                    status = f"error:{type(exc).__name__}"
                 hit = any(abs(e["time_ms"] - target_ms) <= module.MATCH_MS for e in events)
                 per_lead[model_name].extend({**e, "lead": lead, "base_model": model_name}
                                             for e in events)
                 rows.append({"dataset": dataset, "record": record, "beat_s": f"{beat_s:.3f}",
                              "window_start_s": f"{start_s:.2f}", "lead": lead, "model": model_name,
-                             "n_events": len(events), "target_detected": int(hit)})
+                             "n_events": len(events), "target_detected": int(hit),
+                             "status": status})
 
         # fused per model across leads
         fused = {}

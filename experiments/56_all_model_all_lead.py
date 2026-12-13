@@ -395,6 +395,17 @@ def iter_record_units(dataset: str, max_leads: int | None = None):
 
 # ------------------------------------------------------------------ inference
 
+def run_scope_signature(datasets, max_records, max_leads, max_models, models_to_run) -> str:
+    """Signature of the inference scope; prevents cache mixing across runs."""
+    payload = {
+        "datasets": list(datasets), "max_records": max_records,
+        "max_leads": max_leads, "max_models": max_models,
+        "models": list(models_to_run), "offsets_s": list(OFFSETS_S),
+        "window_ms": WINDOW_MS, "match_ms": MATCH_MS,
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:12]
+
+
 def cache_root(tag: str = "") -> Path:
     return CACHE / tag if tag else CACHE
 
@@ -476,6 +487,23 @@ def run(datasets: list[str], max_records: int | None = None, max_leads: int | No
 
     provenance = build_provenance(datasets)
     config_id = provenance["config_id"]
+    scope = {
+        "scope_signature": run_scope_signature(datasets, max_records, max_leads,
+                                               max_models, models_to_run),
+        "config_id": config_id,
+        "datasets": datasets, "max_records": max_records, "max_leads": max_leads,
+        "max_models": max_models, "models": models_to_run,
+    }
+    run_meta = cache_root(tag) / "run.json"
+    if run_meta.exists():
+        previous = json.loads(run_meta.read_text(encoding="utf-8"))
+        if (previous.get("scope_signature") != scope["scope_signature"]
+                or previous.get("config_id") != config_id):
+            raise SystemExit(
+                "cache tag contains a different run scope or configuration: "
+                f"tag={tag!r}. Use a new --cache-tag or remove the cache directory.")
+    else:
+        run_meta.write_text(json.dumps(scope, indent=2) + "\n", encoding="utf-8")
     (cache_root(tag) / "provenance.json").write_text(
         json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
 

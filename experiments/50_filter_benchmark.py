@@ -266,6 +266,8 @@ def run() -> int:
 
     windows = []
     per_model = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0})
+    error_counts = defaultdict(int)
+    consensus_errors = defaultdict(int)
     per_record = []
     for entry in records:
         item = load_record(entry)
@@ -278,12 +280,15 @@ def run() -> int:
             filtered = apply_filter(filt, item["signal"], item["fs"])
             x = filtered[start:end]
             model_events = {}
+            unit_error = False
             for name in MODELS:
                 try:
                     with torch.inference_mode():
                         features = models[name].predict(x, item["fs"], item["lead"])
                 except Exception:
                     model_events[name] = np.array([])
+                    error_counts[(filt, name, item["dataset"], item["split"])] += 1
+                    unit_error = True
                     continue
                 if name in {"xqrs", "neurokit2", "openecg"}:
                     events = np.array([float(f.time_ms) for f in features if f.feature == "R_peak"])
@@ -300,6 +305,10 @@ def run() -> int:
                 bucket["tp"] += tp
                 bucket["fp"] += fp
                 bucket["fn"] += fn
+            if unit_error:
+                for dataset_key in (item["dataset"], "all"):
+                    for split_key in (item["split"], "all"):
+                        consensus_errors[(filt, dataset_key, split_key)] += 1
             consensus = consensus_events(model_events)
             tp, fp, fn = beat_metrics(consensus, refs)
             per_model[(filt, "consensus2", item["dataset"], item["split"])]["tp"] += tp
@@ -333,6 +342,7 @@ def run() -> int:
             "sensitivity": tp / (tp + fn) if tp + fn else None,
             "ppv": tp / (tp + fp) if tp + fp else None,
             "f1": 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else None,
+            "errors": error_counts.get((filt, model, dataset, split), 0),
         })
     with (OUT / "metrics_by_filter_model.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
@@ -358,6 +368,7 @@ def run() -> int:
             "n_hr": len(errors),
             "hr_mae": float(np.mean(errors)) if errors else None,
             "hr_rmse": float(np.sqrt(np.mean(np.square(errors)))) if errors else None,
+            "consensus_errors": consensus_errors.get((filt, dataset, split), 0),
         })
     with (OUT / "consensus_by_filter.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))

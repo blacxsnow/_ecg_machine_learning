@@ -68,3 +68,14 @@ def test_missing_columns_fail(tmp_path):
     path = write_csv(tmp_path / "d.csv", ["record_uid", "lead"], [["uid1", "V1"]])
     errors = MODULE.validate_decisions(path, {"uid1"})
     assert errors and "missing columns" in errors[0]
+
+def test_later_records_excludes_currently_eligible():
+    import polars as pl
+
+    frame = pl.DataFrame({
+        "record_uid": ["a", "b", "c"],
+        "training_eligible": [True, False, False],
+        "training_eligible_later": [True, True, False],
+    })
+    later = MODULE.later_records(frame)
+    assert later["record_uid"].to_list() == ["b"]

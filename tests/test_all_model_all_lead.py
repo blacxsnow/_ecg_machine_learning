@@ -175,3 +175,11 @@ def test_mimic_hr_uses_single_machine_reference():
     metrics, reference = MODULE.hr_metric_pairs("incart")
     assert reference == "reference_beats"
     assert {name for name, _ in metrics} == {"median", "trace", "low", "high"}
+
+def test_run_scope_signature_changes_with_scope():
+    a = MODULE.run_scope_signature(["ludb"], 1, 2, 3, list(MODULE.MODELS[:3]))
+    b = MODULE.run_scope_signature(["ludb"], 1, 2, 3, list(MODULE.MODELS[:3]))
+    c = MODULE.run_scope_signature(["ludb"], 10, 2, 3, list(MODULE.MODELS[:3]))
+    d = MODULE.run_scope_signature(["ludb"], 1, 2, 2, list(MODULE.MODELS[:2]))
+    assert a == b
+    assert a != c and a != d

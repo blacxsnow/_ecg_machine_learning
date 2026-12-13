@@ -14,6 +14,8 @@ import sqlite3
 from datetime import date
 from pathlib import Path
 
+import wfdb
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CANDIDATES = PROJECT_ROOT / "results/tables/ventricular_localisation/manual_review_candidates.csv"
 EVENTS = PROJECT_ROOT / "results/tables/ventricular_localisation/events_reconciled.csv"
@@ -23,9 +25,29 @@ BATCH_DBS = [
     PROJECT_ROOT / "results/tables/mimic_full_localisation/batch1/checkpoint.sqlite",
     PROJECT_ROOT / "results/tables/mimic_full_localisation/batch2/checkpoint.sqlite",
 ]
+MITDB_ROOT = PROJECT_ROOT / "datasets/mit-bih-arrhythmia-database-1.0.0"
 OUT = PROJECT_ROOT / "results/tables/manual_review/queues"
 QUEUE_ID = "task2_manual_candidates"
 QUEUE_LABEL = "Task 2 manual candidates"
+
+
+def choose_mitdb_lead(names: list[str]) -> tuple[str, int]:
+    """Prefer MLII when present; otherwise use the record's first lead."""
+    cleaned = [str(name).strip() for name in names]
+    for index, name in enumerate(cleaned):
+        if name.upper() in {"MLII", "ML II"}:
+            return name, index
+    if cleaned:
+        return cleaned[0], 0
+    return "MLII", 0
+
+
+def mitdb_lead(record: str) -> tuple[str, int]:
+    try:
+        header = wfdb.rdheader(str(MITDB_ROOT / record))
+        return choose_mitdb_lead([str(name) for name in header.sig_name])
+    except Exception:
+        return "MLII", 0
 
 
 def native_record(dataset: str, record: str) -> tuple[str, int, str]:
@@ -93,7 +115,7 @@ def main() -> int:
             record, segment, start = native_record(dataset, source_record)
             extra = {}
         if dataset == "mitdb":
-            lead, lead_index = "MLII", 0
+            lead, lead_index = mitdb_lead(record)
         elif dataset in {"incart", "mimic"}:
             lead, lead_index = "II", 1
         else:

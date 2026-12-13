@@ -77,3 +77,28 @@ descriptive columns; they are not presented as four validated references.
 - Challenge 2020 deduplication and the frozen cohort were not rerun or modified.
 - The Workbench queue-path fix is deferred to the standalone workbench repo.
 - Experiment 29 and the frozen feature-benchmark tables were not regenerated.
+
+## 7. Operational and benchmark-scope fixes
+
+- **Experiment 56 cache scope.** Each cache tag now records a scope signature
+  (datasets, record/lead/model limits, model list) and the configuration hash in
+  `run.json`. Reusing a tag with different parameters or a different
+  configuration now fails instead of silently reusing a smoke chunk.
+- **Experiment 45 MIT-BIH lead.** The queue builder reads the record's lead
+  order and prefers MLII when present; `104` now reports `V5` instead of a
+  non-existent `MLII`.
+- **Experiment 33 cohort windows.** Cohort records now reach the centre-window
+  branch regardless of source, and `window_start_s` reports the exact
+  `start/fs` (895 s for a 1,800 s INCART record, not 890 s). The 8-bit rail is
+  `(-127, 127)`, consistent with the full-signal audit.
+- **Experiment 34 later-eligibility.** `training_eligible_later_records.csv`
+  now contains only records that are not training-eligible now (partial or
+  awaiting review), not every training-eligible record.
+- **Experiment 52 resume.** Completion is tracked in a call-level
+  `done_calls.csv`; zero-event calls are recorded, and legacy event-only caches
+  are moved aside rather than trusted.
+- **Failure accounting.** 48 and 49 count model exceptions as misses; 50 and 54
+  record an explicit error status instead of an indistinguishable empty result.
+- **Workbench setup.** Added `tools/setup-workbench.sh`, which initialises the
+  pinned submodule when one is configured and is a no-op in this archive.
+

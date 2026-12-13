@@ -120,3 +120,13 @@ def test_cluster_events_flags_span_beyond_tolerance():
     assert len(fused) == 1
     assert fused[0]["spread_ms"] == pytest.approx(180.0)
     assert fused[0]["span_flagged"] is True
+
+def test_read_done_includes_zero_event_calls(tmp_path):
+    path = tmp_path / "done.csv"
+    path.write_text(
+        "dataset,record,offset_s,lead,model,status,n_events,runtime_ms\n"
+        "incart,I01,0,II,xqrs,ok,0,10.0\n"
+        "incart,I01,0,II,openecg,ok,9,12.0\n")
+    keys = MODULE.read_done(path)
+    assert ("incart", "I01", 0, "II", "xqrs") in keys
+    assert len(keys) == 2

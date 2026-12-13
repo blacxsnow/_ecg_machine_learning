@@ -394,6 +394,15 @@ def _source_rail_info(
     return leads
 
 
+def centre_window(sig_len: int, fs: float) -> tuple[int, str]:
+    """Return (segment_index, exact window_start_s) for a centre-cropped cache."""
+    segment_samples = int(round(10.0 * fs))
+    if segment_samples <= 0:
+        return 0, "0"
+    start = max(0, (sig_len - segment_samples) // 2)
+    return start // segment_samples, f"{start / fs:g}"
+
+
 def _review_info(
     db: str,
     root: Path | None,
@@ -403,7 +412,9 @@ def _review_info(
     lead_index: int | None,
 ) -> tuple[int | None, str, str, str, str]:
     """Return (lead_index, segment, window_start_s, raw_duration_s, audit_window)."""
-    if db not in LONG_DBS or root is None:
+    if root is None:
+        return lead_index, "0", "0", "", "full record"
+    if db not in LONG_DBS and dataset != "cohort":
         return lead_index, "0", "0", "", "full record"
 
     try:
@@ -423,10 +434,9 @@ def _review_info(
     if dataset == "cohort":
         # The frozen cohort audit reads the cache, which centre-crops long
         # records to a 10 s window.
-        start = max(0, (sig_len - segment_samples) // 2)
-        segment = start // segment_samples
+        segment, window_start_s = centre_window(sig_len, fs)
         label = "centre 10 s" if duration > 10.5 else "full record"
-        return lead_index, str(segment), str(segment * 10), f"{duration:.3f}", label
+        return lead_index, str(segment), window_start_s, f"{duration:.3f}", label
 
     if duration <= 10.5:
         return lead_index, "0", "0", f"{duration:.3f}", "full record"

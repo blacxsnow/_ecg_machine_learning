@@ -102,3 +102,15 @@ def test_review_info_finds_anomaly_segment_for_long_source(tmp_path):
     assert start == "10"
     assert float(duration) == 12.0
     assert label == "anomaly segment"
+
+
+def test_centre_window_uses_exact_start():
+    fs = 257.0
+    sig_len = int(round(1800.0 * fs))
+    segment, start_s = module.centre_window(sig_len, fs)
+    assert segment == 89
+    assert start_s == "895"
+
+
+def test_eight_bit_rail_is_symmetric():
+    assert module.DIGITAL_LIMITS["80"] == (-127, 127)

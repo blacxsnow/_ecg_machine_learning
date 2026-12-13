@@ -261,12 +261,17 @@ def build_manifests(
     return pl.DataFrame(rows, infer_schema_length=None)
 
 
+def later_records(frame: pl.DataFrame) -> pl.DataFrame:
+    """Records that may train later but are not training-eligible now."""
+    return frame.filter(pl.col("training_eligible_later") & ~pl.col("training_eligible"))
+
+
 def write_outputs(frame: pl.DataFrame, out_dir: Path) -> dict[str, int]:
     out_dir.mkdir(parents=True, exist_ok=True)
     frame.write_csv(out_dir / "cohort_lead_manifest.csv")
 
     training = frame.filter(pl.col("training_eligible"))
-    later = frame.filter(pl.col("training_eligible_later"))
+    later = later_records(frame)
     complete = frame.filter(pl.col("auto_screen_class") == "complete_drop")
     partial = frame.filter(pl.col("auto_screen_class") == "partial_auto")
     dropped = frame.filter(

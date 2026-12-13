@@ -259,6 +259,22 @@ def event_cache_path() -> Path:
     return OUT / "events_raw.csv"
 
 
+def done_cache_path() -> Path:
+    return OUT / "done_calls.csv"
+
+
+def read_done(path: Path) -> set:
+    """Read completed (dataset, record, offset, lead, model) calls."""
+    keys = set()
+    if not path.exists():
+        return keys
+    with path.open() as handle:
+        for row in csv.DictReader(handle):
+            keys.add((row["dataset"], row["record"], int(row["offset_s"]),
+                      row["lead"], row["model"]))
+    return keys
+
+
 def load_cache() -> tuple[dict, set]:
     cache = {}
     keys = set()
@@ -277,15 +293,26 @@ def load_cache() -> tuple[dict, set]:
 def run_inference() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     fit = load_alpha()
-    cache, done_keys = load_cache()
+    path = event_cache_path()
+    done_path = done_cache_path()
+    if not done_path.exists() and path.exists():
+        backup = path.with_suffix(".csv.bak")
+        path.rename(backup)
+        print(f"moved legacy event cache to {backup}; starting a clean call manifest", flush=True)
+    done_keys = read_done(done_path)
     header = ["dataset", "record", "offset_s", "lead", "model", "kind", "event_index",
               "time_ms", "status", "runtime_ms"]
-    path = event_cache_path()
     new_file = not path.exists()
     handle = path.open("a", newline="")
     writer = csv.DictWriter(handle, fieldnames=header)
     if new_file:
         writer.writeheader()
+    done_new = not done_path.exists()
+    done_handle = done_path.open("a", newline="")
+    done_writer = csv.DictWriter(done_handle, fieldnames=[
+        "dataset", "record", "offset_s", "lead", "model", "status", "n_events", "runtime_ms"])
+    if done_new:
+        done_writer.writeheader()
 
     models = load_models()
     records = []
@@ -329,6 +356,11 @@ def run_inference() -> int:
                     events = []
                     status = f"error:{type(exc).__name__}"
                 runtime_ms = (time.perf_counter() - started) * 1000.0
+                done_writer.writerow({"dataset": dataset, "record": record,
+                                      "offset_s": offset, "lead": lead, "model": model_name,
+                                      "status": status, "n_events": len(events),
+                                      "runtime_ms": f"{runtime_ms:.3f}"})
+                done_handle.flush()
                 for event_index, event in enumerate(events):
                     writer.writerow({"dataset": dataset, "record": record, "offset_s": offset,
                                      "lead": lead, "model": model_name, "kind": event["kind"],
@@ -339,7 +371,8 @@ def run_inference() -> int:
                 done_keys.add((dataset, record, offset, lead, model_name))
         print(f"[{index}/{total}] {dataset} {record} @{offset}s", flush=True)
     handle.close()
-    print(f"events cached at {path}")
+    done_handle.close()
+    print(f"events cached at {path}; calls at {done_path}")
     return 0
 
 

@@ -33,7 +33,7 @@ import importlib.util
 import json
 import random
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -221,6 +221,7 @@ def run():
     torch.set_num_threads(2)
     fit = json.loads(ALPHA_FIT.read_text())
     results = {model: {} for model in MODELS}
+    window_errors = Counter()
     for model_name in MODELS:
         model = build_model("wfdb_xqrs" if model_name == "xqrs" else model_name)
         if hasattr(model, "_load"):
@@ -236,7 +237,8 @@ def run():
                 with torch.inference_mode():
                     features = model.predict(signal, window["fs"], window["lead"])
             except Exception:
-                continue
+                features = []
+                window_errors[model_name] += 1
             events = []
             if model_name in {"xqrs", "neurokit2", "openecg"}:
                 events = [(window["start_ms"] + float(f.time_ms), f.confidence)

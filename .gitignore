@@ -90,3 +90,7 @@ results/figures/consensus_ablation
 results/tables/mimic_full_localisation
 results/figures/mimic_full_localisation
 results/reports/mimic_full_localisation*.md
+
+# No waveform plots or overlay images in the public tree
+results/figures/
+results/tables/all_model_all_lead/local_only/

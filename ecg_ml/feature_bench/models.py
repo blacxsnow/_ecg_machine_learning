@@ -102,16 +102,27 @@ class NeuroKit2Model(BaseModel):
             cleaned, sampling_rate=float(fs), method="neurokit"
         )
         rpeaks = np.asarray(peak_info["ECG_R_Peaks"], dtype=float)
-        for sample in rpeaks[np.isfinite(rpeaks)]:
+        finite = rpeaks[np.isfinite(rpeaks)]
+        valid = finite[(finite >= 0) & (finite < len(cleaned))]
+        self.last_diagnostics = {
+            "n_rpeaks": int(valid.size),
+            "n_nonfinite": int(rpeaks.size - finite.size),
+            "n_out_of_range": int(finite.size - valid.size),
+            "rpeak_error": "",
+            "delineation_error": "",
+            "error": "",
+        }
+        for sample in valid:
             features.append(_feature(self.name, "R_peak", lead, sample, fs))
         try:
             _, delineation = nk.ecg_delineate(
                 cleaned,
-                rpeaks.astype(int),
+                valid.astype(int),
                 sampling_rate=float(fs),
                 method="dwt",
             )
-        except Exception:
+        except Exception as exc:
+            self.last_diagnostics["delineation_error"] = type(exc).__name__
             delineation = {}
         mapping = {
             "ECG_P_Onsets": "P_onset",
@@ -248,13 +259,16 @@ class OpenECGModel(BaseModel):
                 continue
             features.append(_feature(self.name, f"{wave}_onset", lead, start, 500.0))
             features.append(_feature(self.name, f"{wave}_offset", lead, end, 500.0))
+        self.last_diagnostics = {"rpeak_error": "", "n_rpeaks": 0, "error": ""}
         try:
             peaks = openecg.detect_qrs(signal_500, fs=500)
-            for sample in np.asarray(peaks, dtype=float):
-                if np.isfinite(sample):
-                    features.append(_feature(self.name, "R_peak", lead, sample, 500.0))
-        except Exception:
-            pass
+            peaks = np.asarray(peaks, dtype=float)
+            peaks = peaks[np.isfinite(peaks)]
+            self.last_diagnostics["n_rpeaks"] = int(peaks.size)
+            for sample in peaks:
+                features.append(_feature(self.name, "R_peak", lead, sample, 500.0))
+        except Exception as exc:
+            self.last_diagnostics["rpeak_error"] = type(exc).__name__
         return features
 
 

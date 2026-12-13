@@ -80,3 +80,70 @@ Outputs go to `results/tables/` and `results/figures/`.
   for the 101 Task 2 review candidates, maps benchmark windows to Workbench
   record ids, and seeds the queue note with the candidate reason. Output is
   local-only under `results/tables/manual_review/queues/`.
+
+- `48_window_position_benchmark.py` — read-only window-position benchmark for
+  the delineating models (`yolo1d`, `semiseg`) and OpenECG: 20 records per
+  dataset, 0.25 s start-position steps, two targets per record. Measures
+  detection sensitivity versus distance from the window edge and the boundary
+  timing margin, so overlap requirements are evidence-based. Outputs:
+  `results/tables/window_position_benchmark/`,
+  `results/figures/window_position_benchmark/` and
+  `results/reports/window_position_benchmark.md`. Overlays are local-only.
+
+- `49_pvc_polarity_sensitivity.py` — read-only PVC/VPB/VT sensitivity study on
+  full 30-minute MIT-BIH and INCART records, splitting ventricular beats by
+  polarity relative to each record's median normal-QRS template. Reports
+  N/`V_same`/`V_inv`/`VT_same`/`VT_inv` sensitivity per model. Outputs:
+  `results/tables/pvc_polarity_sensitivity/summary.csv` and
+  `results/reports/pvc_polarity_sensitivity.md`. Aggregate tables only.
+
+- `50_filter_benchmark.py` — filter ablation on the manual-review failure
+  records plus sampled high-F1 controls. Applies five standard ECG filter
+  chains (raw, 0.5–40 Hz monitor, 0.05 Hz–0.45 fs diagnostic, baseline-only,
+  median-baseline) to the whole trace, then scores the core models and
+  consensus >=2 on the same 10 s window. Outputs:
+  `results/tables/filter_benchmark/` and
+  `results/reports/filter_benchmark.md`.
+
+- `51_filter_figures.py` — trace figures for the filter ablation: leads I, II
+  and V1–V6 of selected INCART records, overlaying raw, 0.5–40 Hz monitor and
+  median-baseline traces, with per-lead consensus events marked. Outputs
+  local-only PNGs under `results/figures/filter_benchmark/`.
+
+- `52_alllead_fusion_benchmark.py` — all-lead fusion benchmark for INCART
+  (12 leads) and MIT-BIH (2 leads): 20 deterministic records per dataset, six
+  10 s windows, five core models, per-lead metrics, within-model cross-lead
+  fusion, validation-selected best-N subsets, lead-quality-weighted fusion and
+  consensus >=2/>=3. Resumable inference cache, then analysis. Outputs:
+  `results/tables/alllead_fusion/`.
+
+- `56_all_model_all_lead.py` — all-model/all-lead data-generation benchmark:
+  five core models plus GQRS/HeartPy/BioSPPy on every lead of LUDB (40 test
+  records, 12 leads), ISP (475, 12 leads), MIT-BIH (48 × 6 windows, both
+  leads), INCART (75 × 6 windows, 12 leads) and 5,000 MIMIC records with a
+  valid machine RR (12 leads). Emits per-lead/per-model beat and HR tables
+  (median-RR, trace-time, HR low from max RR, HR high from min RR), with
+  reference-zone-clipped primary metrics plus full-window sensitivity, and a
+  call-level audit table that keeps zero-detection and failed calls. Matching
+  is optimal (maximum cardinality, minimum timing error); MIMIC uses one
+  deterministic, hashed manifest and a single machine-HR comparison. Resumable
+  chunked parquet cache; ISP/MIMIC row-level outputs stay local-only.
+
+- `55_integration_comparison.py` — Part C comparison of core single-lead
+  consensus2, all-lead consensus2, the Part B weighted rule on the scored lead,
+  and the same rule after all-lead fusion, on the Part A event cache. Outputs
+  `results/tables/alllead_fusion/integration_comparison.csv`.
+
+- `54_alllead_gap_figures.py` — eight gap-beat re-evaluation: all-lead inference
+  on 10 s windows centred on each previously missed beat, per-lead and fused
+  detection table plus local-only multi-lead PNGs. Outputs
+  `results/tables/alllead_fusion/gap_beats.csv` and
+  `results/figures/alllead_fusion/`.
+
+- `53_weighted_consensus.py` — dataset-agnostic weighted-consensus search on
+  the existing fused event tables (LUDB, MIT-BIH, INCART). Candidate clusters
+  carry model support, cross-lead support, spread and edge distance; record-level
+  fit/validation/test splits; constrained objective (max Se s.t. PPV >= 0.97,
+  HR MAE <= 1.5 bpm) with Pareto frontier and ablations. Outputs:
+  `results/tables/weighted_consensus/` and
+  `results/reports/weighted_consensus.md`.

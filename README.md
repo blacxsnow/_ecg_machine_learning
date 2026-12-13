@@ -478,7 +478,7 @@ python experiments/29_feature_benchmark.py --report-only
 
 ## QRS apex position and ventricular localisation
 
-Two read-only analyses extend the benchmark without training or fine-tuning.
+A series of read-only analyses extend the benchmark without training or fine-tuning.
 
 - `experiments/39_qrs_rpeak_position.py` measures where the reference QRS apex
   sits inside annotated QRS intervals. Only LUDB pairs QRS boundaries with a
@@ -501,6 +501,41 @@ Two read-only analyses extend the benchmark without training or fine-tuning.
   without NeuroKit2. Removing NeuroKit2 improves LUDB F1 and HR slightly,
   slightly reduces MIT-BIH/INCART F1, and makes consensus ≥3 infeasible on
   those two-model datasets. Report: `results/reports/consensus_ablation.md`.
+- `experiments/48_window_position_benchmark.py` measures detection sensitivity
+  and boundary timing as the same beat moves through a 10 s window. YOLO-1D
+  needs ~0.5 s of boundary context, OpenECG up to 1.25 s on tiled records, and
+  SemiSeg boundary timing needs 3.5–4.0 s; a 3 s chunk overlap is a floor, not
+  a substitute for the SemiSeg margin. Report:
+  `results/reports/window_position_benchmark.md`.
+- The full-record probe compares one continuous 5-minute call with overlapping
+  10 s chunks. R-peak detectors handle long arrays; delineators return only a
+  fixed prefix. Ten-second chunks with 3 s overlap and 100 ms timestamp
+  deduplication are stable; a 50 ms merge creates 137–254 SemiSeg false
+  positives. Report: `results/reports/full_record_probe.md`.
+- PVC/VPB/VT sensitivity and QRS polarity on full MIT-BIH/INCART records:
+  NeuroKit2 falls to 0.651 on VT beats and loses 37.5 pp on inverted VT, while
+  YOLO-1D and SemiSeg remain ≈0.99 and polarity-invariant. Reports:
+  `results/reports/pvc_polarity_sensitivity.md`.
+- Filter ablation on 75 failure and 30 control records: a global 0.5–40 Hz
+  prefilter does not improve consensus F1 and doubles HR on bradycardic INCART
+  I26 through correlated NeuroKit2 + OpenECG T-wave oversensing. Per-model
+  filtering (OpenECG gains most) and a T-wave guard remain options. Report:
+  `results/reports/filter_benchmark.md`.
+- All-lead fusion was benchmarked on 20 INCART and 20 MIT-BIH records. All-lead
+  union raises sensitivity but collapses precision (XQRS PPV 0.754);
+  validation-selected small lead subsets are strongest (SemiSeg V3 F1 0.997);
+  all-lead consensus is worse than the single-lead core on INCART. Reports:
+  `results/reports/alllead_fusion.md` and
+  `results/reports/lead_fusion_and_weighted_consensus.md`.
+- Weighted-consensus optimisation on existing event tables selects a stable
+  two-detector rule (XQRS ∪ OpenECG; held-out Se 0.996, PPV 0.978) but degrades
+  the LUDB subgroup and is confounded by missing delineators in MIT-BIH/INCART.
+  No production policy change. Report:
+  `results/reports/weighted_consensus.md`.
+- `experiments/56_all_model_all_lead.py` is the data-generation benchmark for
+  the five core models plus GQRS, HeartPy and BioSPPy on every lead of LUDB,
+  ISP, MIT-BIH, INCART and 5,000 MIMIC records. The tooling is complete and
+  validated; the full inference run is pending.
 
 ```bash
 python experiments/39_qrs_rpeak_position.py
@@ -670,35 +705,43 @@ DOI `10.13026/4nqg-sb35`.
   MIT-BIH, INCART and MIMIC-IV-ECG.
 - Structural, metadata and signal-quality audits of IKEM, ISP and MIMIC-IV-ECG.
 - Lead geometry, PCA/SVD reconstruction and structural-rank analyses.
+- Multi-model ventricular localisation and HR validation across LUDB, MIT-BIH,
+  INCART and the full MIMIC-IV-ECG cohort.
+- Window-position, full-record overlap, PVC polarity, filter-ablation,
+  all-lead-fusion and weighted-consensus investigations, with reports under
+  `results/reports/`.
 
 ### Planned
 
 These are planned research directions, not completed results.
 
-1. **Learned ECG delineation training.** The benchmark evaluates pretrained
+1. **All-model/all-lead data run.** Run `experiments/56_all_model_all_lead.py`
+   on the labelled datasets and the 5,000-record MIMIC sample, then refit the
+   weighted-consensus study on five-model data for every dataset. This is
+   planned work; the tooling is ready but the run has not been performed.
+2. **Learned ECG delineation training.** The benchmark evaluates pretrained
    inference only. Training or fine-tuning delineation models remains planned;
    LUDB and ISP are candidate annotated datasets, subject to their annotation
    conventions, sampling frequencies and licence terms.
-2. **Transformer ablations.** Patch/token size, temporal and inter-lead attention
+3. **Transformer ablations.** Patch/token size, temporal and inter-lead attention
    configurations, embedding dimensions, depth, pooling, positional/lead
    embeddings, thresholds and calibration.
-3. **Self-supervised ECG representation learning.** Masked representation
+4. **Self-supervised ECG representation learning.** Masked representation
    learning on eligible unlabelled ECG waveforms, with MIMIC-IV-ECG as an
    initial candidate after data-use review.
-4. **Marker-assisted representation learning.** Investigate whether conventional
+5. **Marker-assisted representation learning.** Investigate whether conventional
    QRS/R-peak timing, beat structure, RR intervals and delineation boundaries
    improve learned representations. Detector outputs must be treated as noisy
    supervision, not ground truth.
-5. **Hybrid diagnostic architecture.** Evaluate incremental contributions of raw
+6. **Hybrid diagnostic architecture.** Evaluate incremental contributions of raw
    waveform representations, signal-processing features, delineation-derived
    features and self-supervised representations.
-6. **External validation and robustness.** Cross-dataset generalisation,
+7. **External validation and robustness.** Cross-dataset generalisation,
    calibration, rare-class performance, noise robustness, missing-lead
    behaviour, acquisition differences and detector failure modes.
 
 Each ablation should change a defined factor while keeping other experimental
 conditions constant.
-
 ## Input convention
 
 The completed supervised baselines use a fixed input convention:

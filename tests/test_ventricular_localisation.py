@@ -42,9 +42,11 @@ def test_rr_hr_and_edge_policies():
     assert stats["n_rr"] == 3
     assert abs(stats["rr_median_s"] - 0.8) < 1e-9
     assert abs(stats["hr_from_median_rr"] - 75.0) < 1e-9
+    assert abs(stats["trace_time_average_hr"] - 80.0) < 1e-9
 
     dropped = module.rr_hr(times, 3000.0, "drop_edges")
     assert dropped["n_rr"] == 1
+    assert abs(dropped["trace_time_average_hr"] - 40.0) < 1e-9
 
     trimmed = module.rr_hr(times, 3000.0, "trim_0_5s")
     assert trimmed["n_events"] == 3
